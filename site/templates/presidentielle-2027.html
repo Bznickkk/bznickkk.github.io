@@ -1,26 +1,37 @@
 {% extends "base.html" %}
 {% block titre %}Présidentielle 2027{% endblock %}
 {% block contenu %}
-<h1>Présidentielle 2027</h1>
-<p class="meta">Premier tour le {{ election.premier_tour | date_fr }}, second tour le {{ election.second_tour | date_fr }}. Les candidats ont jusqu'au {{ election.fin_parrainages | date_fr }} pour réunir les 500 parrainages d'élus, puis le Conseil constitutionnel publie la liste officielle. <a href="{{ election.source_dates }}" rel="noopener" target="_blank">Source</a></p>
-
-<section class="texte">
-<h2>Une seule grille pour tous les candidats</h2>
-<p>Chaque fiche suit exactement le même plan : parti, programme officiel, tous les articles qui citent le candidat dans l'ensemble des médias suivis, et son parcours judiciaire ou les controverses qui le concernent. Aucun candidat n'a de fiche plus longue parce qu'il plaît ou déplaît.</p>
-<p>Les faits sont classés par niveau, pour que chacun sache de quoi il s'agit réellement : une condamnation définitive n'est pas une mise en examen, et une accusation dans la presse n'est pas une décision de justice. Chaque élément est daté, sourcé, et accompagné de la réponse de la personne concernée quand elle existe. Toute personne non définitivement condamnée est présumée innocente.</p>
+<section class="page-tete">
+  <img src="{{ img('politique', 1600, 600) }}" alt="{{ IMAGES.politique.alt }}" width="1600" height="600">
+  <h1>Présidentielle 2027</h1>
 </section>
+<section class="page-corps">
+  <p class="chapeau-page">Premier tour le {{ election.premier_tour | date_fr }}, second tour le {{ election.second_tour | date_fr }}. Les candidats ont jusqu'au {{ election.fin_parrainages | date_fr }} pour réunir 500 parrainages d'élus ; le Conseil constitutionnel publiera ensuite la liste officielle. <a href="{{ election.source_dates }}" rel="noopener" target="_blank">Source</a></p>
+  <p>Chaque fiche suit le même plan : programme et propositions, sources sur la candidature, articles qui citent la personne dans tous les médias suivis, et faits judiciaires classés par niveau. Les candidats sont rangés par ordre alphabétique du nom de famille, sans classement par sondage ni par parti.</p>
 
-<h2>Les candidats</h2>
-{% if candidats %}
-<div class="grille-candidats">
-{% for c in candidats %}
-  <a class="fiche-candidat" href="{{ base }}candidat/{{ c.slug }}.html">
-    <strong>{{ c.nom }}</strong><span>{{ c.parti }}</span>
-    <small>{{ c.nb_articles }} article{{ "s" if c.nb_articles > 1 }} cette semaine, {{ c.nb_medias }} médias</small>
-  </a>
-{% endfor %}
-</div>
-{% else %}
-<p class="encart">La liste des candidats est en cours de vérification. Chaque candidature sera ajoutée avec sa source.</p>
-{% endif %}
+  <h2>{{ candidats|length }} candidatures déclarées</h2>
+  <label class="filtre">Chercher un nom ou un parti <input id="filtre-candidats" type="search" placeholder="Nom, parti"></label>
+  {% if candidats %}
+  <div class="grille-candidats">
+  {% for c in candidats %}
+    <a class="fiche-candidat" href="{{ base }}candidat/{{ c.slug }}.html" data-texte="{{ (c.nom ~ ' ' ~ c.parti) | lower }}">
+      <strong>{{ c.nom }}</strong><span>{{ c.parti }}</span>
+      <small>{% if c.programme %}Programme publié{% else %}Programme pas encore publié{% endif %} · {{ c.nb_articles }} article{{ "s" if c.nb_articles > 1 }} cette semaine</small>
+    </a>
+  {% endfor %}
+  </div>
+  {% else %}
+  <p class="encart">La liste des candidats est momentanément indisponible.</p>
+  {% endif %}
+  <p class="meta">Liste des candidatures, résumés des propositions et liens vers les programmes : jeu de données « Candidatures à l'élection présidentielle 2027, statuts sourcés » (2027etmoi, data.gouv.fr){% if maj_candidats %}, mis à jour le {{ maj_candidats | date_fr }}{% endif %}. Chaque candidature renvoie à l'article de presse qui la confirme. <a href="{{ source_candidats }}" rel="noopener" target="_blank">Voir le jeu de données</a>. Une erreur ? Signalez-la, elle sera corrigée.</p>
+</section>
+<script>
+(function () {
+  var f = document.getElementById('filtre-candidats');
+  if (f) f.addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.fiche-candidat').forEach(function (a) { a.hidden = q && a.dataset.texte.indexOf(q) === -1; });
+  });
+})();
+</script>
 {% endblock %}

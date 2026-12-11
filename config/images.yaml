@@ -1,0 +1,18 @@
+# Photos libres de droits (licence Unsplash), affichées depuis Unsplash comme
+# l'exigent ses conditions d'utilisation, avec le nom du photographe crédité.
+# Ces photos illustrent les rubriques : elles ne montrent jamais l'événement lui-même.
+base: "https://images.unsplash.com/"
+images:
+  une:          {id: photo-1547316020-d4d41ac8e283, auteur: Mathias Reding, page: "https://unsplash.com/photos/pPkzZYG0veM", alt: "Pile de journaux imprimés"}
+  kiosque:      {id: photo-1565453006698-a17d83b9e2af, auteur: Marjan Blan, page: "https://unsplash.com/photos/AM-Tkk_dkNU", alt: "Présentoir de magazines"}
+  politique:    {id: photo-1551866442-64e75e911c23, auteur: Anthony Choren, page: "https://unsplash.com/photos/lYzap0eubDY", alt: "Drapeau français dans le ciel"}
+  international: {id: photo-1521295121783-8a321d551ad2, auteur: Kyle Glenn, page: "https://unsplash.com/photos/nXt5HtLmlgE", alt: "Globe terrestre sur une table"}
+  justice:      {id: photo-1522833090150-25498ff0ea2b, auteur: Robin Benzrihem, page: "https://unsplash.com/photos/A5hD0BMzsbo", alt: "Façade d'un palais de justice à Bordeaux"}
+  economie:     {id: photo-1619718082268-5a1b74988497, auteur: Roman Wimmers, page: "https://unsplash.com/photos/pIzasX6MfO8", alt: "Pièces de monnaie"}
+  sante:        {id: photo-1517120026326-d87759a7b63b, auteur: Hush Naidoo Jade Photography, page: "https://unsplash.com/photos/ZCO_5Y29s8k", alt: "Couloir d'hôpital"}
+  environnement: {id: photo-1469806580075-c8309682eaeb, auteur: Freddie Marriage, page: "https://unsplash.com/photos/muMn0QEeiiw", alt: "Campagne et forêt vues du ciel"}
+  societe:      {id: photo-1757435755336-f715ff8896d8, auteur: Lens by Benji, page: "https://unsplash.com/photos/SUPX5avakwA", alt: "Rue de Paris le soir"}
+  sport:        {id: photo-1522778119026-d647f0596c20, auteur: Vienna Reyes, page: "https://unsplash.com/photos/qCrKTET_09o", alt: "Terrain de football"}
+  culture:      {id: photo-1489599849927-2ee91cede3ba, auteur: Felix Mooneeram, page: "https://unsplash.com/photos/evlkOfkQ5rE", alt: "Fauteuils rouges de cinéma"}
+  autre:        {id: photo-1725772287872-61ba12ada89d, auteur: Greg Bulla, page: "https://unsplash.com/photos/wvlyUYpo_5k", alt: "Journaux empilés"}
+  regions:      {id: photo-1503346359167-984a891788fd, auteur: Andreas Gücklhorn, page: "https://unsplash.com/photos/7nV4CZSIoxg", alt: "Ville vue du ciel"}

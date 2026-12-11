@@ -1,7 +1,10 @@
 <article class="carte" data-rubrique="{{ s.rubrique }}">
+  {% if s.rubrique in RUBRIQUES %}<p class="etiquette">{{ RUBRIQUES[s.rubrique].nom }}{% if s.angle_mort %} · <span class="angle">Peu repris en France</span>{% endif %}</p>{% endif %}
   <h3><a href="{{ base }}sujet/{{ s.id }}.html">{{ (s.synthese.titre if s.synthese and s.synthese.titre else s.titre) }}</a></h3>
-  {% if s.synthese %}<p class="resume">{{ s.synthese.resume | truncate(260) }}</p>{% endif %}
-  <p class="meta">{{ s.nb_medias }} média{{ 's' if s.nb_medias > 1 }} · {{ s.articles|length }} article{{ 's' if s.articles|length > 1 }} · {{ s.date | date_fr }}
-  {% if s.rubrique in RUBRIQUES %}<span class="badge rubrique">{{ RUBRIQUES[s.rubrique].nom }}</span>{% endif %}{% if s.peine %}<span class="badge justice">Justice · peines comparées</span>{% endif %}{% if s.angle_mort %}<span class="badge angle">Peu repris en France</span>{% endif %}</p>
-  <p class="sources">{% for m in s.medias[:8] %}<span>{{ m }}</span>{% endfor %}{% if s.medias|length > 8 %}<span>+{{ s.medias|length - 8 }}</span>{% endif %}</p>
+  {% if avec_resume and s.synthese %}<p class="resume">{{ s.synthese.resume | truncate(220) }}</p>{% endif %}
+  {% set t = s.nb_medias if s.nb_medias else 1 %}
+  <div class="barre-couv" role="img" aria-label="{{ s.nb_nationaux }} médias nationaux, {{ s.nb_regionaux }} régionaux, {{ s.nb_internationaux }} étrangers">
+    {% if s.nb_nationaux %}<span class="c-nat" style="flex:{{ s.nb_nationaux }}"></span>{% endif %}{% if s.nb_regionaux %}<span class="c-reg" style="flex:{{ s.nb_regionaux }}"></span>{% endif %}{% if s.nb_internationaux %}<span class="c-int" style="flex:{{ s.nb_internationaux }}"></span>{% endif %}
+  </div>
+  <p class="meta"><strong>{{ s.nb_medias }} média{{ 's' if s.nb_medias > 1 }}</strong>{% if s.nb_nationaux %} · {{ s.nb_nationaux }} nat.{% endif %}{% if s.nb_regionaux %} · {{ s.nb_regionaux }} rég.{% endif %}{% if s.nb_internationaux %} · {{ s.nb_internationaux }} étr.{% endif %} · {{ s.date | date_fr }}{% if s.peine %} · <span class="justice">peines comparées</span>{% endif %}</p>
 </article>

@@ -42,7 +42,7 @@ jobs:
 
       - name: Sauvegarde des données collectées
         run: |
-          git config user.name "libra-bot"
+          git config user.name "Libra Média"
           git config user.email "libra-bot@users.noreply.github.com"
           git add data
           git commit -m "Collecte automatique" || echo "Rien de nouveau"

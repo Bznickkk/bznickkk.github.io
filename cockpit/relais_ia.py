@@ -83,9 +83,11 @@ def _trier(nom, ids):
         c.sort(key=lambda i: (not i.startswith("gemini-"), "lite" in i, [-int(n) for n in re.findall(r"\d+", i)]))
         return c
     if nom == "Groq":
-        exclus = ("whisper", "guard", "tts", "embed", "vision", "compound")
+        # Modèles de texte généralistes, du plus capable au plus léger ; on écarte la voix, l'audio et les petits modèles
+        exclus = ("whisper", "guard", "tts", "orpheus", "allam", "embed", "vision", "compound", "playai", "safeguard")
+        pref = ("gpt-oss-120b", "llama-3.3-70b", "llama-4", "qwen", "kimi", "gpt-oss-20b", "llama-3.1-8b")
         c = [i for i in ids if not any(x in i for x in exclus)]
-        c.sort(key=lambda i: ("versatile" not in i and "70b" not in i, "llama" not in i, i))
+        c.sort(key=lambda i: next((n for n, p in enumerate(pref) if p in i), len(pref)))
         return c
     if nom == "Mistral":
         pref = ["mistral-small-latest", "mistral-medium-latest", "open-mistral-nemo", "mistral-large-latest"]
@@ -160,7 +162,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             time.sleep(10)
             return generer(prompt, systeme, max_tokens, essai=1)
         suivants = _modeles_auto.get(f["nom"] + "_suivants")
-        if r.status_code in (404, 429, 500, 502, 503, 504) and not os.getenv(f["modele"]) and suivants:
+        if r.status_code in (400, 403, 404, 429, 500, 502, 503, 504) and not os.getenv(f["modele"]) and suivants:
             # Quota épuisé, modèle surchargé ou retiré : on essaie le modèle suivant du même fournisseur
             _modeles_auto[f["nom"]] = suivants.pop(0)
             print(f"[relais] {f['nom']} : erreur {r.status_code}, passage au modèle {_modeles_auto[f['nom']]}")

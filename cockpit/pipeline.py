@@ -23,7 +23,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--sans-ia", action="store_true")
     p.add_argument("--sans-collecte", action="store_true")
-    p.add_argument("--max-resumes", type=int, default=60)
+    p.add_argument("--max-resumes", type=int, default=30)
     args = p.parse_args(argv)
 
     if args.sans_collecte:

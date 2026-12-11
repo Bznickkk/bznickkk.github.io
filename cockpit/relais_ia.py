@@ -157,7 +157,10 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             erreurs.append(f"{f['nom']} : erreur {r.status_code} {r.text[:200]}")
             continue
 
-        texte = r.json()["choices"][0]["message"]["content"]
+        texte = (r.json().get("choices") or [{}])[0].get("message", {}).get("content") or ""
+        if not texte.strip():
+            erreurs.append(f"{f['nom']} : réponse vide")
+            continue
         print(f"[relais] résumé produit par {f['nom']}")
         return texte
 

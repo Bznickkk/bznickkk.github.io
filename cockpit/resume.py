@@ -72,7 +72,7 @@ def resumer(sujets, maximum=60):
         if sujet["nb_medias"] < 2 or appels >= maximum:
             continue
         try:
-            texte = generer(_prompt(sujet), systeme=SYSTEME, max_tokens=500)
+            texte = generer(_prompt(sujet), systeme=SYSTEME, max_tokens=4000)  # large : les modèles récents « réfléchissent » avant de répondre
         except AucunFournisseurDisponible as e:
             print(f"[résumé] arrêt : {e}")
             break

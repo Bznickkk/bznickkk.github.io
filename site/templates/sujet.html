@@ -13,6 +13,8 @@
     {% if s.synthese.divergences %}<h3>Différences de traitement</h3><p>{{ s.synthese.divergences }}</p>{% endif %}
     <p class="avertissement">Résumé rédigé automatiquement par une intelligence artificielle à partir des titres ci-dessous. Il peut contenir des erreurs : les articles d'origine font foi.</p>
   </section>
+  {% else %}
+  <p class="avertissement">Le résumé de ce sujet n'est pas encore prêt : il sera ajouté lors d'une prochaine mise à jour. En attendant, les articles des différents médias sont listés ci-dessous.</p>
   {% endif %}
 
   {% if s.justice %}{% set j = s.justice %}
@@ -51,7 +53,6 @@
     <h2>Couverture</h2>
     {% if s.angle_mort %}<p class="alerte">Sujet peu repris en France : {{ s.nb_medias }} sources en parlent, dont {{ s.nb_nationaux }} grand{{ 's' if s.nb_nationaux > 1 }} média{{ 's' if s.nb_nationaux > 1 }} national français.</p>{% endif %}
     <p class="couverture">{% for c in s.couverture %}<span>{{ c.type }} : {{ c.n }}</span>{% endfor %}</p>
-    {% if s.absents %}<p class="absents">Médias nationaux suivis qui n'en ont pas parlé (dans leur flux principal) : {{ s.absents | join(", ") }}.</p>{% endif %}
   </section>
 
   <section>

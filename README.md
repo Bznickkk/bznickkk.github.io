@@ -14,7 +14,7 @@ Ces étapes demandent vos comptes personnels, elles ne peuvent pas être faites 
 4. **Activer GitHub Pages** : Settings → Pages → Source : choisir « GitHub Actions ».
 5. **Ajouter les clés d'IA** (au moins Gemini) : Settings → Secrets and variables → Actions.
    - Onglet « Secrets » : `GEMINI_API_KEY` (et si vous les avez : `GROQ_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`).
-   - Onglet « Variables » : `GEMINI_MODEL` (et `GROQ_MODEL`, etc.) avec le nom exact d'un modèle gratuit, copié depuis la console de chaque fournisseur. Ces noms changent souvent.
+   - Onglet « Variables » (facultatif pour Gemini, qui choisit seul un modèle Flash récent) : `GROQ_MODEL`, `MISTRAL_MODEL`, `OPENROUTER_MODEL` avec le nom exact d'un modèle gratuit.
    - Sans aucune clé, le site fonctionne quand même, simplement sans résumés.
 6. **Compléter les mentions légales** : modifier `site/templates/mentions-legales.html` et remplacer les trois `[À COMPLÉTER]` (nom du directeur de la publication, adresse ou mention de l'hébergeur, e-mail de contact). Le site ne doit pas être ouvert au public tant que ce n'est pas fait.
 7. **Lancer la première mise à jour** : onglet Actions → « Mise à jour du site » → « Run workflow ». Au bout de quelques minutes, l'adresse du site s'affiche (du type `https://votre-pseudo.github.io/cockpit-media/`).

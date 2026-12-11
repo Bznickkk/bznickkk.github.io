@@ -71,10 +71,35 @@ class AucunFournisseurDisponible(Exception):
     pass
 
 
+_modeles_auto = {}
+
+
+def _modele(f):
+    """Nom du modèle : variable d'environnement, sinon choix automatique pour Gemini."""
+    if os.getenv(f["modele"]):
+        return os.getenv(f["modele"])
+    if f["nom"] != "Gemini" or not os.getenv(f["cle"] or ""):
+        return None
+    if "Gemini" not in _modeles_auto:
+        _modeles_auto["Gemini"] = None
+        try:
+            r = requests.get(f["url"].replace("/chat/completions", "/models"),
+                             headers={"Authorization": f"Bearer {os.getenv(f['cle'])}"}, timeout=30)
+            ids = [m["id"].split("/")[-1] for m in r.json().get("data", [])]
+            exclus = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview")
+            candidats = [i for i in ids if "flash" in i and not any(x in i for x in exclus)]
+            candidats.sort(key=lambda i: ("lite" in i, i), reverse=False)
+            _modeles_auto["Gemini"] = sorted(candidats, reverse=True)[0] if candidats else None
+            print(f"[relais] modèle Gemini choisi automatiquement : {_modeles_auto['Gemini']}")
+        except Exception as e:
+            print(f"[relais] impossible de lister les modèles Gemini ({e.__class__.__name__})")
+    return _modeles_auto["Gemini"]
+
+
 def _disponible(f):
     if f["cle"] and not os.getenv(f["cle"]):
         return False  # clé non renseignée : on saute ce fournisseur
-    if not os.getenv(f["modele"]):
+    if not _modele(f):
         return False
     return time.time() >= _en_pause_jusqua.get(f["nom"], 0)
 
@@ -91,7 +116,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             entetes["Authorization"] = f"Bearer {os.getenv(f['cle'])}"
 
         corps = {
-            "model": os.getenv(f["modele"]),
+            "model": _modele(f),
             "messages": [
                 {"role": "system", "content": systeme},
                 {"role": "user", "content": prompt},

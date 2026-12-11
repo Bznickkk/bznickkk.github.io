@@ -16,6 +16,8 @@ import unicodedata
 
 import requests
 
+from .config import REGIONS
+
 from .config import DOSSIER_DATA
 
 URL_COMMUNES = "https://geo.api.gouv.fr/communes?fields=nom,code,codeDepartement,codeRegion,population,centre&format=json"
@@ -62,9 +64,12 @@ class Localisateur:
     def __init__(self, referentiel=None):
         ref = referentiel or charger_referentiel()
         self.departements = ref["departements"]
-        self.communes = ref["communes"]
+        self.communes = [c for c in ref["communes"] if c["codeRegion"] in REGIONS]
         # Les plus grandes communes d'abord : en cas d'homonymie on garde la plus peuplée
-        communes = sorted(ref["communes"], key=lambda c: -(c.get("population") or 0))
+        # Seules les communes des régions gérées par le site (les collectivités d'outre-mer
+        # comme Saint-Martin ou la Polynésie ont des codes à part)
+        communes = sorted((c for c in ref["communes"] if c["codeRegion"] in REGIONS),
+                          key=lambda c: -(c.get("population") or 0))
         self.index = {}
         for c in communes:
             cle = _sans_accents(c["nom"])

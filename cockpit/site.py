@@ -55,7 +55,7 @@ def _ecrire_json(chemin, donnees):
 
 
 def _region_majoritaire(sujet):
-    regions = Counter(a["loc"]["region"] for a in sujet["articles"] if a.get("loc") and a["loc"].get("region"))
+    regions = Counter(a["loc"]["region"] for a in sujet["articles"] if a.get("loc") and a["loc"].get("region") in REGIONS)
     if not regions:
         return None
     region, n = regions.most_common(1)[0]

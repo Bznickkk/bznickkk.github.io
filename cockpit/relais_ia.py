@@ -23,6 +23,7 @@ Dépendance : pip install requests
 """
 
 import os
+import re
 import time
 import requests
 
@@ -88,9 +89,11 @@ def _modele(f):
             ids = [m["id"].split("/")[-1] for m in r.json().get("data", [])]
             exclus = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview")
             candidats = [i for i in ids if "flash" in i and not any(x in i for x in exclus)]
-            complets = [i for i in candidats if "lite" not in i] or candidats
-            _modeles_auto["Gemini"] = max(complets) if complets else None
-            print(f"[relais] modèle Gemini choisi automatiquement : {_modeles_auto['Gemini']}")
+            # Les modèles « gemini-x.y-flash » d'abord (les plus récents en tête), puis les variantes
+            candidats.sort(key=lambda i: (not i.startswith("gemini-"), "lite" in i, [-int(n) for n in re.findall(r"\d+", i)]))
+            _modeles_auto["Gemini"] = candidats[0] if candidats else None
+            _modeles_auto["Gemini_suivants"] = candidats[1:6]
+            print(f"[relais] modèles Gemini disponibles : {candidats[:6]}, choisi : {_modeles_auto['Gemini']}")
         except Exception as e:
             print(f"[relais] impossible de lister les modèles Gemini ({e.__class__.__name__})")
     return _modeles_auto["Gemini"]
@@ -132,6 +135,12 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             erreurs.append(f"{f['nom']} : injoignable ({e.__class__.__name__})")
             continue
 
+        if r.status_code == 429 and f["nom"] == "Gemini" and not os.getenv(f["modele"]) \
+                and _modeles_auto.get("Gemini_suivants"):
+            # Quota épuisé sur ce modèle : on essaie le modèle Gemini suivant
+            _modeles_auto["Gemini"] = _modeles_auto["Gemini_suivants"].pop(0)
+            print(f"[relais] quota atteint, passage au modèle {_modeles_auto['Gemini']}")
+            return generer(prompt, systeme, max_tokens)
         if r.status_code == 429:
             _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_QUOTA
             erreurs.append(f"{f['nom']} : quota atteint")

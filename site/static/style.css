@@ -296,3 +296,6 @@ main > h1:first-child, main > article:first-child, main > section:not([class]):f
 .logo img { width: 34px; height: 34px; }
 .proprio { font-weight: 400; color: var(--muted); }
 img.ic { display: inline-block; width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }
+.icones-sources { display: flex; gap: 0; margin: 0 0 6px; }
+.icones-sources img { width: 18px; height: 18px; object-fit: contain; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #fff; margin-right: -4px; }
+.icones-sources:empty { display: none; }

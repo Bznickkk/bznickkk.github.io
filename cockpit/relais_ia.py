@@ -88,8 +88,8 @@ def _modele(f):
             ids = [m["id"].split("/")[-1] for m in r.json().get("data", [])]
             exclus = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview")
             candidats = [i for i in ids if "flash" in i and not any(x in i for x in exclus)]
-            candidats.sort(key=lambda i: ("lite" in i, i), reverse=False)
-            _modeles_auto["Gemini"] = sorted(candidats, reverse=True)[0] if candidats else None
+            complets = [i for i in candidats if "lite" not in i] or candidats
+            _modeles_auto["Gemini"] = max(complets) if complets else None
             print(f"[relais] modèle Gemini choisi automatiquement : {_modeles_auto['Gemini']}")
         except Exception as e:
             print(f"[relais] impossible de lister les modèles Gemini ({e.__class__.__name__})")

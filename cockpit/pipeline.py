@@ -66,6 +66,7 @@ def main(argv=None):
     # Pour les pages régions, on montre 7 jours d'articles
     semaine = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
     generer(sujets, [a for a in articles if a["date"] >= semaine], rapport, peine_par_sujet, communes=loc.communes,
+           tous_articles=articles,
             peines_prononcees=peines_prononcees)
 
 

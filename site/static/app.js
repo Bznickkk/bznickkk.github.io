@@ -189,17 +189,30 @@
     var q = new URLSearchParams(location.search).get("q") || "";
     document.getElementById("q").value = q;
     if (!q.trim()) return;
-    var etat = document.getElementById("etat-recherche");
-    etat.textContent = "Recherche en cours…";
-    charger("donnees/recherche.json").then(function (arts) {
-      var mots = norm(q).split(/\s+/).filter(Boolean);
-      var res = arts.filter(function (a) {
-        var t = norm(a[0] + " " + a[2] + " " + a[4]);
+    var etat = document.getElementById("etat-recherche"), bouton = document.getElementById("plus-loin");
+    var mots = norm(q).split(/\s+/).filter(Boolean), res = [];
+    function filtrer(arts) {
+      return arts.filter(function (a) {
+        var t = norm(a[0] + " " + a[2] + " " + (a[4] || ""));
         return mots.every(function (m) { return t.indexOf(m) !== -1; });
       });
-      etat.textContent = res.length + " article" + (res.length > 1 ? "s" : "") + " pour « " + q + " » sur les 3 derniers jours" + (res.length > 300 ? " (300 plus récents affichés)" : "") + ".";
+    }
+    function afficher(periode) {
+      etat.textContent = res.length + " article" + (res.length > 1 ? "s" : "") + " pour « " + q + " » sur " + periode +
+        (res.length > 300 ? " (300 plus récents affichés)" : "") + ".";
       zone.innerHTML = res.slice(0, 300).map(ligneArticle).join("");
+    }
+    etat.textContent = "Recherche en cours…";
+    charger("donnees/recherche-1.json").then(function (arts) {
+      res = filtrer(arts); afficher("les 3 derniers jours");
+      if (bouton) bouton.hidden = false;
     }).catch(function () { etat.textContent = "La recherche est momentanément indisponible."; });
+    if (bouton) bouton.addEventListener("click", function () {
+      bouton.hidden = true; etat.textContent = "Recherche sur 30 jours…";
+      Promise.all([charger("donnees/recherche-2.json"), charger("donnees/recherche-3.json")]).then(function (t) {
+        res = res.concat(filtrer(t[0]), filtrer(t[1])); afficher("les 30 derniers jours");
+      }).catch(function () { etat.textContent = "Les archives sont momentanément indisponibles."; });
+    });
   }
 
   /* ---------- Filtres par rubrique ---------- */

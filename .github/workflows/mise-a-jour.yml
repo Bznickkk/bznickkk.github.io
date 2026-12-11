@@ -19,8 +19,6 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
       - uses: actions/setup-python@v5
         with:
@@ -28,6 +26,15 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      # Les articles collectés ne sont plus enregistrés dans le dépôt (dont l'historique garde tout) :
+      # ils vivent dans le cache de GitHub Actions, d'une mise à jour à l'autre, et sont effacés après 30 jours.
+      - name: Reprise des données de la mise à jour précédente
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: libra-donnees-${{ github.run_id }}
+          restore-keys: libra-donnees-
 
       - name: Collecte, résumés et génération du site
         env:
@@ -48,14 +55,26 @@ jobs:
           CLOUDFLARE_MODEL: ${{ vars.CLOUDFLARE_MODEL }}
         run: python -m cockpit.pipeline --max-resumes 25
 
-      - name: Sauvegarde des données collectées
+      - name: Sauvegarde des données pour la prochaine mise à jour
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: libra-donnees-${{ github.run_id }}
+
+      # Une fois par jour, une petite trace d'activité : GitHub suspend les tâches planifiées
+      # d'un dépôt public resté 60 jours sans activité. Aucune donnée d'article n'est enregistrée ici.
+      - name: Trace d'activité quotidienne
+        if: github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ')
         run: |
-          git config user.name "Libra Média"
-          git config user.email "libra-bot@users.noreply.github.com"
-          git add data
-          git commit -m "Collecte automatique" || echo "Rien de nouveau"
-          git pull --rebase -X theirs origin main || true
-          git push
+          if [ "$(date -u +%H)" = "03" ]; then
+            date -u +%F > .github/derniere-activite.txt
+            git config user.name "Libra Média"
+            git config user.email "libra-bot@users.noreply.github.com"
+            git add .github/derniere-activite.txt
+            git commit -m "Activité du $(date -u +%F)" || exit 0
+            git pull --rebase origin main && git push
+          fi
 
       - uses: actions/upload-pages-artifact@v4
         with:

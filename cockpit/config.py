@@ -12,7 +12,7 @@ DOSSIER_TEMPLATES = RACINE / "site" / "templates"
 DOSSIER_STATIC = RACINE / "site" / "static"
 
 # Durée de conservation des articles (titre + lien + date uniquement)
-JOURS_CONSERVATION = 60
+JOURS_CONSERVATION = 30  # au-delà, les articles sont effacés pour de bon
 # Fenêtre utilisée pour construire les sujets du moment
 HEURES_SUJETS = 36
 

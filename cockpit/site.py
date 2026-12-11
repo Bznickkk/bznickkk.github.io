@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .config import (DOSSIER_SITE, DOSSIER_STATIC, DOSSIER_TEMPLATES, NOM_SITE, REGIONS, SLOGAN, TYPES_MEDIA,
+from .config import (JOURS_CONSERVATION, DOSSIER_SITE, DOSSIER_STATIC, DOSSIER_TEMPLATES, NOM_SITE, REGIONS, SLOGAN, TYPES_MEDIA,
                      charger_medias, charger_yaml)
 from .peines import contexte, tableau
 
@@ -122,7 +122,7 @@ def _cite(article, mots):
     return any(re.search(r"\b" + re.escape(m) + r"\b", texte) for m in mots)
 
 
-def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_prononcees=None):
+def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_prononcees=None, tous_articles=None):
     peines_prononcees = peines_prononcees or {}
     env = _env()
     if DOSSIER_SITE.exists():
@@ -257,9 +257,16 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     # Données chargées par le navigateur (section « Près de chez moi » et recherche)
     for dep, liste in par_dep.items():
         _ecrire_json(DOSSIER_SITE / "donnees" / "dep" / f"{dep}.json", liste[:1500])
-    limite = (datetime.now(timezone.utc) - timedelta(days=JOURS_RECHERCHE)).isoformat()
-    _ecrire_json(DOSSIER_SITE / "donnees" / "recherche.json",
-                 [_article_compact(a) for a in articles_tries if a["date"] >= limite])
+    # Recherche sur toute la durée de conservation, en trois tranches : le navigateur charge d'abord
+    # les 3 derniers jours, puis le reste seulement si le lecteur le demande (pages légères sur mobile)
+    maintenant = datetime.now(timezone.utc)
+    tous = sorted(tous_articles or articles, key=lambda a: a["date"], reverse=True)
+    bornes = [(0, 3), (3, 10), (10, JOURS_CONSERVATION)]
+    for n, (debut, fin) in enumerate(bornes, 1):
+        haut = (maintenant - timedelta(days=debut)).isoformat()
+        bas = (maintenant - timedelta(days=fin)).isoformat()
+        _ecrire_json(DOSSIER_SITE / "donnees" / f"recherche-{n}.json",
+                     [_article_compact(a)[:6] for a in tous if bas <= a["date"] < haut or (n == 1 and a["date"] >= haut)])
     if communes:
         _ecrire_json(DOSSIER_SITE / "donnees" / "communes.json",
                      [[c["nom"], c["codeDepartement"], c["codeRegion"], c.get("lat"), c.get("lon")]

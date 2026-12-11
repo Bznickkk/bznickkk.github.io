@@ -42,6 +42,9 @@ def _date(entree):
     return datetime.now(timezone.utc)
 
 
+SUFFIXES_FLUX = ["/rss.xml", "/rss", "/feed", "/rss/une.xml", "/arc/outboundfeeds/rss/?outputType=xml", "/spip.php?page=backend"]
+
+
 def decouvrir_flux(site):
     """Cherche le flux RSS/Atom déclaré dans la page d'accueil d'un site."""
     try:
@@ -59,10 +62,16 @@ def decouvrir_flux(site):
 
 def lire_flux(media):
     """Renvoie (liste d'articles, url utilisée, erreur éventuelle)."""
-    url = media.get("flux") or ""
-    essais = [u for u in (url,) if u]
+    flux_conf = media.get("flux") or []
+    if isinstance(flux_conf, str):
+        flux_conf = [flux_conf]
+    essais = [u for u in flux_conf if u]
+    url = essais[0] if essais else ""
     if media.get("site"):
         essais.append("__decouverte__")
+        # Adresses de flux les plus courantes, essayées en dernier recours
+        base = media["site"].rstrip("/")
+        essais += [base + suffixe for suffixe in SUFFIXES_FLUX]
 
     derniere_erreur = "aucun flux"
     for essai in essais:

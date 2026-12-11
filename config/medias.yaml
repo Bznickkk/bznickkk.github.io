@@ -27,31 +27,31 @@ medias:
   - {nom: Le Parisien, type: national, flux: "https://feeds.leparisien.fr/leparisien/rss", site: "https://www.leparisien.fr"}
   - {nom: 20 Minutes, type: national, flux: "https://www.20minutes.fr/feeds/rss-une.xml", site: "https://www.20minutes.fr"}
   - {nom: L'Humanité, type: national, flux: "https://www.humanite.fr/feed", site: "https://www.humanite.fr"}
-  - {nom: La Croix, type: national, flux: "", site: "https://www.la-croix.com"}
-  - {nom: Les Échos, type: national, flux: "https://syndication.lesechos.fr/rss/rss_une.xml", site: "https://www.lesechos.fr"}
+  - {nom: La Croix, type: national, flux: ["https://www.la-croix.com/feeds/rss/site.xml", "https://www.la-croix.com/RSS/UNIVERS"], site: "https://www.la-croix.com"}
+  - {nom: Les Échos, type: national, flux: ["https://syndication.lesechos.fr/rss/rss_une.xml", "https://services.lesechos.fr/rss/les-echos-une.xml"], site: "https://www.lesechos.fr"}
   - {nom: L'Opinion, type: national, flux: "", site: "https://www.lopinion.fr"}
-  - {nom: Le Point, type: national, flux: "https://www.lepoint.fr/rss.xml", site: "https://www.lepoint.fr"}
+  - {nom: Le Point, type: national, flux: ["https://www.lepoint.fr/rss.xml", "https://www.lepoint.fr/24h-infos/rss.xml"], site: "https://www.lepoint.fr"}
   - {nom: L'Express, type: national, flux: "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml", site: "https://www.lexpress.fr"}
-  - {nom: Le Nouvel Obs, type: national, flux: "", site: "https://www.nouvelobs.com"}
-  - {nom: Marianne, type: national, flux: "", site: "https://www.marianne.net"}
+  - {nom: Le Nouvel Obs, type: national, flux: ["https://www.nouvelobs.com/a-la-une/rss.xml", "https://www.nouvelobs.com/rss.xml"], site: "https://www.nouvelobs.com"}
+  - {nom: Marianne, type: national, flux: ["https://www.marianne.net/rss.xml"], site: "https://www.marianne.net"}
   - {nom: Valeurs actuelles, type: national, flux: "", site: "https://www.valeursactuelles.com"}
-  - {nom: Le JDD, type: national, flux: "", site: "https://www.lejdd.fr"}
-  - {nom: Le Figaro Vox, type: national, flux: "", site: "https://www.lefigaro.fr/vox"}
+  - {nom: Le JDD, type: national, flux: ["https://www.lejdd.fr/feeds/rss-une.xml", "https://www.lejdd.fr/rss.xml"], site: "https://www.lejdd.fr"}
+  - {nom: Le Figaro Vox, type: national, flux: ["https://www.lefigaro.fr/rss/figaro_vox.xml"], site: "https://www.lefigaro.fr/vox"}
   - {nom: Causeur, type: national, flux: "", site: "https://www.causeur.fr"}
   - {nom: Challenges, type: national, flux: "", site: "https://www.challenges.fr"}
   - {nom: Le Canard enchaîné, type: national, flux: "", site: "https://www.lecanardenchaine.fr"}
   - {nom: Mediapart, type: pure_player, flux: "https://www.mediapart.fr/articles/feed", site: "https://www.mediapart.fr"}
-  - {nom: Reporterre, type: pure_player, flux: "", site: "https://reporterre.net"}
-  - {nom: Blast, type: pure_player, flux: "", site: "https://www.blast-info.fr"}
+  - {nom: Reporterre, type: pure_player, flux: ["https://reporterre.net/spip.php?page=backend"], site: "https://reporterre.net"}
+  - {nom: Blast, type: pure_player, flux: ["https://www.blast-info.fr/rss.xml"], site: "https://www.blast-info.fr"}
   - {nom: Le Média, type: pure_player, flux: "", site: "https://www.lemediatv.fr"}
   - {nom: Atlantico, type: pure_player, flux: "", site: "https://atlantico.fr"}
   - {nom: Boulevard Voltaire, type: pure_player, flux: "", site: "https://www.bvoltaire.fr"}
   - {nom: Contexte, type: pure_player, flux: "", site: "https://www.contexte.com"}
-  - {nom: Slate, type: pure_player, flux: "", site: "https://www.slate.fr"}
+  - {nom: Slate, type: pure_player, flux: ["https://www.slate.fr/rss.xml"], site: "https://www.slate.fr"}
   - {nom: HuffPost France, type: pure_player, flux: "", site: "https://www.huffingtonpost.fr"}
   - {nom: Brut, type: pure_player, flux: "", site: "https://www.brut.media/fr"}
-  - {nom: Public Sénat, type: public, flux: "", site: "https://www.publicsenat.fr"}
-  - {nom: LCP, type: public, flux: "", site: "https://lcp.fr"}
+  - {nom: Public Sénat, type: public, flux: ["https://www.publicsenat.fr/rss.xml"], site: "https://www.publicsenat.fr"}
+  - {nom: LCP, type: public, flux: ["https://lcp.fr/rss.xml"], site: "https://lcp.fr"}
 
   # ---------- Radio et télévision ----------
   - {nom: franceinfo, type: public, flux: "https://www.francetvinfo.fr/titres.rss", site: "https://www.francetvinfo.fr"}
@@ -62,11 +62,11 @@ medias:
   - {nom: BFMTV, type: national, flux: "https://www.bfmtv.com/rss/news-24-7/", site: "https://www.bfmtv.com"}
   - {nom: CNews, type: national, flux: "", site: "https://www.cnews.fr"}
   - {nom: Europe 1, type: national, flux: "", site: "https://www.europe1.fr"}
-  - {nom: RTL, type: national, flux: "", site: "https://www.rtl.fr"}
+  - {nom: RTL, type: national, flux: ["https://www.rtl.fr/actu/rss"], site: "https://www.rtl.fr"}
   - {nom: TF1 Info, type: national, flux: "", site: "https://www.tf1info.fr"}
   - {nom: LCI, type: national, flux: "", site: "https://www.tf1info.fr"}
-  - {nom: RMC, type: national, flux: "", site: "https://rmc.bfmtv.com"}
-  - {nom: Sud Radio, type: national, flux: "", site: "https://www.sudradio.fr"}
+  - {nom: RMC, type: national, flux: ["https://rmc.bfmtv.com/rss/actualites/"], site: "https://rmc.bfmtv.com"}
+  - {nom: Sud Radio, type: national, flux: ["https://www.sudradio.fr/feed/"], site: "https://www.sudradio.fr"}
   - {nom: Arte, type: public, flux: "", site: "https://www.arte.tv/fr"}
 
   # ---------- Presse quotidienne régionale ----------
@@ -128,7 +128,7 @@ medias:
   - {nom: France 3 Paris Île-de-France, type: public, region: "11", flux: "https://france3-regions.francetvinfo.fr/paris-ile-de-france/rss", site: "https://france3-regions.francetvinfo.fr/paris-ile-de-france"}
   - {nom: France 3 Pays de la Loire, type: public, region: "52", flux: "https://france3-regions.francetvinfo.fr/pays-de-la-loire/rss", site: "https://france3-regions.francetvinfo.fr/pays-de-la-loire"}
   - {nom: France 3 Provence-Alpes-Côte d'Azur, type: public, region: "93", flux: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/rss", site: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur"}
-  - {nom: Outre-mer la 1ère, type: public, region: "", flux: "", site: "https://la1ere.francetvinfo.fr"}
+  - {nom: Outre-mer la 1ère, type: public, region: "", flux: ["https://la1ere.francetvinfo.fr/rss"], site: "https://la1ere.francetvinfo.fr"}
 
   # ---------- Agences et institutions (sources primaires) ----------
   - {nom: Vie publique, type: agence, flux: "", site: "https://www.vie-publique.fr"}

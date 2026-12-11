@@ -17,16 +17,33 @@ def _norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
 
+# Sujets qu'on ne compare jamais : homicides involontaires, accidents, réquisitions seules...
+# Les affaires jugées à l'étranger sont aussi exclues : la loi française ne s'y applique pas.
+EXCLUS = re.compile(r"involontaire|accident|effondrement|incendie|requis|réquisitoire|encour|tentative"
+                    r"|états-unis|etats-unis|américain|belgique|belge|suisse|royaume-uni|britannique|allemagne"
+                    r"|espagne|italie|canada|québec|maroc|algérie|tunisie", re.I)
+
+
+def _contient(texte_norm, mot):
+    return re.search(r"\b" + re.escape(_norm(mot)) + r"s?\b", texte_norm) is not None
+
+
 def detecter(sujet, referentiel=None):
+    """Associe une infraction seulement si un titre annonce clairement une condamnation.
+    Au moindre doute (accident, réquisitions, homicide involontaire), on ne compare rien."""
     ref = referentiel or charger_peines()
-    texte = " ".join(f"{a['titre']} {a.get('extrait', '')}" for a in sujet["articles"][:10])
-    if not DECISION.search(texte):
-        return None
-    t = _norm(texte)
-    # On teste les infractions de la plus précise à la plus générale
-    for inf in sorted(ref["infractions"], key=lambda i: -max(len(m) for m in i["mots_cles"])):
-        if any(re.search(r"\b" + re.escape(_norm(m)) + r"\b", t) for m in inf["mots_cles"]):
-            return inf["id"]
+    infractions = sorted(ref["infractions"], key=lambda i: -max(len(m) for m in i["mots_cles"]))
+    for art in sujet["articles"][:10]:
+        titre = art["titre"]
+        if not DECISION.search(titre) or EXCLUS.search(titre):
+            continue
+        for texte in (titre, titre + " " + art.get("extrait", "")):
+            if EXCLUS.search(texte):
+                break
+            t = _norm(texte)
+            for inf in infractions:
+                if any(_contient(t, m) for m in inf["mots_cles"]):
+                    return inf["id"]
     return None
 
 
@@ -70,22 +87,23 @@ def _nombre(s):
 
 
 def extraire_peine(sujet):
-    """Cherche dans les titres et extraits la peine prononcée. Renvoie None si rien de clair."""
+    """Peine prononcée, lue seulement dans les articles dont le titre annonce une condamnation."""
     for a in sujet["articles"][:10]:
-        texte = f"{a['titre']} {a.get('extrait', '')}"
-        if re.search(r"\b(requis|réclam|encour|risque)\w*", texte, re.I) and not DECISION.search(a["titre"]):
-            continue  # réquisitions ou peine encourue, pas une décision
-        m = PERPETUITE.search(texte)
-        if m:
-            return {"texte": "réclusion criminelle à perpétuité", "annees": 999, "sursis": False, "media": a["media"]}
-        m = PEINE_ANS.search(texte)
-        if m and _nombre(m.group(1)):
-            return {"texte": m.group(0), "annees": _nombre(m.group(1)), "sursis": bool(SURSIS.search(texte)),
-                    "media": a["media"]}
-        m = PEINE_MOIS.search(texte)
-        if m and _nombre(m.group(1)):
-            return {"texte": m.group(0), "annees": round(_nombre(m.group(1)) / 12, 2),
-                    "sursis": bool(SURSIS.search(texte)), "media": a["media"]}
+        titre = a["titre"]
+        if not DECISION.search(titre) or EXCLUS.search(titre):
+            continue
+        for texte in (titre, f"{titre} {a.get('extrait', '')}"):
+            m = PERPETUITE.search(texte)
+            if m:
+                return {"texte": "réclusion criminelle à perpétuité", "annees": 999, "sursis": False, "media": a["media"]}
+            m = PEINE_ANS.search(texte)
+            if m and _nombre(m.group(1)):
+                return {"texte": m.group(0), "annees": _nombre(m.group(1)), "sursis": bool(SURSIS.search(texte)),
+                        "media": a["media"]}
+            m = PEINE_MOIS.search(texte)
+            if m and _nombre(m.group(1)):
+                return {"texte": m.group(0), "annees": round(_nombre(m.group(1)) / 12, 2),
+                        "sursis": bool(SURSIS.search(texte)), "media": a["media"]}
     return None
 
 

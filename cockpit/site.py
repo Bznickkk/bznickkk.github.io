@@ -72,7 +72,10 @@ def _ecrire_json(chemin, donnees):
 
 
 def _region_majoritaire(sujet):
-    regions = Counter(a["loc"]["region"] for a in sujet["articles"] if a.get("loc") and a["loc"].get("region") in REGIONS)
+    # Seuls les articles où une commune est vraiment citée comptent : un sujet national repris
+    # par un journal régional ne devient pas « régional » pour autant.
+    regions = Counter(a["loc"]["region"] for a in sujet["articles"]
+                      if a.get("loc") and a["loc"].get("commune") and a["loc"].get("region") in REGIONS)
     if not regions:
         return None
     region, n = regions.most_common(1)[0]
@@ -151,10 +154,15 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         s["nb_regionaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "regional")
         s["rubrique"] = _rubrique(s, rubriques)
         # Angle mort : sujet traité par plusieurs sources mais presque pas par les grands médias français
-        s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_nationaux"] <= 1
+        # (un fait divers local que la presse nationale ne reprend pas n'est pas un angle mort)
+        s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_nationaux"] <= 1 and not s["region"]
         s["absents"] = [m for m in nationaux_actifs if m not in s["medias"]] if s["nb_medias"] >= 3 else []
         s["peine"] = peines_index.get(peine_par_sujet.get(s["id"]))
         s["justice"] = contexte(peine_par_sujet[s["id"]], peines_prononcees.get(s["id"])) if s["id"] in peine_par_sujet else None
+        # Garde-fou : une peine supérieure au maximum légal veut dire que l'infraction a été mal reconnue
+        j = s["justice"]
+        if j and j.get("prononcee") and j["fr"].get("annees") and j["prononcee"]["annees"] > j["fr"]["annees"]:
+            s["peine"], s["justice"] = None, None
 
     # National : sujets repris par au moins 2 médias non régionaux, ou sans ancrage régional
     nationaux = [s for s in sujets if s["nb_medias"] >= 2 and (s["nb_nationaux"] >= 2 or not s["region"])][:40]

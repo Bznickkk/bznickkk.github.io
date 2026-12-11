@@ -26,7 +26,7 @@ pays:
 infractions:
   - id: meurtre
     libelle: Meurtre (homicide volontaire sans circonstance aggravante)
-    mots_cles: [meurtre, "homicide volontaire", "tué", "tuée"]
+    mots_cles: [meurtre, "homicide volontaire"]
     peines:
       FR: {max: "30 ans de réclusion criminelle", annees: 30, texte: "Code pénal, art. 221-1", source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417561"}
       DE: {max: "Perpétuité dans les cas particulièrement graves (sinon 15 ans)", annees: 999, texte: "StGB § 212 al. 2 (Totschlag) et § 38", source: "https://www.gesetze-im-internet.de/stgb/__212.html"}

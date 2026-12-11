@@ -1,0 +1,144 @@
+"""Test complet de la chaîne sans accès réseau.
+
+Simule des flux RSS, le référentiel des communes et un fournisseur d'IA,
+puis génère le site dans un dossier temporaire.
+Usage : python -m tests.test_hors_ligne
+"""
+
+import json
+import shutil
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import cockpit.collecte as collecte
+import cockpit.config as config
+import cockpit.localisation as localisation
+import cockpit.resume as resume
+import cockpit.site as site
+
+MAINTENANT = datetime.now(timezone.utc)
+
+
+def _rss(items):
+    corps = "".join(
+        f"<item><title>{t}</title><link>{l}</link><description>{d}</description>"
+        f"<pubDate>{(MAINTENANT - timedelta(hours=h)).strftime('%a, %d %b %Y %H:%M:%S +0000')}</pubDate></item>"
+        for t, l, d, h in items)
+    return f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{corps}</channel></rss>'.encode()
+
+
+FLUX = {
+    "https://a.test/rss": _rss([
+        ("Incendie à Alès : un entrepôt détruit dans la nuit", "https://a.test/1", "Les pompiers du Gard sont intervenus à Alès.", 2),
+        ("Réforme des retraites : le gouvernement présente son texte au Conseil des ministres", "https://a.test/2", "Le texte prévoit un report de l'âge légal.", 3),
+        ("Meurtre à Nîmes : l'accusé condamné à 25 ans de réclusion criminelle", "https://a.test/3", "La cour d'assises du Gard a rendu son verdict.", 5),
+    ]),
+    "https://b.test/rss": _rss([
+        ("Alès : un violent incendie ravage un entrepôt, pas de blessé", "https://b.test/1", "Incendie dans un entrepôt à Alès cette nuit.", 1),
+        ("Retraites : le gouvernement dévoile son texte de réforme en Conseil des ministres", "https://b.test/2", "Report de l'âge légal au menu de la réforme.", 2),
+        ("Nîmes : 25 ans de réclusion pour le meurtre de son voisin, l'accusé condamné", "https://b.test/3", "Verdict de la cour d'assises du Gard pour ce meurtre.", 6),
+    ]),
+    "https://c.test/rss": _rss([
+        ("Réforme des retraites : ce que contient le texte du gouvernement", "https://c.test/2", "Conseil des ministres, âge légal, réforme.", 4),
+        ("Lyon : ouverture d'une nouvelle ligne de tramway", "https://c.test/4", "La métropole de Lyon inaugure la ligne.", 8),
+    ]),
+}
+
+MEDIAS = [
+    {"nom": "Journal A", "type": "national", "flux": "https://a.test/rss", "site": "https://a.test"},
+    {"nom": "Journal B", "type": "regional", "region": "76", "flux": "https://b.test/rss", "site": "https://b.test"},
+    {"nom": "Journal C", "type": "public", "flux": "https://c.test/rss", "site": "https://c.test"},
+    {"nom": "Journal mort", "type": "national", "flux": "https://mort.test/rss", "site": "https://mort.test"},
+]
+
+REFERENTIEL = {
+    "communes": [
+        {"nom": "Alès", "code": "30007", "codeDepartement": "30", "codeRegion": "76", "population": 42000, "lat": 44.12, "lon": 4.08},
+        {"nom": "Nîmes", "code": "30189", "codeDepartement": "30", "codeRegion": "76", "population": 148000, "lat": 43.84, "lon": 4.36},
+        {"nom": "Lyon", "code": "69123", "codeDepartement": "69", "codeRegion": "84", "population": 520000, "lat": 45.76, "lon": 4.83},
+        {"nom": "Tours", "code": "37261", "codeDepartement": "37", "codeRegion": "24", "population": 136000, "lat": 47.39, "lon": 0.69},
+    ],
+    "departements": {"30": "Gard", "69": "Rhône", "37": "Indre-et-Loire"},
+}
+
+
+class Reponse:
+    def __init__(self, contenu, code=200):
+        self.content, self.status_code, self.text = contenu, code, contenu.decode(errors="ignore")
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise collecte.requests.HTTPError(str(self.status_code))
+
+
+def faux_get(url, **kw):
+    if url in FLUX:
+        return Reponse(FLUX[url])
+    return Reponse(b"", 404)
+
+
+def faux_generer(prompt, systeme="", max_tokens=0):
+    return "TITRE: Titre neutre de test\nRÉSUMÉ: Résumé factuel de test.\nDIVERGENCES: Le Journal A insiste sur un point."
+
+
+ELECTIONS = {
+    "election": {"nom": "Test", "premier_tour": "2027-04-18", "second_tour": "2027-05-02", "fin_parrainages": "2027-03-12", "source_dates": "https://x.test"},
+    "candidats": [{"nom": "Jean Test", "mots_cles": ["gouvernement"], "parti": "Parti A", "statut": "declare",
+                   "faits": [{"categorie": "enquete", "date": "2026-01-01", "resume": "Fait de test.", "source": "https://x.test", "reponse": "Conteste."}]}],
+}
+_vrai_yaml = site.charger_yaml
+
+
+def faux_yaml(nom):
+    return ELECTIONS if nom == "elections.yaml" else _vrai_yaml(nom)
+
+
+def main():
+    tmp = Path(tempfile.mkdtemp())
+    data, public = tmp / "data", tmp / "public"
+    with mock.patch.object(config, "DOSSIER_DATA", data), \
+         mock.patch.object(collecte, "DOSSIER_DATA", data), \
+         mock.patch.object(collecte, "DOSSIER_ARTICLES", data / "articles"), \
+         mock.patch.object(resume, "CACHE", data / "resumes.json"), \
+         mock.patch.object(resume, "DOSSIER_DATA", data), \
+         mock.patch.object(resume, "PAUSE_ENTRE_APPELS", 0), \
+         mock.patch.object(resume, "generer", faux_generer), \
+         mock.patch.object(site, "DOSSIER_SITE", public), \
+         mock.patch.object(site, "charger_medias", lambda: MEDIAS), \
+         mock.patch.object(site, "charger_yaml", faux_yaml), \
+         mock.patch.object(localisation, "charger_referentiel", lambda: REFERENTIEL), \
+         mock.patch.object(collecte.requests, "get", faux_get):
+        from cockpit import pipeline
+        with mock.patch.object(pipeline, "collecter", lambda: collecte.collecter(MEDIAS, threads=2)):
+            pipeline.main([])
+
+    rapport = json.loads((data / "rapport_flux.json").read_text())
+    assert sum(1 for r in rapport["sources"] if r["articles"]) == 3, rapport
+    sujets = list((public / "sujet").glob("*.html"))
+    assert len(sujets) >= 3, sujets
+    index = (public / "index.html").read_text()
+    assert "Titre neutre de test" in index
+    occitanie = (public / "region" / "occitanie.html").read_text()
+    assert "Alès" in occitanie and "30 Gard" in occitanie
+    justice = [p for p in sujets if "La peine dans cette affaire" in p.read_text()]
+    assert justice, "le sujet meurtre doit afficher le comparatif des peines"
+    t = justice[0].read_text(); assert "30 ans de réclusion criminelle" in t and "25 ans de réclusion" in t and "83 %" in t and "Fausse monnaie" in t
+    assert "Lyon" in (public / "region" / "auvergne-rhone-alpes.html").read_text()
+    assert "indisponible" in (public / "sources.html").read_text()
+    import json as j
+    dep30 = j.loads((public / "donnees" / "dep" / "30.json").read_text())
+    assert any(a[4] == "Alès" and a[6] == 44.12 for a in dep30)
+    assert len(j.loads((public / "donnees" / "recherche.json").read_text())) == 8
+    assert (public / "donnees" / "communes.json").exists() and (public / "donnees" / "region" / "76.json").exists()
+    cand = (public / "candidat" / "jean-test.html").read_text()
+    assert "Enquête ou information judiciaire" in cand and "Conteste." in cand and "Retraites" in cand
+    assert "Occitanie" in (public / "newsletter" / "occitanie.html").read_text()
+    assert "bientôt" in (public / "newsletter.html").read_text()
+    print(f"\nTEST OK — site généré dans {public}")
+    return public
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,163 @@
+# Liste des sources de Libra Média.
+#
+# Chaque média a :
+#   nom     : nom affiché
+#   flux    : adresse du flux RSS (si connue)
+#   site    : page d'accueil. Si "flux" est vide ou ne répond plus, le script
+#             cherche tout seul le flux RSS déclaré dans la page d'accueil.
+#   type    : national | regional | public | pure_player | international | agence
+#   region  : code de région INSEE pour les médias régionaux (vide si national)
+#
+# Les adresses de flux ci-dessous n'ont PAS pu être testées depuis l'endroit où
+# le projet a été construit. Le script "python -m cockpit.verifier" les teste
+# toutes et produit un rapport (data/rapport_flux.json). Les flux morts sont
+# ignorés automatiquement, puis on corrige la liste à la main.
+#
+# Codes région INSEE : 11 Île-de-France, 24 Centre-Val de Loire,
+# 27 Bourgogne-Franche-Comté, 28 Normandie, 32 Hauts-de-France, 44 Grand Est,
+# 52 Pays de la Loire, 53 Bretagne, 75 Nouvelle-Aquitaine, 76 Occitanie,
+# 84 Auvergne-Rhône-Alpes, 93 Provence-Alpes-Côte d'Azur, 94 Corse.
+# Outre-mer : 01 Guadeloupe, 02 Martinique, 03 Guyane, 04 La Réunion, 06 Mayotte.
+
+medias:
+  # ---------- Presse et sites nationaux ----------
+  - {nom: Le Monde, type: national, flux: "https://www.lemonde.fr/rss/une.xml", site: "https://www.lemonde.fr"}
+  - {nom: Le Figaro, type: national, flux: "https://www.lefigaro.fr/rss/figaro_actualites.xml", site: "https://www.lefigaro.fr"}
+  - {nom: Libération, type: national, flux: "https://www.liberation.fr/arc/outboundfeeds/rss/?outputType=xml", site: "https://www.liberation.fr"}
+  - {nom: Le Parisien, type: national, flux: "https://feeds.leparisien.fr/leparisien/rss", site: "https://www.leparisien.fr"}
+  - {nom: 20 Minutes, type: national, flux: "https://www.20minutes.fr/feeds/rss-une.xml", site: "https://www.20minutes.fr"}
+  - {nom: L'Humanité, type: national, flux: "https://www.humanite.fr/feed", site: "https://www.humanite.fr"}
+  - {nom: La Croix, type: national, flux: "", site: "https://www.la-croix.com"}
+  - {nom: Les Échos, type: national, flux: "https://syndication.lesechos.fr/rss/rss_une.xml", site: "https://www.lesechos.fr"}
+  - {nom: L'Opinion, type: national, flux: "", site: "https://www.lopinion.fr"}
+  - {nom: Le Point, type: national, flux: "https://www.lepoint.fr/rss.xml", site: "https://www.lepoint.fr"}
+  - {nom: L'Express, type: national, flux: "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml", site: "https://www.lexpress.fr"}
+  - {nom: Le Nouvel Obs, type: national, flux: "", site: "https://www.nouvelobs.com"}
+  - {nom: Marianne, type: national, flux: "", site: "https://www.marianne.net"}
+  - {nom: Valeurs actuelles, type: national, flux: "", site: "https://www.valeursactuelles.com"}
+  - {nom: Le JDD, type: national, flux: "", site: "https://www.lejdd.fr"}
+  - {nom: Le Figaro Vox, type: national, flux: "", site: "https://www.lefigaro.fr/vox"}
+  - {nom: Causeur, type: national, flux: "", site: "https://www.causeur.fr"}
+  - {nom: Challenges, type: national, flux: "", site: "https://www.challenges.fr"}
+  - {nom: Le Canard enchaîné, type: national, flux: "", site: "https://www.lecanardenchaine.fr"}
+  - {nom: Mediapart, type: pure_player, flux: "https://www.mediapart.fr/articles/feed", site: "https://www.mediapart.fr"}
+  - {nom: Reporterre, type: pure_player, flux: "", site: "https://reporterre.net"}
+  - {nom: Blast, type: pure_player, flux: "", site: "https://www.blast-info.fr"}
+  - {nom: Le Média, type: pure_player, flux: "", site: "https://www.lemediatv.fr"}
+  - {nom: Atlantico, type: pure_player, flux: "", site: "https://atlantico.fr"}
+  - {nom: Boulevard Voltaire, type: pure_player, flux: "", site: "https://www.bvoltaire.fr"}
+  - {nom: Contexte, type: pure_player, flux: "", site: "https://www.contexte.com"}
+  - {nom: Slate, type: pure_player, flux: "", site: "https://www.slate.fr"}
+  - {nom: HuffPost France, type: pure_player, flux: "", site: "https://www.huffingtonpost.fr"}
+  - {nom: Brut, type: pure_player, flux: "", site: "https://www.brut.media/fr"}
+  - {nom: Public Sénat, type: public, flux: "", site: "https://www.publicsenat.fr"}
+  - {nom: LCP, type: public, flux: "", site: "https://lcp.fr"}
+
+  # ---------- Radio et télévision ----------
+  - {nom: franceinfo, type: public, flux: "https://www.francetvinfo.fr/titres.rss", site: "https://www.francetvinfo.fr"}
+  - {nom: France Inter, type: public, flux: "", site: "https://www.radiofrance.fr/franceinter"}
+  - {nom: France Culture, type: public, flux: "", site: "https://www.radiofrance.fr/franceculture"}
+  - {nom: RFI, type: public, flux: "https://www.rfi.fr/fr/rss", site: "https://www.rfi.fr"}
+  - {nom: France 24, type: public, flux: "https://www.france24.com/fr/rss", site: "https://www.france24.com/fr"}
+  - {nom: BFMTV, type: national, flux: "https://www.bfmtv.com/rss/news-24-7/", site: "https://www.bfmtv.com"}
+  - {nom: CNews, type: national, flux: "", site: "https://www.cnews.fr"}
+  - {nom: Europe 1, type: national, flux: "", site: "https://www.europe1.fr"}
+  - {nom: RTL, type: national, flux: "", site: "https://www.rtl.fr"}
+  - {nom: TF1 Info, type: national, flux: "", site: "https://www.tf1info.fr"}
+  - {nom: LCI, type: national, flux: "", site: "https://www.tf1info.fr"}
+  - {nom: RMC, type: national, flux: "", site: "https://rmc.bfmtv.com"}
+  - {nom: Sud Radio, type: national, flux: "", site: "https://www.sudradio.fr"}
+  - {nom: Arte, type: public, flux: "", site: "https://www.arte.tv/fr"}
+
+  # ---------- Presse quotidienne régionale ----------
+  - {nom: Ouest-France, type: regional, region: "53", flux: "https://www.ouest-france.fr/rss/une", site: "https://www.ouest-france.fr"}
+  - {nom: Le Télégramme, type: regional, region: "53", flux: "", site: "https://www.letelegramme.fr"}
+  - {nom: Sud Ouest, type: regional, region: "75", flux: "", site: "https://www.sudouest.fr"}
+  - {nom: La Nouvelle République, type: regional, region: "24", flux: "", site: "https://www.lanouvellerepublique.fr"}
+  - {nom: La Montagne, type: regional, region: "84", flux: "", site: "https://www.lamontagne.fr"}
+  - {nom: Le Progrès, type: regional, region: "84", flux: "", site: "https://www.leprogres.fr"}
+  - {nom: Le Dauphiné libéré, type: regional, region: "84", flux: "", site: "https://www.ledauphine.com"}
+  - {nom: Lyon Mag, type: regional, region: "84", flux: "", site: "https://www.lyonmag.com"}
+  - {nom: Midi Libre, type: regional, region: "76", flux: "", site: "https://www.midilibre.fr"}
+  - {nom: La Dépêche du Midi, type: regional, region: "76", flux: "", site: "https://www.ladepeche.fr"}
+  - {nom: L'Indépendant, type: regional, region: "76", flux: "", site: "https://www.lindependant.fr"}
+  - {nom: Objectif Gard, type: regional, region: "76", flux: "", site: "https://www.objectifgard.com"}
+  - {nom: Métropolitain, type: regional, region: "76", flux: "", site: "https://www.metropolitain.fr"}
+  - {nom: La Provence, type: regional, region: "93", flux: "", site: "https://www.laprovence.com"}
+  - {nom: Nice-Matin, type: regional, region: "93", flux: "", site: "https://www.nicematin.com"}
+  - {nom: Var-Matin, type: regional, region: "93", flux: "", site: "https://www.varmatin.com"}
+  - {nom: Corse-Matin, type: regional, region: "94", flux: "", site: "https://www.corsematin.com"}
+  - {nom: La Voix du Nord, type: regional, region: "32", flux: "", site: "https://www.lavoixdunord.fr"}
+  - {nom: Le Courrier picard, type: regional, region: "32", flux: "", site: "https://www.courrier-picard.fr"}
+  - {nom: Nord Littoral, type: regional, region: "32", flux: "", site: "https://www.nordlittoral.fr"}
+  - {nom: L'Est Républicain, type: regional, region: "44", flux: "", site: "https://www.estrepublicain.fr"}
+  - {nom: Dernières Nouvelles d'Alsace, type: regional, region: "44", flux: "", site: "https://www.dna.fr"}
+  - {nom: L'Alsace, type: regional, region: "44", flux: "", site: "https://www.lalsace.fr"}
+  - {nom: Le Républicain lorrain, type: regional, region: "44", flux: "", site: "https://www.republicain-lorrain.fr"}
+  - {nom: L'Union, type: regional, region: "44", flux: "", site: "https://www.lunion.fr"}
+  - {nom: Vosges Matin, type: regional, region: "44", flux: "", site: "https://www.vosgesmatin.fr"}
+  - {nom: Le Bien public, type: regional, region: "27", flux: "", site: "https://www.bienpublic.com"}
+  - {nom: Le Journal de Saône-et-Loire, type: regional, region: "27", flux: "", site: "https://www.lejsl.com"}
+  - {nom: L'Est éclair, type: regional, region: "44", flux: "", site: "https://www.lest-eclair.fr"}
+  - {nom: L'Yonne républicaine, type: regional, region: "27", flux: "", site: "https://www.lyonne.fr"}
+  - {nom: Paris-Normandie, type: regional, region: "28", flux: "", site: "https://www.paris-normandie.fr"}
+  - {nom: Actu.fr, type: regional, region: "", flux: "", site: "https://actu.fr"}
+  - {nom: Le Maine libre, type: regional, region: "52", flux: "", site: "https://www.lemainelibre.fr"}
+  - {nom: Presse Océan, type: regional, region: "52", flux: "", site: "https://www.presseocean.fr"}
+  - {nom: Le Courrier de l'Ouest, type: regional, region: "52", flux: "", site: "https://www.courrierdelouest.fr"}
+  - {nom: La Charente libre, type: regional, region: "75", flux: "", site: "https://www.charentelibre.fr"}
+  - {nom: Le Populaire du Centre, type: regional, region: "75", flux: "", site: "https://www.lepopulaire.fr"}
+  - {nom: La République des Pyrénées, type: regional, region: "75", flux: "", site: "https://www.larepubliquedespyrenees.fr"}
+  - {nom: Le Berry républicain, type: regional, region: "24", flux: "", site: "https://www.leberry.fr"}
+  - {nom: La République du Centre, type: regional, region: "24", flux: "", site: "https://www.larep.fr"}
+  - {nom: Actu Lyon, type: regional, region: "84", flux: "", site: "https://actu.fr/auvergne-rhone-alpes/lyon_69123"}
+  - {nom: Le Journal de l'île de La Réunion, type: regional, region: "04", flux: "", site: "https://www.clicanoo.re"}
+  - {nom: France-Antilles Martinique, type: regional, region: "02", flux: "", site: "https://www.martinique.franceantilles.fr"}
+  - {nom: France-Antilles Guadeloupe, type: regional, region: "01", flux: "", site: "https://www.guadeloupe.franceantilles.fr"}
+
+  # ---------- France 3 Régions (service public) ----------
+  - {nom: France 3 Auvergne-Rhône-Alpes, type: public, region: "84", flux: "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/rss", site: "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes"}
+  - {nom: France 3 Bourgogne-Franche-Comté, type: public, region: "27", flux: "https://france3-regions.francetvinfo.fr/bourgogne-franche-comte/rss", site: "https://france3-regions.francetvinfo.fr/bourgogne-franche-comte"}
+  - {nom: France 3 Bretagne, type: public, region: "53", flux: "https://france3-regions.francetvinfo.fr/bretagne/rss", site: "https://france3-regions.francetvinfo.fr/bretagne"}
+  - {nom: France 3 Centre-Val de Loire, type: public, region: "24", flux: "https://france3-regions.francetvinfo.fr/centre-val-de-loire/rss", site: "https://france3-regions.francetvinfo.fr/centre-val-de-loire"}
+  - {nom: France 3 Corse ViaStella, type: public, region: "94", flux: "https://france3-regions.francetvinfo.fr/corse/rss", site: "https://france3-regions.francetvinfo.fr/corse"}
+  - {nom: France 3 Grand Est, type: public, region: "44", flux: "https://france3-regions.francetvinfo.fr/grand-est/rss", site: "https://france3-regions.francetvinfo.fr/grand-est"}
+  - {nom: France 3 Hauts-de-France, type: public, region: "32", flux: "https://france3-regions.francetvinfo.fr/hauts-de-france/rss", site: "https://france3-regions.francetvinfo.fr/hauts-de-france"}
+  - {nom: France 3 Normandie, type: public, region: "28", flux: "https://france3-regions.francetvinfo.fr/normandie/rss", site: "https://france3-regions.francetvinfo.fr/normandie"}
+  - {nom: France 3 Nouvelle-Aquitaine, type: public, region: "75", flux: "https://france3-regions.francetvinfo.fr/nouvelle-aquitaine/rss", site: "https://france3-regions.francetvinfo.fr/nouvelle-aquitaine"}
+  - {nom: France 3 Occitanie, type: public, region: "76", flux: "https://france3-regions.francetvinfo.fr/occitanie/rss", site: "https://france3-regions.francetvinfo.fr/occitanie"}
+  - {nom: France 3 Paris Île-de-France, type: public, region: "11", flux: "https://france3-regions.francetvinfo.fr/paris-ile-de-france/rss", site: "https://france3-regions.francetvinfo.fr/paris-ile-de-france"}
+  - {nom: France 3 Pays de la Loire, type: public, region: "52", flux: "https://france3-regions.francetvinfo.fr/pays-de-la-loire/rss", site: "https://france3-regions.francetvinfo.fr/pays-de-la-loire"}
+  - {nom: France 3 Provence-Alpes-Côte d'Azur, type: public, region: "93", flux: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/rss", site: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur"}
+  - {nom: Outre-mer la 1ère, type: public, region: "", flux: "", site: "https://la1ere.francetvinfo.fr"}
+
+  # ---------- Agences et institutions (sources primaires) ----------
+  - {nom: Vie publique, type: agence, flux: "", site: "https://www.vie-publique.fr"}
+  - {nom: Sénat (actualités), type: agence, flux: "", site: "https://www.senat.fr"}
+  - {nom: Assemblée nationale (actualités), type: agence, flux: "", site: "https://www.assemblee-nationale.fr"}
+
+  # ---------- International (pour couvrir ce que la presse française reprend peu) ----------
+  # Sources de plusieurs pays et de points de vue différents, notamment sur le Proche-Orient.
+  - {nom: AFP (fil public), type: agence, flux: "", site: "https://www.afp.com/fr"}
+  - {nom: Euronews, type: international, flux: "", site: "https://fr.euronews.com"}
+  - {nom: TV5Monde Info, type: international, flux: "", site: "https://information.tv5monde.com"}
+  - {nom: Deutsche Welle (français), type: international, flux: "", site: "https://www.dw.com/fr"}
+  - {nom: Le Soir (Belgique), type: international, flux: "", site: "https://www.lesoir.be"}
+  - {nom: RTBF, type: international, flux: "", site: "https://www.rtbf.be/info"}
+  - {nom: Le Temps (Suisse), type: international, flux: "", site: "https://www.letemps.ch"}
+  - {nom: RTS Info, type: international, flux: "", site: "https://www.rts.ch/info"}
+  - {nom: Radio-Canada, type: international, flux: "", site: "https://ici.radio-canada.ca/info"}
+  - {nom: Jeune Afrique, type: international, flux: "", site: "https://www.jeuneafrique.com"}
+  - {nom: L'Orient-Le Jour (Liban), type: international, flux: "", site: "https://www.lorientlejour.com"}
+  - {nom: i24NEWS (français), type: international, flux: "", site: "https://www.i24news.tv/fr"}
+  - {nom: The Times of Israel (français), type: international, flux: "", site: "https://fr.timesofisrael.com"}
+  - {nom: Haaretz, type: international, flux: "", site: "https://www.haaretz.com"}
+  - {nom: The Jerusalem Post, type: international, flux: "", site: "https://www.jpost.com"}
+  - {nom: Al Jazeera, type: international, flux: "https://www.aljazeera.com/xml/rss/all.xml", site: "https://www.aljazeera.com"}
+  - {nom: Middle East Eye (français), type: international, flux: "", site: "https://www.middleeasteye.net/fr"}
+  - {nom: BBC News, type: international, flux: "https://feeds.bbci.co.uk/news/world/rss.xml", site: "https://www.bbc.com/news"}
+  - {nom: The Guardian, type: international, flux: "https://www.theguardian.com/world/rss", site: "https://www.theguardian.com"}
+  - {nom: The New York Times, type: international, flux: "", site: "https://www.nytimes.com"}
+  - {nom: Fox News, type: international, flux: "", site: "https://www.foxnews.com"}
+  - {nom: Kyiv Independent, type: international, flux: "", site: "https://kyivindependent.com"}
+  - {nom: Meduza (Russie, en exil), type: international, flux: "", site: "https://meduza.io/en"}

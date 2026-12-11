@@ -1,0 +1,30 @@
+# Élection présidentielle 2027
+#
+# Règle d'impartialité : chaque candidat a exactement la même fiche.
+# Rien n'est ajouté sans source datée. Les faits judiciaires sont classés
+# selon leur niveau, pour que le lecteur sache exactement de quoi il s'agit :
+#   condamnation_definitive     : décision devenue définitive
+#   condamnation_non_definitive : condamnation frappée d'appel ou de pourvoi
+#   mise_en_examen              : la personne est mise en examen (présumée innocente)
+#   enquete                     : enquête ou information judiciaire en cours
+#   accusation                  : accusation publique, polémique, rapport (pas de procédure)
+# Chaque élément doit avoir : date, resume, source (lien), reponse (réaction de la
+# personne ou de son parti, si elle existe).
+
+election:
+  nom: Élection présidentielle 2027
+  premier_tour: "2027-04-18"
+  second_tour: "2027-05-02"
+  fin_parrainages: "2027-03-12"
+  source_dates: "https://www.publicsenat.fr/actualites/politique/election-presidentielle-2027-qui-sont-les-candidats-declares-ou-presque"
+
+# Liste à compléter. Exemple de fiche :
+# - nom: Prénom Nom
+#   mots_cles: ["Prénom Nom", "Nom"]      # pour retrouver les articles qui le citent
+#   parti: Nom du parti
+#   statut: declare | primaire | pressenti | parrainages_valides
+#   site: https://...
+#   programme: https://...                 # lien vers le programme officiel
+#   source_statut: https://...             # article qui confirme la candidature
+#   faits: []                              # voir les catégories ci-dessus
+candidats: []

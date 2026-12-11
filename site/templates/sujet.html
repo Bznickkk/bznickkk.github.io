@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titre %}{{ s.synthese.titre if s.synthese and s.synthese.titre else s.titre }}{% endblock %}
+{% block contenu %}
+<article class="sujet">
+  <p class="fil"><a href="{{ base }}index.html">À la une</a>{% if s.region %} · <a href="{{ base }}region/{{ REGIONS[s.region][1] }}.html">{{ REGIONS[s.region][0] }}</a>{% endif %}</p>
+  <h1>{{ s.synthese.titre if s.synthese and s.synthese.titre else s.titre }}</h1>
+  <p class="meta">{{ s.nb_medias }} média{{ 's' if s.nb_medias > 1 }}, {{ s.articles|length }} article{{ 's' if s.articles|length > 1 }}. Dernier article : {{ s.date | date_fr }}.</p>
+
+  {% if s.synthese %}
+  <section class="synthese">
+    <h2>Ce que disent les sources</h2>
+    <p>{{ s.synthese.resume }}</p>
+    {% if s.synthese.divergences %}<h3>Différences de traitement</h3><p>{{ s.synthese.divergences }}</p>{% endif %}
+    <p class="avertissement">Résumé rédigé automatiquement par une intelligence artificielle à partir des titres ci-dessous. Il peut contenir des erreurs : les articles d'origine font foi.</p>
+  </section>
+  {% endif %}
+
+  {% if s.justice %}{% set j = s.justice %}
+  <section class="peines-sujet">
+    <h2>La peine dans cette affaire, comparée à la loi</h2>
+    {% if j.prononcee %}
+    <p class="prononcee">Peine prononcée, d'après {{ j.prononcee.media }} : <strong>{{ j.prononcee.texte }}</strong>{% if j.prononcee.sursis %} (avec une part de sursis){% endif %}.</p>
+    {% else %}
+    <p class="meta">La peine prononcée n'apparaît pas clairement dans les titres. Consultez les articles ci-dessous.</p>
+    {% endif %}
+    <p>Infraction rapprochée : <strong>{{ j.infraction.libelle }}</strong>. En France, la loi prévoit au maximum <strong>{{ j.fr.max }}</strong> (<a href="{{ j.fr.source }}" rel="noopener" target="_blank">{{ j.fr.texte }}</a>).</p>
+    {% if j.infraction.note %}<p class="alerte">{{ j.infraction.note }}</p>{% endif %}
+    {% if j.part_du_max is defined %}
+    <div class="jauge"><div style="width: {{ [j.part_du_max, 100] | min }}%"></div></div>
+    <p class="meta">La peine prononcée représente {{ j.part_du_max }} % du maximum prévu par la loi française.</p>
+    {% endif %}
+
+    <h3>Ce que prévoit la loi ailleurs pour une infraction comparable</h3>
+    <table class="tableau-peines">
+      <tr>{% for c in j.infraction.cases if c.code != "FR" %}<th>{{ c.pays }}</th>{% endfor %}</tr>
+      <tr>{% for c in j.infraction.cases if c.code != "FR" %}<td class="{{ c.ecart or '' }}">{% if c.max %}{{ c.max }}<small><a href="{{ c.source }}" rel="noopener" target="_blank">{{ c.texte }}</a></small>{% else %}<em>à compléter</em>{% endif %}</td>{% endfor %}</tr>
+    </table>
+    <p class="meta">Ce sont des maximums prévus par la loi. On ne peut pas en déduire la peine qu'un tribunal étranger aurait prononcée : les juges tiennent compte des faits, du passé de l'accusé et d'autres éléments propres à chaque pays.</p>
+
+    {% if j.plus_lourdes %}
+    <h3>En France, ces infractions sont punies aussi lourdement ou plus</h3>
+    <ul class="echelle">
+      {% for e in j.plus_lourdes %}<li><span>{{ e.libelle }}</span><strong>{{ e.max }}</strong><small><a href="{{ e.source }}" rel="noopener" target="_blank">{{ e.texte }}</a></small></li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p class="meta">Les personnes non définitivement condamnées sont présumées innocentes. <a href="{{ base }}peines.html">Toutes les peines comparées</a></p>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Couverture</h2>
+    {% if s.angle_mort %}<p class="alerte">Sujet peu repris en France : {{ s.nb_medias }} sources en parlent, dont {{ s.nb_nationaux }} grand{{ 's' if s.nb_nationaux > 1 }} média{{ 's' if s.nb_nationaux > 1 }} national français.</p>{% endif %}
+    <p class="couverture">{% for c in s.couverture %}<span>{{ c.type }} : {{ c.n }}</span>{% endfor %}</p>
+    {% if s.absents %}<p class="absents">Médias nationaux suivis qui n'en ont pas parlé (dans leur flux principal) : {{ s.absents | join(", ") }}.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Tous les articles</h2>
+    <ul class="articles">
+    {% for a in s.articles %}
+      <li><span class="media">{{ a.media }}</span> <a href="{{ a.lien }}" rel="noopener" target="_blank">{{ a.titre }}</a> <time>{{ a.date | date_fr }}</time>{% if a.loc and a.loc.commune %} <span class="lieu">{{ a.loc.commune }}</span>{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </section>
+</article>
+{% endblock %}

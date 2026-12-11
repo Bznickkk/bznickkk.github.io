@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>{{ NOM_SITE }} · {{ region_nom }}</title></head>
+<body style="margin:0;background:#f4f4f2;font-family:Arial,sans-serif;color:#16181d">
+<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#fff;margin:20px 0;padding:24px">
+<tr><td style="font:bold 24px Georgia,serif;border-bottom:3px solid #16181d;padding-bottom:10px">Libra<span style="color:#1f4fd1">Média</span> · {{ region_nom }}</td></tr>
+<tr><td><h2 style="font:bold 19px Georgia,serif;margin:22px 0 8px">En France cette semaine</h2>
+{% for s in nationaux %}<p style="margin:0 0 14px"><a href="{{ site_url }}sujet/{{ s.id }}.html" style="color:#16181d;font-weight:bold;text-decoration:none">{{ s.synthese.titre if s.synthese and s.synthese.titre else s.titre }}</a><br><span style="font-size:14px">{{ (s.synthese.resume if s.synthese else '') | truncate(220) }}</span><br><span style="font-size:12px;color:#5b616e">{{ s.nb_medias }} médias</span></p>{% endfor %}
+</td></tr>
+<tr><td><h2 style="font:bold 19px Georgia,serif;margin:22px 0 8px">En {{ region_nom }}</h2>
+{% for s in regionaux %}<p style="margin:0 0 14px"><a href="{{ site_url }}sujet/{{ s.id }}.html" style="color:#16181d;font-weight:bold;text-decoration:none">{{ s.synthese.titre if s.synthese and s.synthese.titre else s.titre }}</a><br><span style="font-size:12px;color:#5b616e">{{ s.nb_medias }} média{{ 's' if s.nb_medias > 1 }}</span></p>{% else %}<p>Peu d'actualité régionale cette semaine.</p>{% endfor %}
+</td></tr>
+<tr><td style="font-size:12px;color:#5b616e;border-top:1px solid #ddd;padding-top:12px">Résumés rédigés automatiquement à partir des articles de presse, à vérifier dans les articles d'origine.</td></tr>
+</table></td></tr></table></body></html>

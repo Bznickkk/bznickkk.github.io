@@ -1,0 +1,12 @@
+# Rubriques : un sujet est rangé dans la rubrique dont il contient le plus de mots-clés.
+# Les mots sont comparés sans accents ni majuscules. À enrichir librement.
+rubriques:
+  politique: {nom: Politique, mots: [gouvernement, ministre, assemblee, senat, depute, senateur, elysee, macron, president, presidentielle, election, municipales, parti, lfi, rn, renaissance, republicains, ps, ecologistes, motion de censure, "49.3", loi, reforme, premier ministre, maire, conseil municipal, conseil regional]}
+  international: {nom: International, mots: [israel, gaza, palestin, hamas, hezbollah, liban, iran, syrie, ukraine, russie, poutine, zelensky, etats-unis, trump, chine, otan, onu, union europeenne, bruxelles, allemagne, royaume-uni, afrique, algerie, maroc, tunisie, mali, niger, venezuela, guerre, frappe, cessez-le-feu, diplomatie, sanctions]}
+  justice: {nom: Justice et faits divers, mots: [proces, condamne, tribunal, cour d'assises, garde a vue, interpelle, enquete, parquet, juge, meurtre, assassinat, viol, agression, vol, trafic, stupefiants, police, gendarmerie, prison, incarcere, mis en examen, homicide, fusillade, rixe]}
+  economie: {nom: Économie et social, mots: [economie, inflation, prix, salaire, smic, chomage, emploi, entreprise, greve, syndicat, retraite, impot, budget, dette, croissance, bourse, banque, faillite, licenciement, pouvoir d'achat, carburant, electricite, logement, loyer]}
+  sante: {nom: Santé, mots: [sante, hopital, medecin, urgences, epidemie, virus, vaccin, maladie, cancer, medicament, ars, secu, assurance maladie]}
+  environnement: {nom: Environnement et climat, mots: [climat, rechauffement, canicule, secheresse, inondation, incendie, tempete, pollution, biodiversite, agriculteur, agriculture, eau, nucleaire, energie, eolien, meteo]}
+  societe: {nom: Société, mots: [ecole, education, enseignant, universite, immigration, migrants, religion, laicite, islam, antisemitisme, racisme, feminicide, violences, securite, quartier, jeunes, famille, handicap]}
+  sport: {nom: Sport, mots: [football, ligue 1, psg, om, rugby, tennis, cyclisme, tour de france, jeux olympiques, match, championnat, coupe du monde, euro]}
+  culture: {nom: Culture et médias, mots: [cinema, film, musique, concert, festival, livre, exposition, musee, television, serie, theatre, artiste]}

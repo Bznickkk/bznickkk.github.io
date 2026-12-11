@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Peines comparées{% endblock %}
+{% block contenu %}
+<h1>Peines maximales : la France face à ses voisins</h1>
+<p>Ce tableau compare la peine la plus lourde que la loi prévoit pour chaque infraction, en France et dans cinq pays européens. Il s'agit des maximums inscrits dans les codes pénaux, pas des peines réellement prononcées par les tribunaux, qui sont presque toujours inférieures.</p>
+<p>Les infractions ne se recoupent pas exactement d'un pays à l'autre. Le texte de loi de chaque pays est cité et relié à sa source officielle. Une case « à compléter » signifie que l'information n'a pas encore été vérifiée : nous préférons laisser une case vide plutôt que publier un chiffre approximatif.</p>
+<p class="legende"><span class="plus">Plus sévère qu'en France</span> <span class="moins">Moins sévère qu'en France</span> <span class="egal">Identique</span></p>
+<div class="defile">
+<table class="tableau-peines grand">
+  <tr><th>Infraction</th>{% for c in pays %}<th>{{ c.pays }}</th>{% endfor %}</tr>
+  {% for p in peines %}
+  <tr id="{{ p.id }}"><th>{{ p.libelle }}</th>
+    {% for c in p.cases %}<td class="{{ c.ecart or '' }}">{% if c.max %}{{ c.max }}<small><a href="{{ c.source }}" rel="noopener" target="_blank">{{ c.texte }}</a></small>{% else %}<em>à compléter</em>{% endif %}</td>{% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+<p class="meta">Textes vérifiés le 11 décembre 2026. Pour l'Allemagne, la durée maximale d'une peine de prison à temps est de 15 ans (§ 38 StGB) ; pour l'Italie, de 24 ans (art. 23 du code pénal). La Belgique applique un nouveau Code pénal depuis le 1er septembre 2026.</p>
+{% endblock %}

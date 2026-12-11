@@ -1,0 +1,219 @@
+"""Génère le site statique (dossier public/) à partir des données."""
+
+import json
+import os
+import re
+import shutil
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from .config import (DOSSIER_SITE, DOSSIER_STATIC, DOSSIER_TEMPLATES, NOM_SITE, REGIONS, SLOGAN, TYPES_MEDIA,
+                     charger_medias, charger_yaml)
+from .peines import contexte, tableau
+
+PARIS = ZoneInfo("Europe/Paris")
+MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+JOURS_RECHERCHE = 3
+
+CATEGORIES_FAITS = {
+    "condamnation_definitive": "Condamnation définitive",
+    "condamnation_non_definitive": "Condamnation non définitive (appel ou pourvoi en cours)",
+    "mise_en_examen": "Mise en examen",
+    "enquete": "Enquête ou information judiciaire en cours",
+    "accusation": "Accusations, polémiques et rapports (sans procédure judiciaire)",
+}
+
+
+def _date_fr(iso):
+    d = datetime.fromisoformat(iso).astimezone(PARIS) if "T" in iso else datetime.fromisoformat(iso)
+    if "T" not in iso:
+        return f"{d.day} {MOIS[d.month-1]} {d.year}"
+    return f"{d.day} {MOIS[d.month-1]} à {d:%H:%M}"
+
+
+def _slug(s):
+    s = "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def _env():
+    env = Environment(loader=FileSystemLoader(DOSSIER_TEMPLATES), autoescape=select_autoescape(["html"]))
+    env.filters["date_fr"] = _date_fr
+    env.filters["slug"] = _slug
+    env.globals.update(DEMO=bool(os.environ.get("LIBRA_DEMO")), RUBRIQUES=(charger_yaml("rubriques.yaml") or {}).get("rubriques", {}), NOM_SITE=NOM_SITE, SLOGAN=SLOGAN, REGIONS=REGIONS, TYPES_MEDIA=TYPES_MEDIA,
+                       CATEGORIES_FAITS=CATEGORIES_FAITS)
+    return env
+
+
+def _ecrire_json(chemin, donnees):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(donnees, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _region_majoritaire(sujet):
+    regions = Counter(a["loc"]["region"] for a in sujet["articles"] if a.get("loc") and a["loc"].get("region"))
+    if not regions:
+        return None
+    region, n = regions.most_common(1)[0]
+    return region if n >= max(1, len(sujet["articles"]) // 2) else None
+
+
+def _norm(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _rubrique(sujet, rubriques):
+    texte = " " + _norm(" ".join(a["titre"] + " " + a.get("extrait", "") for a in sujet["articles"][:8])) + " "
+    scores = {}
+    for cle, r in rubriques.items():
+        scores[cle] = sum(len(re.findall(r"\b" + re.escape(_norm(str(m))), texte)) for m in r["mots"])
+    meilleure = max(scores, key=scores.get) if scores else None
+    return meilleure if meilleure and scores[meilleure] > 0 else "autre"
+
+
+def _carte(s):
+    syn = s.get("synthese") or {}
+    return {"id": s["id"], "titre": syn.get("titre") or s["titre"], "resume": (syn.get("resume") or "")[:280],
+            "nb": s["nb_medias"], "n": len(s["articles"]), "date": s["date"], "medias": s["medias"][:6],
+            "justice": bool(s.get("peine")), "rubrique": s.get("rubrique", "autre")}
+
+
+def _article_compact(a):
+    loc = a.get("loc") or {}
+    return [a["titre"], a["lien"], a["media"], a["date"][:16], loc.get("commune", ""), loc.get("departement", ""),
+            loc.get("lat"), loc.get("lon")]
+
+
+def _cite(article, mots):
+    texte = f" {article['titre']} {article.get('extrait', '')} "
+    return any(re.search(r"\b" + re.escape(m) + r"\b", texte) for m in mots)
+
+
+def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_prononcees=None):
+    peines_prononcees = peines_prononcees or {}
+    env = _env()
+    if DOSSIER_SITE.exists():
+        shutil.rmtree(DOSSIER_SITE)
+    for d in ("sujet", "region", "candidat", "newsletter", "donnees/region", "donnees/dep"):
+        (DOSSIER_SITE / d).mkdir(parents=True, exist_ok=True)
+    shutil.copytree(DOSSIER_STATIC, DOSSIER_SITE / "static")
+
+    medias = charger_medias()
+    reglages = charger_yaml("site.yaml") or {}
+    elections = charger_yaml("elections.yaml") or {}
+    rubriques = (charger_yaml("rubriques.yaml") or {}).get("rubriques", {})
+    type_media = {m["nom"]: m.get("type", "national") for m in medias}
+    actifs = {r["media"] for r in rapport if r.get("articles")}
+    nationaux_actifs = sorted(m["nom"] for m in medias
+                              if m.get("type") in ("national", "public", "pure_player") and not m.get("region")
+                              and m["nom"] in actifs)
+    peines = tableau()
+    peines_index = {p["id"]: p for p in peines}
+    commun = {"maj": datetime.now(timezone.utc).isoformat(), "base": ""}
+    sous = {**commun, "base": "../"}
+
+    for s in sujets:
+        s["couverture"] = [{"type": TYPES_MEDIA.get(t, t), "n": n}
+                           for t, n in Counter(type_media.get(m, "national") for m in s["medias"]).most_common()]
+        s["region"] = _region_majoritaire(s)
+        s["nb_nationaux"] = sum(1 for m in s["medias"] if type_media.get(m) not in ("regional", "international"))
+        s["nb_internationaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "international")
+        s["rubrique"] = _rubrique(s, rubriques)
+        # Angle mort : sujet traité par plusieurs sources mais presque pas par les grands médias français
+        s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_nationaux"] <= 1
+        s["absents"] = [m for m in nationaux_actifs if m not in s["medias"]] if s["nb_medias"] >= 3 else []
+        s["peine"] = peines_index.get(peine_par_sujet.get(s["id"]))
+        s["justice"] = contexte(peine_par_sujet[s["id"]], peines_prononcees.get(s["id"])) if s["id"] in peine_par_sujet else None
+
+    # National : sujets repris par au moins 2 médias non régionaux, ou sans ancrage régional
+    nationaux = [s for s in sujets if s["nb_medias"] >= 2 and (s["nb_nationaux"] >= 2 or not s["region"])][:40]
+    angles_morts = [s for s in sujets if s["angle_mort"]][:40]
+    a_rendre = {s["id"]: s for s in nationaux + angles_morts}
+
+    par_region = defaultdict(list)
+    for s in sujets:
+        if s["region"]:
+            par_region[s["region"]].append(s)
+
+    articles_tries = sorted(articles, key=lambda a: a["date"], reverse=True)
+    articles_region = defaultdict(lambda: defaultdict(list))
+    par_dep = defaultdict(list)
+    for a in articles_tries:
+        loc = a.get("loc")
+        if loc and loc.get("region"):
+            dep = f"{loc['departement']} {loc['nom_departement']}".strip() or "Toute la région"
+            articles_region[loc["region"]][dep].append(a)
+            if loc.get("departement"):
+                par_dep[loc["departement"]].append(_article_compact(a))
+
+    # Données chargées par le navigateur (section « Près de chez moi » et recherche)
+    for dep, liste in par_dep.items():
+        _ecrire_json(DOSSIER_SITE / "donnees" / "dep" / f"{dep}.json", liste[:1500])
+    limite = (datetime.now(timezone.utc) - timedelta(days=JOURS_RECHERCHE)).isoformat()
+    _ecrire_json(DOSSIER_SITE / "donnees" / "recherche.json",
+                 [_article_compact(a) for a in articles_tries if a["date"] >= limite])
+    if communes:
+        _ecrire_json(DOSSIER_SITE / "donnees" / "communes.json",
+                     [[c["nom"], c["codeDepartement"], c["codeRegion"], c.get("lat"), c.get("lon")]
+                      for c in sorted(communes, key=lambda c: -(c.get("population") or 0))])
+
+    resume_regions = []
+    for code, (nom, slug) in REGIONS.items():
+        sujets_r = par_region.get(code, [])[:30]
+        for s in sujets_r:
+            a_rendre[s["id"]] = s
+        _ecrire_json(DOSSIER_SITE / "donnees" / "region" / f"{code}.json", [_carte(s) for s in sujets_r[:15]])
+        deps = dict(sorted(articles_region[code].items(), key=lambda kv: (kv[0] == "Toute la région", kv[0])))
+        total = sum(len(v) for v in deps.values())
+        resume_regions.append({"code": code, "nom": nom, "slug": slug, "nb": total})
+        html = env.get_template("region.html").render(**sous, region_nom=nom, region_code=code, sujets=sujets_r,
+                                                      departements=deps, total=total)
+        (DOSSIER_SITE / "region" / f"{slug}.html").write_text(html, encoding="utf-8")
+
+        # Lettre d'information prête à envoyer pour la région
+        lettre = env.get_template("lettre.html").render(**sous, site_url=reglages.get("site_url") or "../", region_nom=nom, nationaux=nationaux[:8],
+                                                        regionaux=sujets_r[:8])
+        (DOSSIER_SITE / "newsletter" / f"{slug}.html").write_text(lettre, encoding="utf-8")
+
+    for s in a_rendre.values():
+        html = env.get_template("sujet.html").render(**sous, s=s)
+        (DOSSIER_SITE / "sujet" / f"{s['id']}.html").write_text(html, encoding="utf-8")
+
+    # Présidentielle : même fiche pour chaque candidat
+    candidats = []
+    for c in elections.get("candidats") or []:
+        mots = c.get("mots_cles") or [c["nom"]]
+        cites = [a for a in articles_tries if _cite(a, mots)]
+        faits = defaultdict(list)
+        for f in c.get("faits") or []:
+            faits[f.get("categorie", "accusation")].append(f)
+        fiche = {**c, "slug": _slug(c["nom"]), "articles": cites[:150], "nb_articles": len(cites),
+                 "nb_medias": len({a["media"] for a in cites}), "faits_par_categorie": faits}
+        candidats.append(fiche)
+        html = env.get_template("candidat.html").render(**sous, c=fiche, election=elections.get("election", {}))
+        (DOSSIER_SITE / "candidat" / f"{fiche['slug']}.html").write_text(html, encoding="utf-8")
+
+    pages = {
+        "angles-morts.html": {"angles_morts": angles_morts},
+        "index.html": {"rubriques": rubriques, "nationaux": nationaux, "regions": resume_regions, "nb_articles": len(articles),
+                       "nb_sources": len(actifs)},
+        "recherche.html": {},
+        "presidentielle-2027.html": {"election": elections.get("election", {}), "candidats": candidats},
+        "newsletter.html": {"newsletter_url": reglages.get("newsletter_url") or ""},
+        "peines.html": {"peines": peines, "pays": list(peines[0]["cases"]) if peines else []},
+        "sources.html": {"medias": medias, "rapport": {r["media"]: r for r in rapport}},
+        "methode.html": {},
+        "mentions-legales.html": {},
+        "confidentialite.html": {},
+    }
+    for fichier, ctx in pages.items():
+        html = env.get_template(fichier).render(**commun, **ctx)
+        (DOSSIER_SITE / fichier).write_text(html, encoding="utf-8")
+
+    (DOSSIER_SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    print(f"[site] {len(a_rendre)} pages sujets, {len(REGIONS)} régions, {len(par_dep)} départements, "
+          f"{len(candidats)} candidats")

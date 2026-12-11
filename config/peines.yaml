@@ -1,0 +1,117 @@
+# Peines MAXIMALES prévues par la loi (pas les peines prononcées).
+# On compare toujours un maximum légal avec un maximum légal.
+#
+# Chaque valeur doit avoir sa source. Une case sans source vérifiée est laissée
+# à null : le site affiche alors « à compléter » au lieu d'inventer un chiffre.
+# Vérifié le 11/12/2026. Les lois changent : revérifier au moins une fois par an.
+#
+# Remarques de méthode :
+# - Allemagne : la durée maximale d'une peine de prison à temps est de 15 ans
+#   (§ 38 StGB). Quand un texte dit « au moins X ans », le maximum est donc 15 ans,
+#   sauf si la perpétuité est prévue.
+# - Italie : la durée maximale de la réclusion à temps est de 24 ans (art. 23 c.p.).
+# - Belgique : nouveau Code pénal en vigueur depuis le 1er septembre 2026,
+#   peines classées en 8 niveaux, le niveau 8 permettant la perpétuité.
+# - Les infractions ne se recoupent pas parfaitement d'un pays à l'autre :
+#   le libellé local est toujours affiché.
+
+pays:
+  FR: France
+  DE: Allemagne
+  ES: Espagne
+  IT: Italie
+  BE: Belgique
+  UK: Royaume-Uni (Angleterre et pays de Galles)
+
+infractions:
+  - id: meurtre
+    libelle: Meurtre (homicide volontaire sans circonstance aggravante)
+    mots_cles: [meurtre, "homicide volontaire", "tué", "tuée"]
+    peines:
+      FR: {max: "30 ans de réclusion criminelle", annees: 30, texte: "Code pénal, art. 221-1", source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417561"}
+      DE: {max: "Perpétuité dans les cas particulièrement graves (sinon 15 ans)", annees: 999, texte: "StGB § 212 al. 2 (Totschlag) et § 38", source: "https://www.gesetze-im-internet.de/stgb/__212.html"}
+      ES: {max: "15 ans de prison", annees: 15, texte: "Código Penal, art. 138.1 (homicidio : 10 à 15 ans)", source: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"}
+      IT: {max: "24 ans de réclusion", annees: 24, texte: "Codice penale, art. 575 (au moins 21 ans) et art. 23", source: "https://www.brocardi.it/codice-penale/libro-secondo/titolo-xii/capo-i/art575.html"}
+      BE: null
+      UK: {max: "Perpétuité obligatoire", annees: 999, texte: "Murder (common law), Murder (Abolition of Death Penalty) Act 1965", source: "https://www.legislation.gov.uk/ukpga/1965/71"}
+
+  - id: assassinat
+    libelle: Assassinat (meurtre avec préméditation ou circonstances aggravantes)
+    mots_cles: [assassinat, "assassiné", "assassinée", "préméditation", "guet-apens"]
+    peines:
+      FR: {max: "Réclusion criminelle à perpétuité", annees: 999, texte: "Code pénal, art. 221-3", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: {max: "Perpétuité", annees: 999, texte: "StGB § 211 (Mord)", source: "https://www.gesetze-im-internet.de/stgb/__211.html"}
+      ES: {max: "Prison permanente révisable", annees: 999, texte: "Código Penal, art. 139 (15 à 25 ans) et art. 140", source: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"}
+      IT: {max: "Perpétuité (ergastolo)", annees: 999, texte: "Codice penale, art. 576 et 577", source: "https://brocardi.it/codice-penale/libro-secondo/titolo-xii/capo-i/art576.html"}
+      BE: {max: "Perpétuité (niveau 8)", annees: 999, texte: "Nouveau Code pénal (2024), en vigueur le 01/09/2026", source: "https://www.justice.belgium.be/fr/themes/securite_et_criminalite/reforme_du_code_penal"}
+      UK: {max: "Perpétuité obligatoire", annees: 999, texte: "Murder (common law)", source: "https://www.legislation.gov.uk/ukpga/1965/71"}
+
+  - id: viol
+    libelle: Viol (sur majeur, sans circonstance aggravante)
+    mots_cles: [viol, "violée", "violé"]
+    note: "Un viol est parfois jugé comme une agression sexuelle devant le tribunal correctionnel (on parle de correctionnalisation), souvent avec l'accord de la victime pour accélérer la procédure. Le maximum encouru tombe alors à 5 ans, ou 10 ans avec circonstances aggravantes."
+    peines:
+      FR: {max: "15 ans de réclusion criminelle", annees: 15, texte: "Code pénal, art. 222-23", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: {max: "15 ans de prison", annees: 15, texte: "StGB § 177 al. 6 (au moins 2 ans) et § 38", source: "https://www.gesetze-im-internet.de/stgb/__177.html"}
+      ES: {max: "12 ans de prison", annees: 12, texte: "Código Penal, art. 179", source: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"}
+      IT: {max: "12 ans de réclusion", annees: 12, texte: "Codice penale, art. 609-bis", source: "https://brocardi.it/codice-penale/libro-secondo/titolo-xii/capo-iii/sezione-ii/art609bis.html"}
+      BE: null
+      UK: {max: "Perpétuité", annees: 999, texte: "Sexual Offences Act 2003, s.1", source: "https://www.sentencingcouncil.org.uk/offences/crown-court/item/rape/"}
+
+  - id: agression_sexuelle
+    libelle: Agression sexuelle (autre que le viol)
+    mots_cles: ["agression sexuelle", "agressions sexuelles", "attouchements"]
+    note: "Cette qualification est aussi utilisée quand des faits de viol sont jugés devant le tribunal correctionnel plutôt que devant une cour criminelle ou une cour d'assises (correctionnalisation)."
+    peines:
+      FR: {max: "5 ans d'emprisonnement et 75 000 € d'amende", annees: 5, texte: "Code pénal, art. 222-27", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: null
+      ES: null
+      IT: null
+      BE: null
+      UK: null
+
+  - id: viol_mineur
+    libelle: Viol sur mineur de moins de 15 ans
+    mots_cles: ["viol sur mineur", "viol sur un mineur", "viol sur une mineure", "viol sur un enfant", "pédocriminel"]
+    peines:
+      FR: {max: "20 ans de réclusion criminelle", annees: 20, texte: "Code pénal, art. 222-23-1 et 222-24", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: null
+      ES: null
+      IT: null
+      BE: null
+      UK: {max: "Perpétuité (moins de 13 ans)", annees: 999, texte: "Sexual Offences Act 2003, s.5", source: "https://www.legislation.gov.uk/ukpga/2003/42/section/5"}
+
+  - id: trafic_stupefiants
+    libelle: Trafic de stupéfiants (transport, détention, vente)
+    mots_cles: ["trafic de stupéfiants", "trafic de drogue", "stupéfiants", "point de deal", "dealer"]
+    peines:
+      FR: {max: "10 ans d'emprisonnement et 7,5 M€ d'amende", annees: 10, texte: "Code pénal, art. 222-37", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: null
+      ES: null
+      IT: null
+      BE: null
+      UK: null
+
+  - id: direction_trafic
+    libelle: Direction d'un réseau de trafic de stupéfiants
+    mots_cles: ["tête de réseau", "chef de réseau", "narcotrafic", "narcotrafiquant"]
+    peines:
+      FR: {max: "Réclusion criminelle à perpétuité", annees: 999, texte: "Code pénal, art. 222-34", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+      DE: null
+      ES: null
+      IT: null
+      BE: null
+      UK: null
+
+# Échelle française : sert à montrer, sous un article, quelles autres infractions
+# sont punies aussi lourdement ou plus lourdement. Maximum légal, sans circonstance aggravante.
+echelle_fr:
+  - {libelle: "Fausse monnaie (fabrication de faux billets ou pièces)", annees: 30, max: "30 ans de réclusion criminelle", texte: "Code pénal, art. 442-1", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Meurtre", annees: 30, max: "30 ans de réclusion criminelle", texte: "Code pénal, art. 221-1", source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417561"}
+  - {libelle: "Vol à main armée", annees: 20, max: "20 ans de réclusion criminelle", texte: "Code pénal, art. 311-8", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Séquestration (sans libération avant 7 jours)", annees: 20, max: "20 ans de réclusion criminelle", texte: "Code pénal, art. 224-1", source: "https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006417810/"}
+  - {libelle: "Production ou fabrication de stupéfiants", annees: 20, max: "20 ans de réclusion criminelle", texte: "Code pénal, art. 222-35", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Vol en bande organisée", annees: 15, max: "15 ans de réclusion criminelle", texte: "Code pénal, art. 311-9", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Viol (sur majeur, sans circonstance aggravante)", annees: 15, max: "15 ans de réclusion criminelle", texte: "Code pénal, art. 222-23", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Trafic de stupéfiants (transport, détention, vente)", annees: 10, max: "10 ans d'emprisonnement", texte: "Code pénal, art. 222-37", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}
+  - {libelle: "Vol simple", annees: 3, max: "3 ans d'emprisonnement", texte: "Code pénal, art. 311-3", source: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070719"}

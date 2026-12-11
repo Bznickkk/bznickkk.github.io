@@ -1,0 +1,64 @@
+"""Chaîne complète : collecte → localisation → sujets → résumés → peines → site.
+
+Usage :
+    python -m cockpit.pipeline              # tout faire
+    python -m cockpit.pipeline --sans-ia    # sans résumés (utile pour tester)
+    python -m cockpit.pipeline --sans-collecte   # régénérer le site avec les données déjà stockées
+"""
+
+import argparse
+import json
+from datetime import datetime, timedelta, timezone
+
+from .collecte import charger_articles, collecter
+from .config import DOSSIER_DATA, HEURES_SUJETS
+from .localisation import Localisateur
+from .peines import detecter, extraire_peine
+from .regroupement import regrouper
+from .resume import resumer
+from .site import generer
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--sans-ia", action="store_true")
+    p.add_argument("--sans-collecte", action="store_true")
+    p.add_argument("--max-resumes", type=int, default=60)
+    args = p.parse_args(argv)
+
+    if args.sans_collecte:
+        rapport_f = DOSSIER_DATA / "rapport_flux.json"
+        rapport = json.loads(rapport_f.read_text(encoding="utf-8"))["sources"] if rapport_f.exists() else []
+    else:
+        rapport = collecter()
+
+    articles = charger_articles()
+    loc = Localisateur()
+    for a in articles:
+        a["loc"] = loc.localiser(a)
+
+    limite = (datetime.now(timezone.utc) - timedelta(hours=HEURES_SUJETS)).isoformat()
+    recents = [a for a in articles if a["date"] >= limite]
+    sujets = regrouper(recents)
+    print(f"[sujets] {len(recents)} articles récents regroupés en {len(sujets)} sujets")
+
+    if not args.sans_ia:
+        resumer(sujets, maximum=args.max_resumes)
+
+    peine_par_sujet, peines_prononcees = {}, {}
+    for s in sujets:
+        inf = detecter(s)
+        if inf:
+            peine_par_sujet[s["id"]] = inf
+            p = extraire_peine(s)
+            if p:
+                peines_prononcees[s["id"]] = p
+
+    # Pour les pages régions, on montre 7 jours d'articles
+    semaine = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    generer(sujets, [a for a in articles if a["date"] >= semaine], rapport, peine_par_sujet, communes=loc.communes,
+            peines_prononcees=peines_prononcees)
+
+
+if __name__ == "__main__":
+    main()

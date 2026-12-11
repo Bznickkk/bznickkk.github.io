@@ -1,0 +1,87 @@
+"""Résumés neutres des sujets, via le relais de fournisseurs d'IA gratuits.
+
+Chaque résumé est mis en cache (data/resumes.json) : un sujet déjà résumé
+n'est pas renvoyé à l'IA, ce qui économise les quotas gratuits.
+"""
+
+import json
+import time
+
+from .config import DOSSIER_DATA
+from .relais_ia import AucunFournisseurDisponible, generer
+
+CACHE = DOSSIER_DATA / "resumes.json"
+PAUSE_ENTRE_APPELS = 4  # secondes, pour rester sous les limites par minute
+
+SYSTEME = (
+    "Tu es le rédacteur d'un agrégateur de presse strictement impartial. "
+    "Tu écris en français, de façon factuelle, sans adjectif de jugement, sans opinion, "
+    "sans reprendre mot pour mot les phrases des médias. Tu ne fais aucune supposition "
+    "au-delà de ce que disent les sources. Si les sources se contredisent, tu le dis "
+    "en nommant quel média affirme quoi. Les personnes mises en cause sont présumées "
+    "innocentes tant qu'elles n'ont pas été condamnées définitivement."
+)
+
+
+def _prompt(sujet):
+    lignes = []
+    for a in sujet["articles"][:15]:
+        lignes.append(f"- [{a['media']}] {a['titre']} : {a.get('extrait', '')[:300]}")
+    return (
+        "Voici les titres et extraits publiés par différents médias sur un même sujet.\n"
+        + "\n".join(lignes)
+        + "\n\nRédige :\n"
+        "1. Un titre neutre de 12 mots maximum, sur la première ligne, précédé de « TITRE: ».\n"
+        "2. Un résumé de 3 à 5 phrases des faits établis, précédé de « RÉSUMÉ: ».\n"
+        "3. Si les médias présentent le sujet différemment (angle, chiffres, vocabulaire), "
+        "une ou deux phrases précédées de « DIVERGENCES: », sinon « DIVERGENCES: aucune notable »."
+    )
+
+
+def _analyser(texte):
+    res = {"titre": "", "resume": "", "divergences": ""}
+    cle = None
+    for ligne in texte.splitlines():
+        l = ligne.strip()
+        for etiquette, champ in (("TITRE:", "titre"), ("RÉSUMÉ:", "resume"), ("RESUME:", "resume"), ("DIVERGENCES:", "divergences")):
+            if l.upper().startswith(etiquette):
+                cle = champ
+                l = l[len(etiquette):].strip()
+                break
+        if cle and l:
+            res[cle] = (res[cle] + " " + l).strip()
+    if res["divergences"].lower().startswith("aucune"):
+        res["divergences"] = ""
+    return res
+
+
+def charger_cache():
+    return json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+
+
+def resumer(sujets, maximum=60):
+    """Ajoute un résumé aux sujets couverts par au moins 2 médias (dans la limite de `maximum` appels)."""
+    cache = charger_cache()
+    appels = 0
+    for sujet in sujets:
+        if sujet["id"] in cache:
+            sujet["synthese"] = cache[sujet["id"]]
+            continue
+        if sujet["nb_medias"] < 2 or appels >= maximum:
+            continue
+        try:
+            texte = generer(_prompt(sujet), systeme=SYSTEME, max_tokens=500)
+        except AucunFournisseurDisponible as e:
+            print(f"[résumé] arrêt : {e}")
+            break
+        appels += 1
+        synthese = _analyser(texte)
+        if synthese["resume"]:
+            sujet["synthese"] = cache[sujet["id"]] = synthese
+        time.sleep(PAUSE_ENTRE_APPELS)
+    # On ne garde en cache que les sujets encore affichés, pour limiter la taille
+    ids = {s["id"] for s in sujets}
+    cache = {k: v for k, v in cache.items() if k in ids}
+    DOSSIER_DATA.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"[résumé] {appels} nouveaux résumés, {len(cache)} en cache")

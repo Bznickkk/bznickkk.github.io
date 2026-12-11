@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}Newsletter{% endblock %}
+{% block contenu %}
+<article class="texte">
+<h1>La newsletter</h1>
+<p>Chaque semaine, les sujets nationaux les plus couverts et l'essentiel de votre région, dans votre boîte mail. Gratuit, sans publicité, désinscription en un clic dans chaque envoi.</p>
+{% if newsletter_url %}
+<form class="formulaire" method="post" action="{{ newsletter_url }}">
+  <label>Adresse e-mail <input type="email" name="EMAIL" required autocomplete="email"></label>
+  <label>Votre région
+    <select name="REGION" required>
+      <option value="">Choisir…</option>
+      {% for code, r in REGIONS.items() %}<option value="{{ r[0] }}">{{ r[0] }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="case"><input type="checkbox" name="OPT_IN" value="1" required> J'accepte de recevoir la newsletter de {{ NOM_SITE }}. Je peux me désinscrire à tout moment.</label>
+  <input type="text" name="email_address_check" value="" class="cache" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="locale" value="fr">
+  <button type="submit">S'inscrire</button>
+  <p class="meta">Vous recevrez un e-mail pour confirmer votre inscription. Votre adresse est conservée par notre prestataire d'envoi (Brevo, société française) et n'est utilisée que pour la newsletter. Détails dans la page <a href="confidentialite.html">données personnelles</a>.</p>
+</form>
+{% else %}
+<p class="encart">L'inscription ouvre très bientôt.</p>
+{% endif %}
+</article>
+{% endblock %}

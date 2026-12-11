@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}Présidentielle 2027{% endblock %}
+{% block contenu %}
+<h1>Présidentielle 2027</h1>
+<p class="meta">Premier tour le {{ election.premier_tour | date_fr }}, second tour le {{ election.second_tour | date_fr }}. Les candidats ont jusqu'au {{ election.fin_parrainages | date_fr }} pour réunir les 500 parrainages d'élus, puis le Conseil constitutionnel publie la liste officielle. <a href="{{ election.source_dates }}" rel="noopener" target="_blank">Source</a></p>
+
+<section class="texte">
+<h2>Une seule grille pour tous les candidats</h2>
+<p>Chaque fiche suit exactement le même plan : parti, programme officiel, tous les articles qui citent le candidat dans l'ensemble des médias suivis, et son parcours judiciaire ou les controverses qui le concernent. Aucun candidat n'a de fiche plus longue parce qu'il plaît ou déplaît.</p>
+<p>Les faits sont classés par niveau, pour que chacun sache de quoi il s'agit réellement : une condamnation définitive n'est pas une mise en examen, et une accusation dans la presse n'est pas une décision de justice. Chaque élément est daté, sourcé, et accompagné de la réponse de la personne concernée quand elle existe. Toute personne non définitivement condamnée est présumée innocente.</p>
+</section>
+
+<h2>Les candidats</h2>
+{% if candidats %}
+<div class="grille-candidats">
+{% for c in candidats %}
+  <a class="fiche-candidat" href="{{ base }}candidat/{{ c.slug }}.html">
+    <strong>{{ c.nom }}</strong><span>{{ c.parti }}</span>
+    <small>{{ c.nb_articles }} articles cette semaine, {{ c.nb_medias }} médias</small>
+  </a>
+{% endfor %}
+</div>
+{% else %}
+<p class="encart">La liste des candidats est en cours de vérification. Chaque candidature sera ajoutée avec sa source.</p>
+{% endif %}
+{% endblock %}

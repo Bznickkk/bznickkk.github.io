@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}Méthode et impartialité{% endblock %}
+{% block contenu %}
+<article class="texte">
+<h1>Méthode et impartialité</h1>
+<p>Libra Média ne produit pas d'information. Le site lit les flux publics de plusieurs centaines de médias français, de toutes tendances et de toutes tailles, et les range au même endroit. L'objectif est simple : que chacun puisse voir ce qui est publié, par qui, et comment.</p>
+
+<h2>Comment les sujets sont construits</h2>
+<p>Plusieurs fois par jour, un programme récupère les titres publiés par chaque média. Les articles qui parlent du même événement sont regroupés automatiquement en comparant leur vocabulaire. Un sujet est classé selon le nombre de médias différents qui l'ont traité. Personne ne choisit à la main ce qui apparaît à la une.</p>
+
+<h2>Les résumés</h2>
+<p>Pour les sujets traités par au moins deux médias, une intelligence artificielle rédige un résumé neutre à partir des titres et des courts extraits publiés dans les flux. Elle a pour consigne de s'en tenir aux faits rapportés, de signaler les points sur lesquels les médias divergent et de respecter la présomption d'innocence. Chaque résumé est signalé comme tel. L'IA peut se tromper : les articles d'origine font toujours foi, et ils sont tous listés sous le résumé.</p>
+
+<h2>Pas d'étiquette politique arbitraire</h2>
+<p>Nous ne classons pas nous-mêmes les médias à gauche ou à droite. Chaque média est rangé dans une catégorie factuelle (presse nationale, presse régionale, service public, média en ligne, institution). Pour chaque sujet, le site montre quelles catégories de médias l'ont traité et quels grands médias nationaux ne l'ont pas repris dans leur flux principal. Ce sont des faits vérifiables, à chacun d'en tirer ses conclusions.</p>
+
+<h2>Le même site pour tout le monde</h2>
+<p>Il n'y a ni compte, ni algorithme de recommandation, ni personnalisation. Deux personnes qui ouvrent le site au même moment voient exactement la même chose.</p>
+
+<h2>Localisation des articles</h2>
+<p>Chaque article est rattaché à une commune quand son titre en cite une (référentiel officiel des communes de l'INSEE, via geo.api.gouv.fr). À défaut, il est rattaché à la région du journal qui l'a publié. Cette détection est automatique et peut parfois se tromper, par exemple quand un nom de ville est aussi un nom courant.</p>
+
+<h2>Les peines comparées</h2>
+<p>Quand un sujet parle d'une condamnation, le site affiche la peine maximale prévue par la loi française et par cinq pays voisins pour une infraction comparable. Ce sont des maximums légaux, pas des peines prononcées. Chaque chiffre renvoie au texte de loi officiel. Les cases non vérifiées restent vides.</p>
+
+<h2>Respect des éditeurs</h2>
+<p>Le site n'affiche que le titre de chaque article et un lien vers le site de l'éditeur, conformément au droit voisin des éditeurs de presse (articles L. 218-1 et suivants du Code de la propriété intellectuelle). Aucun article n'est reproduit. Un éditeur qui souhaite ne plus figurer sur le site peut le demander à l'adresse des mentions légales, son retrait sera effectué rapidement.</p>
+
+<h2>Signaler une erreur</h2>
+<p>Une erreur de localisation, un résumé inexact, un média oublié ? Écrivez-nous à l'adresse indiquée dans les mentions légales. Chaque correction améliore le site pour tout le monde.</p>
+</article>
+{% endblock %}

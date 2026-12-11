@@ -1,0 +1,13 @@
+# Réglages du site
+
+# Newsletter (Brevo, offre gratuite : 300 e-mails par jour).
+# 1. Créer un compte sur brevo.com, puis Contacts > Formulaires > créer un formulaire
+#    d'inscription avec double confirmation (double opt-in) et un champ "REGION".
+# 2. Dans le code HTML proposé par Brevo, copier l'adresse qui suit action="..."
+#    (elle ressemble à https://xxxx.sibforms.com/serve/...) et la coller ci-dessous.
+# Tant que l'adresse est vide, la page newsletter affiche « bientôt disponible ».
+newsletter_url: ""
+
+# Adresse publique du site, utilisée pour les liens de la newsletter.
+# Exemple : https://votre-pseudo.github.io/cockpit-media/
+site_url: ""

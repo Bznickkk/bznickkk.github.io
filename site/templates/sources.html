@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Sources suivies{% endblock %}
+{% block contenu %}
+<h1>Les sources suivies</h1>
+<p>Liste complète des médias dont nous lisons les flux publics. Le statut indique si le flux a répondu lors de la dernière collecte. Vous pouvez proposer l'ajout d'un média, y compris un petit média local, à l'adresse indiquée dans les mentions légales.</p>
+<table class="sources-liste">
+  <tr><th>Média</th><th>Catégorie</th><th>Région</th><th>Dernière collecte</th></tr>
+  {% for m in medias %}{% set r = rapport.get(m.nom) %}
+  <tr><td><a href="{{ m.site }}" rel="noopener" target="_blank">{{ m.nom }}</a></td><td>{{ TYPES_MEDIA.get(m.type, m.type) }}</td><td>{{ REGIONS[m.region][0] if m.region else "National" }}</td>
+  <td>{% if r and r.articles %}<span class="ok">{{ r.articles }} articles</span>{% elif r %}<span class="ko">indisponible</span>{% else %}<span class="ko">pas encore testé</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

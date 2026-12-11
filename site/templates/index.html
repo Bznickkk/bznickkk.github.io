@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block titre %}À la une{% endblock %}
+{% block contenu %}
+<section class="intro">
+  <h1>{{ SLOGAN }}</h1>
+  <p>{{ nb_sources }} sources suivies, {{ nb_articles }} articles analysés cette semaine. Les sujets sont classés selon le nombre de médias qui en parlent, sans choix éditorial ni algorithme de recommandation.</p>
+</section>
+
+<div id="ma-ville" class="ma-ville">
+  <div class="choix" id="choix-ville">
+    <p><strong>Où êtes-vous ?</strong> Indiquez votre ville pour voir l'actualité de votre région et de chez vous. Elle est enregistrée sur votre appareil uniquement, rien n'est envoyé.</p>
+    <div class="champ-ville">
+      <input id="saisie-ville" type="text" autocomplete="off" placeholder="Votre ville, ex. Alès">
+      <button id="me-localiser" type="button">Me localiser</button>
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+  </div>
+  <p class="ville-choisie" id="ville-choisie" hidden>Votre ville : <strong id="nom-ville"></strong> · <button type="button" id="changer-ville" class="lien">changer</button> · <button type="button" id="oublier-ville" class="lien">oublier</button></p>
+</div>
+
+<nav class="onglets">
+  <a href="#national">National</a>
+  <a href="#regional">Ma région</a>
+  <a href="#local">Près de chez moi</a>
+</nav>
+
+<div class="colonnes">
+  <div>
+    <section id="national">
+      <h2>National et international</h2>
+      <div class="filtres" id="filtres-rubriques">
+        <button type="button" data-r="" class="actif">Tout</button>
+        {% for cle, r in rubriques.items() %}<button type="button" data-r="{{ cle }}">{{ r.nom }}</button>{% endfor %}
+      </div>
+      {% for s in nationaux %}{% include "_sujet_carte.html" %}{% else %}<p>Aucun sujet pour l'instant. La prochaine collecte aura lieu sous peu.</p>{% endfor %}
+    </section>
+    <section id="regional">
+      <h2>Ma région <span id="titre-region"></span></h2>
+      <div id="contenu-region"><p class="vide">Choisissez votre ville ci-dessus, ou ouvrez une région dans la liste.</p></div>
+    </section>
+    <section id="local">
+      <h2>Près de chez moi <span id="titre-local"></span></h2>
+      <div id="contenu-local"><p class="vide">Choisissez votre ville pour voir ce qui se passe autour de vous.</p></div>
+    </section>
+  </div>
+  <aside>
+    <h2>Toutes les régions</h2>
+    <ul class="regions">
+      {% for r in regions %}<li><a href="{{ base }}region/{{ r.slug }}.html">{{ r.nom }}</a> <span>{{ r.nb }}</span></li>{% endfor %}
+    </ul>
+    <div class="encart angle">
+      <h3>Angles morts</h3>
+      <p>Les sujets traités par plusieurs sources, souvent étrangères ou régionales, mais presque pas repris par les grands médias français.</p>
+      <a href="{{ base }}angles-morts.html">Voir les angles morts</a>
+    </div>
+    <div class="encart">
+      <h3>Présidentielle 2027</h3>
+      <p>Programmes, actualité et parcours judiciaire de chaque candidat, présentés avec la même grille pour tous.</p>
+      <a href="{{ base }}presidentielle-2027.html">Voir les candidats</a>
+    </div>
+    <div class="encart">
+      <h3>Peines comparées</h3>
+      <p>Ce que prévoit la loi française pour un meurtre, un viol, un trafic de drogue, et ce que prévoient nos voisins.</p>
+      <a href="{{ base }}peines.html">Voir le comparatif</a>
+    </div>
+  </aside>
+</div>
+<script>window.COCKPIT_REGIONS = {{ REGIONS | tojson }};</script>
+{% endblock %}

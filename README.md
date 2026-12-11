@@ -1,0 +1,60 @@
+# Libra Média
+
+Site d'actualité française qui rassemble les titres de près de 130 médias (nationaux, régionaux, service public, médias en ligne, médias étrangers), les regroupe par sujet, les range par région et département, résume chaque sujet de façon neutre et compare les peines prévues par la loi en France et dans cinq pays européens.
+
+Coût : 0 €. Le site est hébergé par GitHub Pages et mis à jour toutes les 3 heures par GitHub Actions.
+
+## Mise en ligne (une seule fois, environ 20 minutes)
+
+Ces étapes demandent vos comptes personnels, elles ne peuvent pas être faites à votre place.
+
+1. **Créer un compte GitHub** sur https://github.com (gratuit).
+2. **Créer un dépôt public** nommé par exemple `cockpit-media` (bouton « New repository », cocher « Public »). Un dépôt public donne des minutes GitHub Actions illimitées.
+3. **Envoyer les fichiers** : sur la page du dépôt, « Add file » puis « Upload files », glisser tout le contenu de ce dossier (y compris le dossier `.github`), puis « Commit changes ».
+4. **Activer GitHub Pages** : Settings → Pages → Source : choisir « GitHub Actions ».
+5. **Ajouter les clés d'IA** (au moins Gemini) : Settings → Secrets and variables → Actions.
+   - Onglet « Secrets » : `GEMINI_API_KEY` (et si vous les avez : `GROQ_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`).
+   - Onglet « Variables » : `GEMINI_MODEL` (et `GROQ_MODEL`, etc.) avec le nom exact d'un modèle gratuit, copié depuis la console de chaque fournisseur. Ces noms changent souvent.
+   - Sans aucune clé, le site fonctionne quand même, simplement sans résumés.
+6. **Compléter les mentions légales** : modifier `site/templates/mentions-legales.html` et remplacer les trois `[À COMPLÉTER]` (nom du directeur de la publication, adresse ou mention de l'hébergeur, e-mail de contact). Le site ne doit pas être ouvert au public tant que ce n'est pas fait.
+7. **Lancer la première mise à jour** : onglet Actions → « Mise à jour du site » → « Run workflow ». Au bout de quelques minutes, l'adresse du site s'affiche (du type `https://votre-pseudo.github.io/cockpit-media/`).
+
+## Réglages complémentaires
+
+- **Newsletter** (gratuit jusqu'à 300 e-mails par jour avec Brevo) : créer un compte sur brevo.com, créer un formulaire d'inscription avec double confirmation et un champ `REGION`, puis coller l'adresse du formulaire dans `config/site.yaml` (`newsletter_url`). Renseigner aussi `site_url` avec l'adresse publique du site. Chaque semaine, une lettre prête à envoyer est générée par région dans `newsletter/<region>.html` : il suffit de l'importer dans une campagne Brevo envoyée au segment de la région.
+- **Présidentielle 2027** : les fiches candidats se remplissent dans `config/elections.yaml`, toutes avec la même structure. Aucun fait sans source datée, et chaque fait est classé par niveau (condamnation définitive, non définitive, mise en examen, enquête, accusation).
+- **Période électorale** : ne pas publier de sondage la veille ni le jour du scrutin, et aucun résultat avant 20 h le jour du vote. Les titres collectés suivent déjà ces règles chez les médias, mais il faut y penser si vous ajoutez du contenu vous-mêmes.
+
+## Après le premier lancement
+
+Ouvrir la page « Sources » du site : elle indique quels flux répondent. Pour les médias marqués « indisponible », lancer en local `python -m cockpit.verifier`, qui teste chaque flux et propose l'adresse trouvée automatiquement. Il suffit ensuite de corriger `config/medias.yaml`.
+
+## Ajouter des médias
+
+Ajouter une ligne dans `config/medias.yaml`. Si l'adresse du flux RSS n'est pas connue, mettre seulement l'adresse du site (`site:`) : le programme cherche le flux tout seul.
+
+## Compléter le comparatif des peines
+
+Le fichier `config/peines.yaml` contient les peines maximales, chacune avec sa source officielle. Les cases à `null` s'affichent « à compléter ». N'ajouter une valeur qu'avec un lien vers le texte de loi officiel. Revérifier les valeurs au moins une fois par an.
+
+## Ce qui tourne
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| Collecte | `cockpit/collecte.py` | lit les flux RSS, garde titre, lien, date (60 jours) |
+| Localisation | `cockpit/localisation.py` | rattache chaque article à une commune (référentiel INSEE via geo.api.gouv.fr) |
+| Sujets | `cockpit/regroupement.py` | regroupe les articles qui parlent du même événement, sans IA |
+| Résumés | `cockpit/resume.py` + `relais_ia.py` | résumé neutre par IA, en passant d'un fournisseur gratuit à l'autre |
+| Peines | `cockpit/peines.py` | repère les condamnations et affiche le comparatif |
+| Site | `cockpit/site.py` + `site/templates` | génère les pages HTML et les données de la recherche |
+| Ma ville, recherche | `site/static/app.js` | sections région et local, géolocalisation, recherche, tout dans le navigateur |
+
+Tester sans internet : `python -m tests.test_hors_ligne`.
+
+## Règles respectées
+
+- Droit voisin des éditeurs de presse : seuls le titre et le lien sont affichés, jamais le texte des articles.
+- Aucun cookie, aucun traceur, aucune police chargée depuis un site tiers : pas de bandeau de consentement nécessaire.
+- Résumés signalés comme générés par IA, avec renvoi systématique aux articles d'origine.
+- Présomption d'innocence rappelée sur toutes les pages qui parlent d'une affaire judiciaire.
+- Mentions légales et page données personnelles fournies (à compléter avec vos coordonnées).

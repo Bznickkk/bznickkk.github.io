@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titre %}Angles morts{% endblock %}
+{% block contenu %}
+<h1>Angles morts</h1>
+<p>Ces sujets sont traités par au moins trois sources (presse régionale, médias étrangers, médias en ligne) mais par un seul grand média national français, ou aucun. La sélection est automatique : elle ne dit pas qu'un média a eu tort de ne pas en parler, elle montre seulement ce que vous n'auriez peut-être pas vu ailleurs.</p>
+{% for s in angles_morts %}{% include "_sujet_carte.html" %}{% else %}<p class="vide">Aucun angle mort détecté sur les dernières 36 heures.</p>{% endfor %}
+{% endblock %}

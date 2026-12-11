@@ -20,8 +20,10 @@ import requests
 from .config import DOSSIER_ARTICLES, DOSSIER_DATA, JOURS_CONSERVATION, charger_medias
 
 ENTETES = {
-    "User-Agent": "LibraMediaBot/1.0 (agregateur de titres et de liens; respecte robots.txt)",
-    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8",
+    # Identification honnête, au format attendu par les serveurs (certains refusent les robots sans « Mozilla »)
+    "User-Agent": "Mozilla/5.0 (compatible; LibraMediaBot/1.0; +https://libra-media.github.io/sources.html)",
+    "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.6",
 }
 DELAI = 20
 

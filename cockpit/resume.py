@@ -12,7 +12,7 @@ from .config import DOSSIER_DATA
 from .relais_ia import AucunFournisseurDisponible, generer
 
 CACHE = DOSSIER_DATA / "resumes.json"
-PAUSE_ENTRE_APPELS = 4  # secondes, pour rester sous les limites par minute
+PAUSE_ENTRE_APPELS = 6  # secondes, pour rester sous les limites par minute des offres gratuites
 
 SYSTEME = (
     "Tu es le rédacteur d'un agrégateur de presse strictement impartial. "
@@ -27,15 +27,17 @@ SYSTEME = (
 def _prompt(sujet):
     lignes = []
     for a in sujet["articles"][:15]:
-        lignes.append(f"- [{a['media']}] {a['titre']} : {a.get('extrait', '')[:300]}")
+        lignes.append(f"- [{a['media']}{(' · ' + a['type_media']) if a.get('type_media') else ''}] {a['titre']} : {a.get('extrait', '')[:300]}")
     return (
         "Voici les titres et extraits publiés par différents médias sur un même sujet.\n"
         + "\n".join(lignes)
         + "\n\nRédige :\n"
         "1. Un titre neutre de 12 mots maximum, sur la première ligne, précédé de « TITRE: ».\n"
         "2. Un résumé de 3 à 5 phrases des faits établis, précédé de « RÉSUMÉ: ».\n"
-        "3. Si les médias présentent le sujet différemment (angle, chiffres, vocabulaire), "
-        "une ou deux phrases précédées de « DIVERGENCES: », sinon « DIVERGENCES: aucune notable ».\n"
+        "3. Les différences de traitement entre médias, précédées de « DIVERGENCES: » : angle choisi, "
+        "faits mis en avant ou passés sous silence, chiffres qui diffèrent, vocabulaire (mots chargés, qualificatifs), "
+        "en nommant chaque fois le ou les médias concernés. Deux à quatre phrases, factuelles, sans juger qui a raison. "
+        "Si les médias racontent vraiment la même chose de la même façon, écris « DIVERGENCES: aucune notable ».\n"
         "4. La rubrique du sujet, un seul mot parmi politique, international, justice, economie, sante, "
         "environnement, sciences, societe, sport, culture, précédé de « RUBRIQUE: »."
     )

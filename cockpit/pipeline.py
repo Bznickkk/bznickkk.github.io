@@ -23,7 +23,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--sans-ia", action="store_true")
     p.add_argument("--sans-collecte", action="store_true")
-    p.add_argument("--max-resumes", type=int, default=30)
+    p.add_argument("--max-resumes", type=int, default=45)
     args = p.parse_args(argv)
 
     if args.sans_collecte:
@@ -40,6 +40,11 @@ def main(argv=None):
     limite = (datetime.now(timezone.utc) - timedelta(hours=HEURES_SUJETS)).isoformat()
     # Titres cassés envoyés par certains flux (« $content.TitleNoTags », « {{ titre }} »...)
     recents = [a for a in articles if a["date"] >= limite and "$content" not in a["titre"] and "{{" not in a["titre"]]
+    # Type de chaque média (national, régional, étranger...) : l'IA en tient compte pour comparer les traitements
+    from .config import TYPES_MEDIA, charger_medias
+    types = {m["nom"]: TYPES_MEDIA.get(m.get("type", "national"), "") for m in charger_medias()}
+    for a in recents:
+        a["type_media"] = types.get(a["media"], "")
     sujets = regrouper(recents)
     print(f"[sujets] {len(recents)} articles récents regroupés en {len(sujets)} sujets")
 

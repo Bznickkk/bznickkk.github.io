@@ -149,6 +149,10 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         s["couverture"] = [{"type": TYPES_MEDIA.get(t, t), "n": n}
                            for t, n in Counter(type_media.get(m, "national") for m in s["medias"]).most_common()]
         s["region"] = _region_majoritaire(s)
+        for a in s["articles"]:
+            a["type_media"] = TYPES_MEDIA.get(type_media.get(a["media"], "national"), "Autre")
+        div = _norm(((s.get("synthese") or {}).get("divergences") or "")).strip(" .")
+        s["divergent"] = bool(div) and not div.startswith("aucune")
         s["nb_nationaux"] = sum(1 for m in s["medias"] if type_media.get(m) not in ("regional", "international"))
         s["nb_internationaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "international")
         s["nb_regionaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "regional")

@@ -1,7 +1,5 @@
 <article class="carte" data-rubrique="{{ s.rubrique }}">
   <h3><a href="{{ base }}sujet/{{ s.id }}.html">{{ (s.synthese.titre if s.synthese and s.synthese.titre else s.titre) }}</a></h3>
-  {% if s.synthese %}<p class="resume">{{ s.synthese.resume | truncate(260) }}</p>{% endif %}
-  <p class="meta">{{ s.nb_medias }} média{{ 's' if s.nb_medias > 1 }} · {{ s.articles|length }} article{{ 's' if s.articles|length > 1 }} · {{ s.date | date_fr }}
-  {% if s.rubrique in RUBRIQUES %}<span class="badge rubrique">{{ RUBRIQUES[s.rubrique].nom }}</span>{% endif %}{% if s.peine %}<span class="badge justice">Justice · peines comparées</span>{% endif %}{% if s.angle_mort %}<span class="badge angle">Peu repris en France</span>{% endif %}</p>
-  <p class="sources">{% for m in s.medias[:8] %}<span>{{ m }}</span>{% endfor %}{% if s.medias|length > 8 %}<span>+{{ s.medias|length - 8 }}</span>{% endif %}</p>
+  {% if s.synthese and avec_resume %}<p class="resume">{{ s.synthese.resume | truncate(200) }}</p>{% endif %}
+  <p class="meta">{{ s.nb_medias }} médias · {{ s.date | date_fr }}{% if s.peine %} · <span class="marque">peines comparées</span>{% endif %}{% if s.angle_mort %} · <span class="marque">peu repris en France</span>{% endif %}</p>
 </article>

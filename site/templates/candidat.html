@@ -4,11 +4,15 @@
 <article class="sujet">
 <p class="fil"><a href="{{ base }}presidentielle-2027.html">Présidentielle 2027</a></p>
 <h1>{{ c.nom }}</h1>
-<p class="meta">{{ c.parti }}{% if c.source_statut %} · <a href="{{ c.source_statut }}" rel="noopener" target="_blank">source sur la candidature</a>{% endif %}</p>
+<p class="chapeau-page">{{ c.parti }}</p>
+{% if c.statut_detail %}<p>{{ c.statut_detail }}{% if c.source_statut %} <a href="{{ c.source_statut }}" rel="noopener" target="_blank">Source</a>{% endif %}</p>{% endif %}
 
 <h2>Programme</h2>
-{% if c.programme %}<p><a href="{{ c.programme }}" rel="noopener" target="_blank">Lire le programme officiel</a>{% if c.site %} · <a href="{{ c.site }}" rel="noopener" target="_blank">site de campagne</a>{% endif %}</p>
-{% else %}<p>Programme pas encore publié.</p>{% endif %}
+{% if c.propositions %}
+<ul class="propositions">{% for p in c.propositions %}<li>{{ p }}</li>{% endfor %}</ul>
+<p class="meta">Principales propositions, résumées par le jeu de données 2027etmoi à partir des déclarations du candidat. Elles ne remplacent pas le programme complet.</p>
+{% endif %}
+<p>{% if c.programme %}<a class="bouton" href="{{ c.programme }}" rel="noopener" target="_blank">Lire le programme complet</a>{% else %}Programme complet pas encore publié.{% endif %}{% if c.site %} <a href="{{ c.site }}" rel="noopener" target="_blank">Site de campagne</a>{% endif %}</p>
 
 <h2>Parcours judiciaire et controverses</h2>
 <p class="meta">Classement par niveau. Toute personne non définitivement condamnée est présumée innocente.</p>
@@ -21,7 +25,7 @@
 {% endfor %}
 </ul>
 {% endif %}{% endfor %}
-{% if rien.v %}<p>Aucun élément sourcé à ce jour.</p>{% endif %}
+{% if rien.v %}<p>Aucun élément vérifié et sourcé n'a encore été ajouté à cette fiche. Les fiches sont complétées une par une, avec la même méthode pour tous les candidats.</p>{% endif %}
 
 <h2>Dans les médias cette semaine</h2>
 <p class="meta">{{ c.nb_articles }} articles dans {{ c.nb_medias }} médias citent {{ c.nom }}.</p>

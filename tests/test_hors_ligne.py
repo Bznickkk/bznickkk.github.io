@@ -85,7 +85,7 @@ def faux_generer(prompt, systeme="", max_tokens=0):
 
 ELECTIONS = {
     "election": {"nom": "Test", "premier_tour": "2027-04-18", "second_tour": "2027-05-02", "fin_parrainages": "2027-03-12", "source_dates": "https://x.test"},
-    "candidats": [{"id": "test", "nom": "Jean Test", "mots_cles": ["gouvernement"], "parti": "Parti A", "statut": "declare",
+    "candidats": [{"nom": "Jean Test", "mots_cles": ["gouvernement"], "parti": "Parti A", "statut": "declare",
                    "faits": [{"categorie": "enquete", "date": "2026-01-01", "resume": "Fait de test.", "source": "https://x.test", "reponse": "Conteste."}]}],
 }
 _vrai_yaml = site.charger_yaml
@@ -93,14 +93,6 @@ _vrai_yaml = site.charger_yaml
 
 def faux_yaml(nom):
     return ELECTIONS if nom == "elections.yaml" else _vrai_yaml(nom)
-
-
-CANDIDATS = {"mise_a_jour": "2026-12-01", "candidats": [
-    {"id": "test", "nom": "Jean Test", "parti": "Parti A", "statut": "declare", "statut_detail": "Candidature annoncée.",
-     "source": {"titre": "Article", "url": "https://x.test/a", "date": "2026-11-01"},
-     "propositions": ["Proposition une.", "Proposition deux."], "liens": {"programme": "https://x.test/prog", "campagne": "https://x.test"}},
-    {"id": "autre", "nom": "Anne Autre", "parti": "Parti B", "statut": "pressenti", "propositions": []},
-]}
 
 
 def main():
@@ -116,8 +108,6 @@ def main():
          mock.patch.object(site, "DOSSIER_SITE", public), \
          mock.patch.object(site, "charger_medias", lambda: MEDIAS), \
          mock.patch.object(site, "charger_yaml", faux_yaml), \
-         mock.patch("cockpit.candidats.charger_yaml", faux_yaml), \
-         mock.patch("cockpit.candidats.telecharger", lambda: CANDIDATS), \
          mock.patch.object(localisation, "charger_referentiel", lambda: REFERENTIEL), \
          mock.patch.object(collecte.requests, "get", faux_get):
         from cockpit import pipeline
@@ -144,9 +134,6 @@ def main():
     assert (public / "donnees" / "communes.json").exists() and (public / "donnees" / "region" / "76.json").exists()
     cand = (public / "candidat" / "jean-test.html").read_text()
     assert "Enquête ou information judiciaire" in cand and "Conteste." in cand and "Retraites" in cand
-    assert "Proposition une." in cand and "https://x.test/prog" in cand
-    pres = (public / "presidentielle-2027.html").read_text()
-    assert "1 candidatures" in pres and "Anne Autre" not in pres
     assert "Occitanie" in (public / "newsletter" / "occitanie.html").read_text()
     assert "bientôt" in (public / "newsletter.html").read_text()
     print(f"\nTEST OK — site généré dans {public}")

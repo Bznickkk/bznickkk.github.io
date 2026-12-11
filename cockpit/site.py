@@ -40,25 +40,8 @@ def _slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
-def _images():
-    conf = charger_yaml("images.yaml") or {}
-    base = conf.get("base", "")
-    return {k: {**v, "url": base + v["id"]} for k, v in (conf.get("images") or {}).items()}
-
-
-def _img(images, cle, largeur=1200, hauteur=None):
-    im = images.get(cle) or images.get("autre") or {}
-    if not im:
-        return ""
-    taille = f"&w={largeur}" + (f"&h={hauteur}" if hauteur else "")
-    return f"{im['url']}?auto=format&fit=crop&q=70{taille}"
-
-
 def _env():
     env = Environment(loader=FileSystemLoader(DOSSIER_TEMPLATES), autoescape=select_autoescape(["html"]))
-    images = _images()
-    env.globals["IMAGES"] = images
-    env.globals["img"] = lambda cle, l=1200, h=None: _img(images, cle, l, h)
     env.filters["date_fr"] = _date_fr
     env.filters["slug"] = _slug
     env.globals.update(DEMO=bool(os.environ.get("LIBRA_DEMO")), RUBRIQUES=(charger_yaml("rubriques.yaml") or {}).get("rubriques", {}), NOM_SITE=NOM_SITE, SLOGAN=SLOGAN, REGIONS=REGIONS, TYPES_MEDIA=TYPES_MEDIA,
@@ -139,7 +122,6 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         s["region"] = _region_majoritaire(s)
         s["nb_nationaux"] = sum(1 for m in s["medias"] if type_media.get(m) not in ("regional", "international"))
         s["nb_internationaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "international")
-        s["nb_regionaux"] = sum(1 for m in s["medias"] if type_media.get(m) == "regional")
         s["rubrique"] = _rubrique(s, rubriques)
         # Angle mort : sujet traité par plusieurs sources mais presque pas par les grands médias français
         s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_nationaux"] <= 1
@@ -150,15 +132,7 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     # National : sujets repris par au moins 2 médias non régionaux, ou sans ancrage régional
     nationaux = [s for s in sujets if s["nb_medias"] >= 2 and (s["nb_nationaux"] >= 2 or not s["region"])][:40]
     angles_morts = [s for s in sujets if s["angle_mort"]][:40]
-    # Rubriques : les sujets repris par au moins 2 médias, rangés par thème
-    par_rubrique = {cle: [s for s in sujets if s["nb_medias"] >= 2 and s["rubrique"] == cle][:30] for cle in rubriques}
-    (DOSSIER_SITE / "rubrique").mkdir(exist_ok=True)
-    for cle, liste in par_rubrique.items():
-        html = env.get_template("rubrique.html").render(**sous, cle=cle, rubrique=rubriques[cle], sujets=liste)
-        (DOSSIER_SITE / "rubrique" / f"{cle}.html").write_text(html, encoding="utf-8")
     a_rendre = {s["id"]: s for s in nationaux + angles_morts}
-    for liste in par_rubrique.values():
-        a_rendre.update({s["id"]: s for s in liste})
 
     par_region = defaultdict(list)
     for s in sujets:
@@ -211,9 +185,7 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
 
     # Présidentielle : même fiche pour chaque candidat
     candidats = []
-    from .candidats import PAGE as SOURCE_CANDIDATS, charger as charger_candidats
-    liste_candidats, maj_candidats = charger_candidats()
-    for c in liste_candidats:
+    for c in elections.get("candidats") or []:
         mots = c.get("mots_cles") or [c["nom"]]
         cites = [a for a in articles_tries if _cite(a, mots)]
         faits = defaultdict(list)
@@ -227,16 +199,14 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
 
     pages = {
         "angles-morts.html": {"angles_morts": angles_morts},
-        "index.html": {"rubriques": rubriques, "nationaux": nationaux, "par_rubrique": par_rubrique, "regions": resume_regions, "nb_articles": len(articles),
-                       "nb_sources": len(actifs), "angles_morts": angles_morts},
+        "index.html": {"rubriques": rubriques, "nationaux": nationaux, "regions": resume_regions, "nb_articles": len(articles),
+                       "nb_sources": len(actifs)},
         "recherche.html": {},
-        "presidentielle-2027.html": {"election": elections.get("election", {}), "candidats": candidats,
-                                     "maj_candidats": maj_candidats, "source_candidats": SOURCE_CANDIDATS},
+        "presidentielle-2027.html": {"election": elections.get("election", {}), "candidats": candidats},
         "newsletter.html": {"newsletter_url": reglages.get("newsletter_url") or ""},
         "peines.html": {"peines": peines, "pays": list(peines[0]["cases"]) if peines else []},
         "sources.html": {"medias": medias, "rapport": {r["media"]: r for r in rapport}},
         "methode.html": {},
-        "credits.html": {},
         "mentions-legales.html": {},
         "confidentialite.html": {},
     }

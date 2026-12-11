@@ -28,36 +28,24 @@ import time
 import requests
 
 FOURNISSEURS = [
-    {
-        "nom": "Gemini",
-        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "cle": "GEMINI_API_KEY",
-        "modele": "GEMINI_MODEL",
-    },
-    {
-        "nom": "Groq",
-        "url": "https://api.groq.com/openai/v1/chat/completions",
-        "cle": "GROQ_API_KEY",
-        "modele": "GROQ_MODEL",
-    },
-    {
-        "nom": "Mistral",
-        "url": "https://api.mistral.ai/v1/chat/completions",
-        "cle": "MISTRAL_API_KEY",
-        "modele": "MISTRAL_MODEL",
-    },
-    {
-        "nom": "OpenRouter",
-        "url": "https://openrouter.ai/api/v1/chat/completions",
-        "cle": "OPENROUTER_API_KEY",
-        "modele": "OPENROUTER_MODEL",
-    },
-    {
-        "nom": "Ollama (PC local)",
-        "url": "http://localhost:11434/v1/chat/completions",
-        "cle": None,  # pas de clé pour le modèle local
-        "modele": "OLLAMA_MODEL",
-    },
+    # Ordre d'essai. Chaque fournisseur sans clé configurée est simplement sauté.
+    {"nom": "Gemini", "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+     "cle": "GEMINI_API_KEY", "modele": "GEMINI_MODEL"},
+    {"nom": "Groq", "url": "https://api.groq.com/openai/v1/chat/completions",
+     "cle": "GROQ_API_KEY", "modele": "GROQ_MODEL"},
+    # OVHcloud (France) : offre gratuite utilisable sans clé, avec un débit limité ; une clé (facultative) l'augmente
+    {"nom": "OVHcloud", "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+     "cle": "OVH_AI_ENDPOINTS_KEY", "cle_facultative": True, "modele": "OVH_MODEL", "defaut": "gpt-oss-120b"},
+    {"nom": "OpenRouter", "url": "https://openrouter.ai/api/v1/chat/completions",
+     "cle": "OPENROUTER_API_KEY", "modele": "OPENROUTER_MODEL"},
+    {"nom": "NVIDIA", "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+     "cle": "NVIDIA_API_KEY", "modele": "NVIDIA_MODEL"},
+    {"nom": "Cloudflare", "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+     "cle": "CLOUDFLARE_API_TOKEN", "modele": "CLOUDFLARE_MODEL", "defaut": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"},
+    {"nom": "Mistral", "url": "https://api.mistral.ai/v1/chat/completions",
+     "cle": "MISTRAL_API_KEY", "modele": "MISTRAL_MODEL"},
+    {"nom": "Ollama (PC local)", "url": "http://localhost:11434/v1/chat/completions",
+     "cle": None, "modele": "OLLAMA_MODEL"},
 ]
 
 # Temps de pause d'un fournisseur après une erreur de quota, en secondes
@@ -92,6 +80,12 @@ def _trier(nom, ids):
     if nom == "Mistral":
         pref = ["mistral-small-latest", "mistral-medium-latest", "open-mistral-nemo", "mistral-large-latest"]
         return [m for m in pref if m in ids] + [i for i in ids if i.endswith("-latest") and i not in pref and "embed" not in i]
+    if nom == "NVIDIA":
+        exclus = ("embed", "vision", "reward", "guard", "parse", "clip", "rerank", "safety", "vlm", "coder", "audio")
+        pref = ("deepseek", "llama-3.3-70b", "qwen3", "gpt-oss-120b", "nemotron", "mistral")
+        c = [i for i in ids if not any(x in i.lower() for x in exclus)]
+        c.sort(key=lambda i: next((n for n, p in enumerate(pref) if p in i.lower()), len(pref)))
+        return c
     if nom == "OpenRouter":
         c = [i for i in ids if i.endswith(":free")]
         c.sort(key=lambda i: (not any(x in i for x in ("llama", "mistral", "gemma", "qwen", "deepseek")), i))
@@ -103,6 +97,8 @@ def _modele(f):
     """Nom du modèle : variable d'environnement, sinon choix automatique dans la liste du fournisseur."""
     if os.getenv(f["modele"]):
         return os.getenv(f["modele"])
+    if f.get("defaut"):
+        return f["defaut"]
     if not f["cle"] or not os.getenv(f["cle"]):
         return None
     nom = f["nom"]
@@ -121,8 +117,14 @@ def _modele(f):
     return _modeles_auto[nom]
 
 
+def _url(f):
+    return f["url"].replace("{CLOUDFLARE_ACCOUNT_ID}", os.getenv("CLOUDFLARE_ACCOUNT_ID", ""))
+
+
 def _disponible(f):
-    if f["cle"] and not os.getenv(f["cle"]):
+    if "{CLOUDFLARE_ACCOUNT_ID}" in f["url"] and not os.getenv("CLOUDFLARE_ACCOUNT_ID"):
+        return False
+    if f["cle"] and not f.get("cle_facultative") and not os.getenv(f["cle"]):
         return False  # clé non renseignée : on saute ce fournisseur
     if not _modele(f):
         return False
@@ -137,7 +139,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             continue
 
         entetes = {"Content-Type": "application/json"}
-        if f["cle"]:
+        if f["cle"] and os.getenv(f["cle"]):
             entetes["Authorization"] = f"Bearer {os.getenv(f['cle'])}"
 
         corps = {
@@ -151,7 +153,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
         }
 
         try:
-            r = requests.post(f["url"], headers=entetes, json=corps, timeout=120)
+            r = requests.post(_url(f), headers=entetes, json=corps, timeout=120)
         except requests.RequestException as e:
             _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_PANNE
             erreurs.append(f"{f['nom']} : injoignable ({e.__class__.__name__})")

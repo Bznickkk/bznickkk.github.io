@@ -155,7 +155,9 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         s["rubrique"] = _rubrique(s, rubriques)
         # Angle mort : sujet traité par plusieurs sources mais presque pas par les grands médias français
         # (un fait divers local que la presse nationale ne reprend pas n'est pas un angle mort)
-        s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_nationaux"] <= 1 and not s["region"]
+        # Les journaux d'un même groupe publient souvent le même article : on compte les titres différents
+        s["nb_titres"] = len({_norm(a["titre"])[:80] for a in s["articles"]})
+        s["angle_mort"] = s["nb_medias"] >= 3 and s["nb_titres"] >= 3 and s["nb_nationaux"] <= 1 and not s["region"]
         s["absents"] = [m for m in nationaux_actifs if m not in s["medias"]] if s["nb_medias"] >= 3 else []
         s["peine"] = peines_index.get(peine_par_sujet.get(s["id"]))
         s["justice"] = contexte(peine_par_sujet[s["id"]], peines_prononcees.get(s["id"])) if s["id"] in peine_par_sujet else None

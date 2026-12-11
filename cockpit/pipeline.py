@@ -38,7 +38,8 @@ def main(argv=None):
         a["loc"] = loc.localiser(a)
 
     limite = (datetime.now(timezone.utc) - timedelta(hours=HEURES_SUJETS)).isoformat()
-    recents = [a for a in articles if a["date"] >= limite]
+    # Titres cassés envoyés par certains flux (« $content.TitleNoTags », « {{ titre }} »...)
+    recents = [a for a in articles if a["date"] >= limite and "$content" not in a["titre"] and "{{" not in a["titre"]]
     sujets = regrouper(recents)
     print(f"[sujets] {len(recents)} articles récents regroupés en {len(sujets)} sujets")
 

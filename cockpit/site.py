@@ -130,6 +130,8 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     for d in ("sujet", "region", "candidat", "newsletter", "donnees/region", "donnees/dep"):
         (DOSSIER_SITE / d).mkdir(parents=True, exist_ok=True)
     shutil.copytree(DOSSIER_STATIC, DOSSIER_SITE / "static")
+    # iOS cherche aussi l'icône à la racine du site
+    shutil.copy(DOSSIER_STATIC / "icone-180.png", DOSSIER_SITE / "apple-touch-icon.png")
     from .icones import DOSSIER as DOSSIER_ICONES, existante
     if DOSSIER_ICONES.exists():
         shutil.copytree(DOSSIER_ICONES, DOSSIER_SITE / "static" / "icones")

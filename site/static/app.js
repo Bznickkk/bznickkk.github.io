@@ -51,12 +51,14 @@
       document.getElementById("ville-choisie").hidden = !ville;
       if (!ville) return;
       document.getElementById("nom-ville").textContent = ville.nom;
+      document.dispatchEvent(new CustomEvent("libra-ville", { detail: ville }));
       var reg = regions[ville.region];
-      document.getElementById("titre-region").textContent = reg ? "· " + reg[0] : "";
-      document.getElementById("titre-local").textContent = "· autour de " + ville.nom;
+      var tR = document.getElementById("titre-region"), tL = document.getElementById("titre-local");
+      if (tR) tR.textContent = reg ? "· " + reg[0] : "";
+      if (tL) tL.textContent = "· autour de " + ville.nom;
 
       var zoneR = document.getElementById("contenu-region");
-      charger("donnees/region/" + ville.region + ".json").then(function (sujets) {
+      if (zoneR) charger("donnees/region/" + ville.region + ".json").then(function (sujets) {
         if (!sujets.length) { zoneR.innerHTML = '<p class="vide">Pas de sujet régional repris par plusieurs médias pour le moment.</p>'; return; }
         zoneR.innerHTML = sujets.map(function (s) {
           return '<article class="carte"><h3><a href="' + BASE + "sujet/" + s.id + '.html">' + esc(s.titre) + "</a></h3>" +
@@ -67,7 +69,7 @@
       }).catch(function () { zoneR.innerHTML = '<p class="vide">Données régionales indisponibles.</p>'; });
 
       var zoneL = document.getElementById("contenu-local");
-      charger("donnees/dep/" + ville.dep + ".json").then(function (arts) {
+      if (zoneL) charger("donnees/dep/" + ville.dep + ".json").then(function (arts) {
         var ici = [], proche = [], dep = [];
         arts.forEach(function (a) {
           if (norm(a[4]) === norm(ville.nom)) ici.push(a);
@@ -120,6 +122,66 @@
     afficher(lire());
   }
 
+
+  /* ---------- Pages Régional, Départemental, Local ---------- */
+  function carteSujet(s) {
+    return '<article class="carte"><h3><a href="' + BASE + "sujet/" + s.id + '.html">' + esc(s.titre) + "</a></h3>" +
+      '<p class="meta"><strong>' + s.nb + " média" + (s.nb > 1 ? "s" : "") + "</strong> · " + dateFr(s.date) + "</p></article>";
+  }
+  function parCommune(arts) {
+    var g = {};
+    arts.forEach(function (a) { var c = a[4] || "Sans commune précise"; (g[c] = g[c] || []).push(a); });
+    return Object.keys(g).sort(function (x, y) { return g[y].length - g[x].length; }).map(function (c) {
+      return '<details class="depli"><summary><span class="depli-nom">' + esc(c) + '</span><span class="depli-nb">' + g[c].length +
+        " article" + (g[c].length > 1 ? "s" : "") + '</span><span class="depli-apercu">' + esc(g[c][0][0]) + "</span></summary>" +
+        '<ul class="articles">' + g[c].slice(0, 40).map(ligneArticle).join("") + "</ul></details>";
+    }).join("");
+  }
+  function afficherDep(code, zone, titre) {
+    var noms = window.LIBRA_DEPS || {};
+    if (titre) titre.textContent = code ? code + " " + (noms[code] || "") : "";
+    zone.innerHTML = '<p class="vide">Chargement…</p>';
+    charger("donnees/dep/" + code + ".json").then(function (arts) {
+      zone.innerHTML = arts.length ? '<p class="meta">' + arts.length + " articles sur 7 jours, rangés par commune.</p>" + parCommune(arts)
+        : '<p class="vide">Pas encore d\'article localisé dans ce département cette semaine.</p>';
+    }).catch(function () { zone.innerHTML = '<p class="vide">Pas encore d\'article localisé dans ce département cette semaine.</p>'; });
+  }
+  function initNiveau() {
+    var page = document.getElementById("niveau-page");
+    if (!page) return;
+    var niveau = page.dataset.niveau, zone = document.getElementById("niveau-contenu"), titre = document.getElementById("niveau-titre");
+    var regions = window.COCKPIT_REGIONS || {};
+    var choixDep = document.getElementById("choix-dep");
+    if (choixDep) choixDep.addEventListener("change", function () { if (choixDep.value) afficherDep(choixDep.value, zone, titre); });
+    document.addEventListener("libra-ville", function (e) {
+      var v = e.detail;
+      if (niveau === "regional") {
+        var reg = regions[v.region];
+        titre.textContent = reg ? reg[0] : "";
+        charger("donnees/region/" + v.region + ".json").then(function (sujets) {
+          zone.innerHTML = (sujets.length ? '<div class="grille-cartes">' + sujets.map(carteSujet).join("") + "</div>"
+            : '<p class="vide">Pas de sujet régional repris par plusieurs médias pour le moment.</p>') +
+            (reg ? '<p class="tout"><a href="' + BASE + "region/" + reg[1] + '.html">Toute l\'actualité ' + esc(reg[0]) + ", département par département</a></p>" : "");
+        }).catch(function () { zone.innerHTML = '<p class="vide">Données régionales indisponibles.</p>'; });
+      } else if (niveau === "departemental") {
+        if (choixDep) choixDep.value = v.dep;
+        afficherDep(v.dep, zone, titre);
+      } else if (niveau === "local") {
+        titre.textContent = v.nom;
+        charger("donnees/dep/" + v.dep + ".json").then(function (arts) {
+          var ici = [], proche = [];
+          arts.forEach(function (a) {
+            if (norm(a[4]) === norm(v.nom)) ici.push(a);
+            else if (a[6] != null && v.lat != null && distance(v.lat, v.lon, a[6], a[7]) <= 15) proche.push(a);
+          });
+          function bloc(t, l) { return l.length ? "<h3>" + t + ' <span class="meta">' + l.length + '</span></h3><ul class="articles">' + l.slice(0, 50).map(ligneArticle).join("") + "</ul>" : ""; }
+          zone.innerHTML = bloc("À " + esc(v.nom), ici) + bloc("À moins de 15 km", proche) ||
+            '<p class="vide">Aucun article ne cite votre commune cette semaine. Essayez le niveau départemental.</p>';
+        }).catch(function () { zone.innerHTML = '<p class="vide">Aucun article ne cite votre commune cette semaine.</p>'; });
+      }
+    });
+  }
+
   /* ---------- Recherche ---------- */
   function initRecherche() {
     var zone = document.getElementById("resultats");
@@ -151,6 +213,7 @@
     });
   });
 
+  initNiveau();
   initAccueil();
   initRecherche();
 })();

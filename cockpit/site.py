@@ -179,6 +179,45 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     for liste in par_rubrique.values():
         a_rendre.update({s["id"]: s for s in liste})
 
+    # Niveaux géographiques : international, national (régional, départemental et local sont calculés dans le navigateur)
+    def _est_inter(s):
+        return s["rubrique"] == "international" or 2 * s["nb_internationaux"] >= s["nb_medias"]
+    internationaux = [s for s in sujets if s["nb_medias"] >= 2 and _est_inter(s)][:60]
+    nationaux_purs = [s for s in sujets if s["nb_medias"] >= 2 and not _est_inter(s)
+                      and (s["nb_nationaux"] >= 2 or not s["region"])][:80]
+    a_rendre.update({s["id"]: s for s in internationaux + nationaux_purs})
+
+    def _par_rub(liste):
+        groupes = defaultdict(list)
+        for s in liste:
+            groupes[s["rubrique"]].append(s)
+        ordre = [c for c in rubriques if c in groupes] + (["autre"] if "autre" in groupes else [])
+        return [(c, groupes[c]) for c in ordre]
+    deps_noms = {}
+    for a in articles:
+        loc = a.get("loc") or {}
+        if loc.get("departement"):
+            deps_noms[loc["departement"]] = loc.get("nom_departement", "")
+    departements = sorted(deps_noms.items())
+    niveaux = {
+        "international.html": ("niveau-liste.html", {"niveau": "international", "niveau_nom": "International",
+            "niveau_texte": "Ce qui se passe dans le monde, vu par les médias français et étrangers.",
+            "sujets": internationaux, "par_rub": []}),
+        "national.html": ("niveau-liste.html", {"niveau": "national", "niveau_nom": "National",
+            "niveau_texte": "Les sujets français repris par plusieurs médias nationaux, classés par nombre de médias.",
+            "sujets": nationaux_purs, "par_rub": _par_rub(nationaux_purs[8:])}),
+        "regional.html": ("niveau-proche.html", {"niveau": "regional", "niveau_nom": "Régional",
+            "niveau_texte": "Les sujets de votre région repris par plusieurs médias.", "departements": departements, "deps_dict": deps_noms}),
+        "departemental.html": ("niveau-proche.html", {"niveau": "departemental", "niveau_nom": "Départemental",
+            "niveau_texte": "Tous les articles qui citent une commune du département, sur 7 jours, rangés par commune.",
+            "departements": departements, "deps_dict": deps_noms}),
+        "local.html": ("niveau-proche.html", {"niveau": "local", "niveau_nom": "Local",
+            "niveau_texte": "Les articles qui citent votre commune ou une commune à moins de 15 km.",
+            "departements": departements, "deps_dict": deps_noms}),
+    }
+    for fichier, (gabarit, ctx) in niveaux.items():
+        (DOSSIER_SITE / fichier).write_text(env.get_template(gabarit).render(**commun, **ctx), encoding="utf-8")
+
     par_region = defaultdict(list)
     for s in sujets:
         if s["region"]:

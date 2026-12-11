@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titre %}{{ niveau_nom }}{% endblock %}
+{% block contenu %}
+<div class="niveau-entete">
+  <h1>{{ niveau_nom }}</h1>
+  <p>{{ niveau_texte }}</p>
+</div>
+<div class="niveau-corps">
+  {% if sujets %}
+  <div class="grille-cartes">
+    {% for s in sujets[:8] %}{% with avec_resume = loop.first %}{% include "_sujet_carte.html" %}{% endwith %}{% endfor %}
+  </div>
+  {% if par_rub %}
+  <section class="rubriques-depliables">
+    <h2 class="titre-section">Par rubrique</h2>
+    {% for cle, liste in par_rub %}
+    <details class="depli r-{{ cle }}">
+      <summary><span class="depli-nom">{{ RUBRIQUES[cle].nom if cle in RUBRIQUES else 'Autres sujets' }}</span><span class="depli-nb">{{ liste|length }} sujet{{ 's' if liste|length > 1 }}</span><span class="depli-apercu">{{ liste[0].synthese.titre if liste[0].synthese and liste[0].synthese.titre else liste[0].titre }}</span></summary>
+      <div class="grille-cartes">{% for s in liste[:10] %}{% with avec_resume = false %}{% include "_sujet_carte.html" %}{% endwith %}{% endfor %}</div>
+    </details>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% else %}<p class="vide">Aucun sujet pour le moment.</p>{% endif %}
+</div>
+{% endblock %}

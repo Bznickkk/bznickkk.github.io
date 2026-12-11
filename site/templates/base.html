@@ -10,13 +10,13 @@
 <body>
 <header class="barre">
   <a class="logo" href="{{ base }}index.html">Libra<span class="logo-point" aria-hidden="true">.</span></a>
-  <nav class="liens">
-    <a href="{{ base }}peines.html">Peines comparées</a>
-    <details class="menu-regions"><summary>Régions</summary>
-      <div>{% for code, r in REGIONS.items() %}<a href="{{ base }}region/{{ r[1] }}.html">{{ r[0] }}</a>{% endfor %}</div>
-    </details>
+  <nav class="liens niveaux" aria-label="Niveaux">
+    <a href="{{ base }}international.html">International</a>
+    <a href="{{ base }}national.html">National</a>
+    <a href="{{ base }}regional.html">Régional</a>
+    <a href="{{ base }}departemental.html">Départemental</a>
+    <a href="{{ base }}local.html">Local</a>
     <a href="{{ base }}presidentielle-2027.html">Présidentielle 2027</a>
-    <a href="{{ base }}angles-morts.html">Angles morts</a>
   </nav>
   <form class="recherche" action="{{ base }}recherche.html" method="get" role="search">
     <input type="search" name="q" placeholder="Une ville, un sujet, un nom" aria-label="Rechercher">
@@ -25,6 +25,8 @@
 <nav class="bandeau" aria-label="Rubriques">
   <a href="{{ base }}index.html">À la une</a>
   {% for cle, r in RUBRIQUES.items() %}<a class="r-{{ cle }}" href="{{ base }}rubrique/{{ cle }}.html">{{ r.nom }}</a>{% endfor %}
+  <a href="{{ base }}angles-morts.html">Angles morts</a>
+  <a href="{{ base }}peines.html">Peines comparées</a>
 </nav>
 {% if DEMO %}<div class="demo">Version de démonstration : les médias et les articles affichés sont fictifs.</div>{% endif %}
 <main>

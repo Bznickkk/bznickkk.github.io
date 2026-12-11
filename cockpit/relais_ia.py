@@ -75,28 +75,48 @@ class AucunFournisseurDisponible(Exception):
 _modeles_auto = {}
 
 
+def _trier(nom, ids):
+    """Ordre de préférence des modèles gratuits, fournisseur par fournisseur."""
+    if nom == "Gemini":
+        exclus = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview")
+        c = [i for i in ids if "flash" in i and not any(x in i for x in exclus)]
+        c.sort(key=lambda i: (not i.startswith("gemini-"), "lite" in i, [-int(n) for n in re.findall(r"\d+", i)]))
+        return c
+    if nom == "Groq":
+        exclus = ("whisper", "guard", "tts", "embed", "vision", "compound")
+        c = [i for i in ids if not any(x in i for x in exclus)]
+        c.sort(key=lambda i: ("versatile" not in i and "70b" not in i, "llama" not in i, i))
+        return c
+    if nom == "Mistral":
+        pref = ["mistral-small-latest", "mistral-medium-latest", "open-mistral-nemo", "mistral-large-latest"]
+        return [m for m in pref if m in ids] + [i for i in ids if i.endswith("-latest") and i not in pref and "embed" not in i]
+    if nom == "OpenRouter":
+        c = [i for i in ids if i.endswith(":free")]
+        c.sort(key=lambda i: (not any(x in i for x in ("llama", "mistral", "gemma", "qwen", "deepseek")), i))
+        return c
+    return ids
+
+
 def _modele(f):
-    """Nom du modèle : variable d'environnement, sinon choix automatique pour Gemini."""
+    """Nom du modèle : variable d'environnement, sinon choix automatique dans la liste du fournisseur."""
     if os.getenv(f["modele"]):
         return os.getenv(f["modele"])
-    if f["nom"] != "Gemini" or not os.getenv(f["cle"] or ""):
+    if not f["cle"] or not os.getenv(f["cle"]):
         return None
-    if "Gemini" not in _modeles_auto:
-        _modeles_auto["Gemini"] = None
+    nom = f["nom"]
+    if nom not in _modeles_auto:
+        _modeles_auto[nom] = None
         try:
             r = requests.get(f["url"].replace("/chat/completions", "/models"),
                              headers={"Authorization": f"Bearer {os.getenv(f['cle'])}"}, timeout=30)
-            ids = [m["id"].split("/")[-1] for m in r.json().get("data", [])]
-            exclus = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "preview")
-            candidats = [i for i in ids if "flash" in i and not any(x in i for x in exclus)]
-            # Les modèles « gemini-x.y-flash » d'abord (les plus récents en tête), puis les variantes
-            candidats.sort(key=lambda i: (not i.startswith("gemini-"), "lite" in i, [-int(n) for n in re.findall(r"\d+", i)]))
-            _modeles_auto["Gemini"] = candidats[0] if candidats else None
-            _modeles_auto["Gemini_suivants"] = candidats[1:6]
-            print(f"[relais] modèles Gemini disponibles : {candidats[:6]}, choisi : {_modeles_auto['Gemini']}")
+            ids = [m["id"].split("/")[-1] if nom == "Gemini" else m["id"] for m in r.json().get("data", [])]
+            candidats = _trier(nom, ids)
+            _modeles_auto[nom] = candidats[0] if candidats else None
+            _modeles_auto[nom + "_suivants"] = candidats[1:6]
+            print(f"[relais] modèles {nom} disponibles : {candidats[:6]}, choisi : {_modeles_auto[nom]}")
         except Exception as e:
-            print(f"[relais] impossible de lister les modèles Gemini ({e.__class__.__name__})")
-    return _modeles_auto["Gemini"]
+            print(f"[relais] impossible de lister les modèles {nom} ({e.__class__.__name__})")
+    return _modeles_auto[nom]
 
 
 def _disponible(f):
@@ -139,11 +159,11 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             # Surcharge passagère : on réessaie une fois après une courte pause
             time.sleep(10)
             return generer(prompt, systeme, max_tokens, essai=1)
-        if r.status_code in (429, 500, 502, 503, 504) and f["nom"] == "Gemini" and not os.getenv(f["modele"]) \
-                and _modeles_auto.get("Gemini_suivants"):
-            # Quota épuisé ou modèle surchargé : on essaie le modèle Gemini suivant
-            _modeles_auto["Gemini"] = _modeles_auto["Gemini_suivants"].pop(0)
-            print(f"[relais] quota atteint, passage au modèle {_modeles_auto['Gemini']}")
+        suivants = _modeles_auto.get(f["nom"] + "_suivants")
+        if r.status_code in (404, 429, 500, 502, 503, 504) and not os.getenv(f["modele"]) and suivants:
+            # Quota épuisé, modèle surchargé ou retiré : on essaie le modèle suivant du même fournisseur
+            _modeles_auto[f["nom"]] = suivants.pop(0)
+            print(f"[relais] {f['nom']} : erreur {r.status_code}, passage au modèle {_modeles_auto[f['nom']]}")
             return generer(prompt, systeme, max_tokens)
         if r.status_code == 429:
             _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_QUOTA
@@ -154,6 +174,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             erreurs.append(f"{f['nom']} : erreur serveur {r.status_code}")
             continue
         if r.status_code != 200:
+            _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_PANNE
             erreurs.append(f"{f['nom']} : erreur {r.status_code} {r.text[:200]}")
             continue
 

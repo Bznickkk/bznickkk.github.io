@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}{{ niveau_nom }}{% endblock %}
+{% block contenu %}
+<div class="niveau-entete" id="niveau-page" data-niveau="{{ niveau }}">
+  <h1>{{ niveau_nom }} <span class="niveau-lieu" id="niveau-titre"></span></h1>
+  <p>{{ niveau_texte }}</p>
+  <div id="choix-ville">
+    <div class="champ-ville">
+      <input id="saisie-ville" type="text" autocomplete="off" placeholder="Votre ville" aria-label="Votre ville">
+      <button id="me-localiser" type="button">Me localiser</button>
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+    <p class="petit">Votre ville reste sur votre appareil, rien n'est envoyé.</p>
+  </div>
+  <p class="ville-choisie" id="ville-choisie" hidden>Autour de <strong id="nom-ville"></strong>. <button type="button" id="changer-ville" class="lien">Changer</button> <button type="button" id="oublier-ville" class="lien">Oublier</button></p>
+  {% if niveau == 'departemental' %}
+  <label class="filtre">Ou choisissez un département
+    <select id="choix-dep"><option value="">…</option>{% for code, nom in departements %}<option value="{{ code }}">{{ code }} · {{ nom }}</option>{% endfor %}</select>
+  </label>
+  {% endif %}
+</div>
+<div class="niveau-corps">
+  <div id="niveau-contenu"><p class="vide">Indiquez votre ville pour afficher l'actualité.</p></div>
+  {% if niveau == 'regional' %}
+  <section class="boite" style="margin-top:32px"><h2>Toutes les régions</h2>
+    <ul class="liste-regions">{% for code, r in REGIONS.items() %}<li><a href="{{ base }}region/{{ r[1] }}.html">{{ r[0] }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+<script>window.COCKPIT_REGIONS = {{ REGIONS | tojson }}; window.LIBRA_DEPS = {{ deps_dict | tojson }};</script>
+{% endblock %}

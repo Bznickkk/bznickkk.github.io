@@ -71,11 +71,31 @@ class Localisateur:
         communes = sorted((c for c in ref["communes"] if c["codeRegion"] in REGIONS),
                           key=lambda c: -(c.get("population") or 0))
         self.index = {}
+        self.homonymes = {}
         for c in communes:
             cle = _sans_accents(c["nom"])
             self.index.setdefault(cle, c)
+            self.homonymes.setdefault(cle, []).append(c)
         noms = sorted(self.index, key=len, reverse=True)
         self.motif = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in noms) + r")(?![\w-])")
+
+    def _choisir(self, nom, texte_norm, region_source):
+        """Communes homonymes (Saint-Denis en Seine-Saint-Denis et à La Réunion...) :
+        1) celle de la région du journal, 2) celle dont le département ou la région est cité,
+        3) sinon celle de métropole, la plus peuplée."""
+        cands = self.homonymes.get(nom) or [self.index[nom]]
+        if len(cands) == 1:
+            return cands[0]
+        for c in cands:
+            if region_source and c["codeRegion"] == region_source:
+                return c
+        for c in cands:
+            dep = _sans_accents(self.departements.get(c["codeDepartement"], ""))
+            reg = _sans_accents(REGIONS.get(c["codeRegion"], ("",))[0])
+            if (dep and dep in texte_norm) or (reg and reg in texte_norm):
+                return c
+        metropole = [c for c in cands if c["codeRegion"] not in ("01", "02", "03", "04", "06")]
+        return (metropole or cands)[0]
 
     def localiser(self, article):
         texte = f"{article['titre']} {article.get('extrait', '')}"
@@ -90,7 +110,7 @@ class Localisateur:
             # Le nom doit commencer par une majuscule dans le texte d'origine
             if not texte[m.start():m.start() + 1].isupper():
                 continue
-            trouvees.append(self.index[nom])
+            trouvees.append(self._choisir(nom, texte_norm, article.get("region_source")))
         if trouvees:
             c = max(trouvees, key=lambda c: c.get("population") or 0)
             return {

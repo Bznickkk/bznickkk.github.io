@@ -16,7 +16,7 @@ Ces étapes demandent vos comptes personnels, elles ne peuvent pas être faites 
    - Onglet « Secrets » : `GEMINI_API_KEY` (et si vous les avez : `GROQ_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`).
    - Onglet « Variables » (facultatif pour Gemini, qui choisit seul un modèle Flash récent) : `GROQ_MODEL`, `MISTRAL_MODEL`, `OPENROUTER_MODEL` avec le nom exact d'un modèle gratuit.
    - Sans aucune clé, le site fonctionne quand même, simplement sans résumés.
-6. **Compléter les mentions légales** : modifier `site/templates/mentions-legales.html` et remplacer les trois `[À COMPLÉTER]` (nom du directeur de la publication, adresse ou mention de l'hébergeur, e-mail de contact). Le site ne doit pas être ouvert au public tant que ce n'est pas fait.
+6. **Mentions légales** : le site est édité de façon anonyme (éditeur non professionnel, article 1-1, II de la LCEN). Si le site devient payant ou commercial, l'anonymat n'est plus possible.
 7. **Lancer la première mise à jour** : onglet Actions → « Mise à jour du site » → « Run workflow ». Au bout de quelques minutes, l'adresse du site s'affiche (du type `https://votre-pseudo.github.io/cockpit-media/`).
 
 ## Réglages complémentaires
@@ -57,4 +57,4 @@ Tester sans internet : `python -m tests.test_hors_ligne`.
 - Aucun cookie, aucun traceur, aucune police chargée depuis un site tiers : pas de bandeau de consentement nécessaire.
 - Résumés signalés comme générés par IA, avec renvoi systématique aux articles d'origine.
 - Présomption d'innocence rappelée sur toutes les pages qui parlent d'une affaire judiciaire.
-- Mentions légales et page données personnelles fournies (à compléter avec vos coordonnées).
+- Mentions légales anonymes (éditeur non professionnel) et page données personnelles fournies.

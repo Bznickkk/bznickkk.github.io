@@ -169,4 +169,4 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
 
 if __name__ == "__main__":
     # Petit test : python relais_ia.py
-    print(generer("Résume en une phrase : la mairie d'Alès inaugure un nouveau parc."))
+    print(generer("Résume en une phrase : la mairie d'Perpignan inaugure un nouveau parc."))

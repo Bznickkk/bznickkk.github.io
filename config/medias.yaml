@@ -82,7 +82,6 @@ medias:
   - {nom: La Dépêche du Midi, type: regional, region: "76", flux: "", site: "https://www.ladepeche.fr"}
   - {nom: L'Indépendant, type: regional, region: "76", flux: "", site: "https://www.lindependant.fr"}
   - {nom: Objectif Gard, type: regional, region: "76", flux: "", site: "https://www.objectifgard.com"}
-  - {nom: Métropolitain, type: regional, region: "76", flux: "", site: "https://www.metropolitain.fr"}
   - {nom: La Provence, type: regional, region: "93", flux: "", site: "https://www.laprovence.com"}
   - {nom: Nice-Matin, type: regional, region: "93", flux: "", site: "https://www.nicematin.com"}
   - {nom: Var-Matin, type: regional, region: "93", flux: "", site: "https://www.varmatin.com"}

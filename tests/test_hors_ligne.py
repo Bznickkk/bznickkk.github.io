@@ -31,14 +31,14 @@ def _rss(items):
 
 FLUX = {
     "https://a.test/rss": _rss([
-        ("Incendie à Alès : un entrepôt détruit dans la nuit", "https://a.test/1", "Les pompiers du Gard sont intervenus à Alès.", 2),
+        ("Incendie à Perpignan : un entrepôt détruit dans la nuit", "https://a.test/1", "Les pompiers des Pyrénées-Orientales sont intervenus à Perpignan.", 2),
         ("Réforme des retraites : le gouvernement présente son texte au Conseil des ministres", "https://a.test/2", "Le texte prévoit un report de l'âge légal.", 3),
-        ("Meurtre à Nîmes : l'accusé condamné à 25 ans de réclusion criminelle", "https://a.test/3", "La cour d'assises du Gard a rendu son verdict.", 5),
+        ("Meurtre à Béziers : l'accusé condamné à 25 ans de réclusion criminelle", "https://a.test/3", "La cour d'assises de l'Hérault a rendu son verdict.", 5),
     ]),
     "https://b.test/rss": _rss([
-        ("Alès : un violent incendie ravage un entrepôt, pas de blessé", "https://b.test/1", "Incendie dans un entrepôt à Alès cette nuit.", 1),
+        ("Perpignan : un violent incendie ravage un entrepôt, pas de blessé", "https://b.test/1", "Incendie dans un entrepôt à Perpignan cette nuit.", 1),
         ("Retraites : le gouvernement dévoile son texte de réforme en Conseil des ministres", "https://b.test/2", "Report de l'âge légal au menu de la réforme.", 2),
-        ("Nîmes : 25 ans de réclusion pour le meurtre de son voisin, l'accusé condamné", "https://b.test/3", "Verdict de la cour d'assises du Gard pour ce meurtre.", 6),
+        ("Béziers : 25 ans de réclusion pour le meurtre de son voisin, l'accusé condamné", "https://b.test/3", "Verdict de la cour d'assises de l'Hérault pour ce meurtre.", 6),
     ]),
     "https://c.test/rss": _rss([
         ("Réforme des retraites : ce que contient le texte du gouvernement", "https://c.test/2", "Conseil des ministres, âge légal, réforme.", 4),
@@ -55,12 +55,12 @@ MEDIAS = [
 
 REFERENTIEL = {
     "communes": [
-        {"nom": "Alès", "code": "30007", "codeDepartement": "30", "codeRegion": "76", "population": 42000, "lat": 44.12, "lon": 4.08},
-        {"nom": "Nîmes", "code": "30189", "codeDepartement": "30", "codeRegion": "76", "population": 148000, "lat": 43.84, "lon": 4.36},
+        {"nom": "Perpignan", "code": "66136", "codeDepartement": "66", "codeRegion": "76", "population": 120000, "lat": 42.70, "lon": 2.90},
+        {"nom": "Béziers", "code": "34032", "codeDepartement": "34", "codeRegion": "76", "population": 79000, "lat": 43.34, "lon": 3.22},
         {"nom": "Lyon", "code": "69123", "codeDepartement": "69", "codeRegion": "84", "population": 520000, "lat": 45.76, "lon": 4.83},
         {"nom": "Tours", "code": "37261", "codeDepartement": "37", "codeRegion": "24", "population": 136000, "lat": 47.39, "lon": 0.69},
     ],
-    "departements": {"30": "Gard", "69": "Rhône", "37": "Indre-et-Loire"},
+    "departements": {"66": "Pyrénées-Orientales", "34": "Hérault", "69": "Rhône", "37": "Indre-et-Loire"},
 }
 
 
@@ -121,15 +121,15 @@ def main():
     index = (public / "index.html").read_text()
     assert "Titre neutre de test" in index
     occitanie = (public / "region" / "occitanie.html").read_text()
-    assert "Alès" in occitanie and "30 Gard" in occitanie
+    assert "Perpignan" in occitanie and "66 Pyrénées-Orientales" in occitanie
     justice = [p for p in sujets if "La peine dans cette affaire" in p.read_text()]
     assert justice, "le sujet meurtre doit afficher le comparatif des peines"
     t = justice[0].read_text(); assert "30 ans de réclusion criminelle" in t and "25 ans de réclusion" in t and "83 %" in t and "Fausse monnaie" in t
     assert "Lyon" in (public / "region" / "auvergne-rhone-alpes.html").read_text()
     assert "indisponible" in (public / "sources.html").read_text()
     import json as j
-    dep30 = j.loads((public / "donnees" / "dep" / "30.json").read_text())
-    assert any(a[4] == "Alès" and a[6] == 44.12 for a in dep30)
+    dep30 = j.loads((public / "donnees" / "dep" / "66.json").read_text())
+    assert any(a[4] == "Perpignan" and a[6] == 42.70 for a in dep30)
     assert len(j.loads((public / "donnees" / "recherche.json").read_text())) == 8
     assert (public / "donnees" / "communes.json").exists() and (public / "donnees" / "region" / "76.json").exists()
     cand = (public / "candidat" / "jean-test.html").read_text()

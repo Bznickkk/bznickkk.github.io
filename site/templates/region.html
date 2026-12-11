@@ -8,7 +8,7 @@
 {% for s in sujets[:12] %}{% include "_sujet_carte.html" %}{% endfor %}
 {% endif %}
 <h2>Toute l'actualité par département</h2>
-<label class="filtre">Filtrer par ville ou mot-clé <input id="filtre" type="search" placeholder="ex. Alès, incendie, conseil municipal"></label>
+<label class="filtre">Filtrer par ville ou mot-clé <input id="filtre" type="search" placeholder="ex. Perpignan, incendie, conseil municipal"></label>
 {% for dep, arts in departements.items() %}
 <details class="departement" {% if loop.index <= 2 %}open{% endif %}>
   <summary>{{ dep }} <span>{{ arts|length }}</span></summary>

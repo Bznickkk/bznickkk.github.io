@@ -39,16 +39,16 @@ A = {
         ("Sommet de Bruxelles : un budget commun de défense pour l'Union européenne", "Les dirigeants européens trouvent un accord sur la défense.", 9),
         ("Canicule tardive ? Non, mais des températures douces pour décembre dans le Sud", "Météo exceptionnellement douce dans le sud de la France.", 12),
     ]),
-    "Le Petit Gardois (démo)": ("regional", "76", [
-        ("Alès : un entrepôt détruit par un incendie dans la zone industrielle", "Les pompiers du Gard ont lutté toute la nuit contre l'incendie à Alès.", 2),
-        ("Nîmes : la cour d'assises condamne l'accusé à 25 ans de réclusion pour meurtre", "Verdict de la cour d'assises du Gard dans l'affaire du meurtre de Nîmes.", 5),
-        ("Alès : le conseil municipal vote le nouveau plan de circulation du centre-ville", "Le plan de circulation entrera en vigueur au printemps à Alès.", 10),
-        ("Uzès : le marché de Noël attire une foule record", "Affluence exceptionnelle au marché de Noël d'Uzès.", 14),
+    "Le Petit Méridional (démo)": ("regional", "76", [
+        ("Perpignan : un entrepôt détruit par un incendie dans la zone industrielle", "Les pompiers des Pyrénées-Orientales ont lutté toute la nuit contre l'incendie à Perpignan.", 2),
+        ("Béziers : la cour d'assises condamne l'accusé à 25 ans de réclusion pour meurtre", "Verdict de la cour d'assises de l'Hérault dans l'affaire du meurtre de Béziers.", 5),
+        ("Perpignan : le conseil municipal vote le nouveau plan de circulation du centre-ville", "Le plan de circulation entrera en vigueur au printemps à Perpignan.", 10),
+        ("Narbonne : le marché de Noël attire une foule record", "Affluence exceptionnelle au marché de Noël d'Narbonne.", 14),
         ("Montpellier : la ligne 5 du tramway accueille ses premiers voyageurs", "Mise en service de la ligne 5 du tramway à Montpellier.", 16),
     ]),
     "Midi Actu démo": ("regional", "76", [
-        ("Incendie à Alès : un entrepôt ravagé par les flammes, pas de blessé", "Important incendie dans un entrepôt à Alès cette nuit.", 3),
-        ("Meurtre à Nîmes : 25 ans de réclusion criminelle requis puis prononcés", "La cour d'assises a suivi les réquisitions dans ce dossier de meurtre à Nîmes.", 6),
+        ("Incendie à Perpignan : un entrepôt ravagé par les flammes, pas de blessé", "Important incendie dans un entrepôt à Perpignan cette nuit.", 3),
+        ("Meurtre à Béziers : 25 ans de réclusion criminelle requis puis prononcés", "La cour d'assises a suivi les réquisitions dans ce dossier de meurtre à Béziers.", 6),
         ("Montpellier : premiers voyageurs sur la ligne 5 du tramway", "La ligne 5 du tramway de Montpellier est en service.", 15),
         ("Toulouse : la mairie annonce un plan vélo de 40 millions d'euros", "Plan vélo pour la ville de Toulouse.", 18),
     ]),
@@ -92,8 +92,8 @@ for i, (nom, (type_, region, articles)) in enumerate(A.items()):
     FLUX[url] = f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{corps}</channel></rss>'.encode()
 
 COMMUNES = [
-    ("Alès", "30007", "30", "76", 42000, 44.125, 4.081), ("Nîmes", "30189", "30", "76", 148000, 43.837, 4.360),
-    ("Uzès", "30334", "30", "76", 8500, 44.012, 4.420), ("Montpellier", "34172", "34", "76", 300000, 43.611, 3.877),
+    ("Perpignan", "66136", "66", "76", 120000, 42.699, 2.895), ("Béziers", "34032", "34", "76", 79000, 43.344, 3.216),
+    ("Narbonne", "11262", "11", "76", 55000, 43.184, 3.004), ("Montpellier", "34172", "34", "76", 300000, 43.611, 3.877),
     ("Toulouse", "31555", "31", "76", 500000, 43.604, 1.444), ("Strasbourg", "67482", "67", "44", 290000, 48.573, 7.752),
     ("Metz", "57463", "57", "44", 120000, 49.120, 6.176), ("Mulhouse", "68224", "68", "44", 108000, 47.750, 7.336),
     ("Lille", "59350", "59", "32", 236000, 50.629, 3.057), ("Dunkerque", "59183", "59", "32", 86000, 51.034, 2.377),
@@ -104,7 +104,7 @@ COMMUNES = [
 REFERENTIEL = {
     "communes": [{"nom": n, "code": c, "codeDepartement": d, "codeRegion": r, "population": p, "lat": la, "lon": lo}
                  for n, c, d, r, p, la, lo in COMMUNES],
-    "departements": {"30": "Gard", "34": "Hérault", "31": "Haute-Garonne", "67": "Bas-Rhin", "57": "Moselle",
+    "departements": {"66": "Pyrénées-Orientales", "11": "Aude", "34": "Hérault", "31": "Haute-Garonne", "67": "Bas-Rhin", "57": "Moselle",
                      "68": "Haut-Rhin", "59": "Nord", "35": "Ille-et-Vilaine", "29": "Finistère", "75": "Paris",
                      "69": "Rhône", "13": "Bouches-du-Rhône", "33": "Gironde"},
 }

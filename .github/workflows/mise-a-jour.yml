@@ -2,13 +2,10 @@ name: Mise à jour du site
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # toutes les 3 heures
+    - cron: "17 * * * *"   # toutes les heures, jour et nuit (GitHub peut décaler de quelques minutes)
   workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}   # aucun droit par défaut : chaque étape reçoit seulement ce qu'il lui faut
 
 concurrency:
   group: mise-a-jour
@@ -17,9 +14,13 @@ concurrency:
 jobs:
   construire:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # enregistrer les articles collectés
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - uses: actions/setup-python@v5
         with:
@@ -38,7 +39,7 @@ jobs:
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-        run: python -m cockpit.pipeline
+        run: python -m cockpit.pipeline --max-resumes 25
 
       - name: Sauvegarde des données collectées
         run: |
@@ -56,6 +57,9 @@ jobs:
   publier:
     needs: construire
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}

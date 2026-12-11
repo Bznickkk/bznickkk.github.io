@@ -102,7 +102,9 @@ def lire_flux(media):
         if not flux.entries:
             derniere_erreur = "flux vide ou illisible"
             continue
-        return [_article(media, e) for e in flux.entries if e.get("link")], essai, None
+        # Seuls les liens web classiques sont gardés (jamais de « javascript: » ou « data: » venus d'un flux)
+        return [_article(media, e) for e in flux.entries
+                if e.get("link", "").strip().lower().startswith(("https://", "http://"))], essai, None
     return [], None, derniere_erreur
 
 

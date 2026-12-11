@@ -164,31 +164,31 @@ medias:
   # ---------- International (pour couvrir ce que la presse française reprend peu) ----------
   # Sources de plusieurs pays et de points de vue différents, notamment sur le Proche-Orient.
   - {nom: AFP (fil public), type: agence, flux: "", site: "https://www.afp.com/fr"}
-  - {nom: Euronews, type: international, flux: ["https://fr.euronews.com/rss"], site: "https://fr.euronews.com"}
+  - {nom: Euronews, proprietaire: "Alpac Capital", type: international, flux: ["https://fr.euronews.com/rss"], site: "https://fr.euronews.com"}
   - {nom: TV5Monde Info, type: international, flux: "", site: "https://information.tv5monde.com"}
-  - {nom: Deutsche Welle (français), type: international, flux: ["https://rss.dw.com/rdf/rss-fr-all", "https://rss.dw.com/xml/rss-fr-all"], site: "https://www.dw.com/fr"}
-  - {nom: Le Soir (Belgique), type: international, flux: "", site: "https://www.lesoir.be"}
-  - {nom: RTBF, type: international, flux: ["https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml?source=internal"], site: "https://www.rtbf.be/info"}
+  - {nom: Deutsche Welle (français), proprietaire: "État fédéral allemand (média public)", type: international, flux: ["https://rss.dw.com/rdf/rss-fr-all", "https://rss.dw.com/xml/rss-fr-all"], site: "https://www.dw.com/fr"}
+  - {nom: Le Soir (Belgique), proprietaire: "Groupe Rossel", type: international, flux: "", site: "https://www.lesoir.be"}
+  - {nom: RTBF, proprietaire: "Service public belge (Fédération Wallonie-Bruxelles)", type: international, flux: ["https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml?source=internal"], site: "https://www.rtbf.be/info"}
   - {nom: Le Temps (Suisse), type: international, flux: "", site: "https://www.letemps.ch"}
-  - {nom: RTS Info, type: international, flux: ["https://www.rts.ch/info/?format=rss/news"], site: "https://www.rts.ch/info"}
-  - {nom: Radio-Canada, type: international, flux: ["https://ici.radio-canada.ca/rss/4159", "https://ici.radio-canada.ca/rss/96"], site: "https://ici.radio-canada.ca/info"}
+  - {nom: RTS Info, proprietaire: "Service public suisse (SSR)", type: international, flux: ["https://www.rts.ch/info/?format=rss/news"], site: "https://www.rts.ch/info"}
+  - {nom: Radio-Canada, proprietaire: "Service public canadien (CBC/Radio-Canada)", type: international, flux: ["https://ici.radio-canada.ca/rss/4159", "https://ici.radio-canada.ca/rss/96"], site: "https://ici.radio-canada.ca/info"}
   - {nom: Jeune Afrique, type: international, flux: "", site: "https://www.jeuneafrique.com"}
   - {nom: L'Orient-Le Jour (Liban), type: international, flux: ["https://www.lorientlejour.com/rss", "https://www.lorientlejour.com/rss/all.xml"], site: "https://www.lorientlejour.com"}
   - {nom: i24NEWS (français), type: international, flux: ["https://www.i24news.tv/fr/rss"], site: "https://www.i24news.tv/fr"}
   - {nom: The Times of Israel (français), type: international, flux: ["https://fr.timesofisrael.com/feed/"], site: "https://fr.timesofisrael.com"}
   - {nom: Haaretz, type: international, flux: ["https://www.haaretz.com/srv/haaretz-latest-headlines", "https://www.haaretz.com/cmlink/1.628752"], site: "https://www.haaretz.com"}
   - {nom: The Jerusalem Post, type: international, flux: ["https://www.jpost.com/rss/rssfeedsfrontpage.aspx"], site: "https://www.jpost.com"}
-  - {nom: Al Jazeera, type: international, flux: "https://www.aljazeera.com/xml/rss/all.xml", site: "https://www.aljazeera.com"}
+  - {nom: Al Jazeera, proprietaire: "État du Qatar (financement public)", type: international, flux: "https://www.aljazeera.com/xml/rss/all.xml", site: "https://www.aljazeera.com"}
   - {nom: Middle East Eye (français), type: international, flux: ["https://www.middleeasteye.net/fr/rss"], site: "https://www.middleeasteye.net/fr"}
-  - {nom: BBC News, type: international, flux: "https://feeds.bbci.co.uk/news/world/rss.xml", site: "https://www.bbc.com/news"}
-  - {nom: The Guardian, type: international, flux: "https://www.theguardian.com/world/rss", site: "https://www.theguardian.com"}
-  - {nom: The New York Times, type: international, flux: ["https://rss.nytimes.com/services/xml/rss/nyt/World.xml"], site: "https://www.nytimes.com"}
-  - {nom: Fox News, type: international, flux: ["https://moxie.foxnews.com/google-publisher/world.xml"], site: "https://www.foxnews.com"}
+  - {nom: BBC News, proprietaire: "Service public britannique (BBC)", type: international, flux: "https://feeds.bbci.co.uk/news/world/rss.xml", site: "https://www.bbc.com/news"}
+  - {nom: The Guardian, proprietaire: "Scott Trust", type: international, flux: "https://www.theguardian.com/world/rss", site: "https://www.theguardian.com"}
+  - {nom: The New York Times, proprietaire: "The New York Times Company (famille Ochs-Sulzberger)", type: international, flux: ["https://rss.nytimes.com/services/xml/rss/nyt/World.xml"], site: "https://www.nytimes.com"}
+  - {nom: Fox News, proprietaire: "Fox Corporation (famille Murdoch)", type: international, flux: ["https://moxie.foxnews.com/google-publisher/world.xml"], site: "https://www.foxnews.com"}
   - {nom: Kyiv Independent, type: international, flux: ["https://kyivindependent.com/rss/"], site: "https://kyivindependent.com"}
   - {nom: "Meduza (Russie, en exil)", type: international, flux: ["https://meduza.io/rss/en/all"], site: "https://meduza.io/en"}
   - {nom: Courrier des Balkans, type: international, flux: ["https://www.courrierdesbalkans.fr/spip.php?page=backend"], site: "https://www.courrierdesbalkans.fr"}
-  - {nom: Anadolu (français), type: international, flux: ["https://www.aa.com.tr/fr/rss/default?cat=actualite"], site: "https://www.aa.com.tr/fr"}
+  - {nom: Anadolu (français), proprietaire: "État turc (agence publique)", type: international, flux: ["https://www.aa.com.tr/fr/rss/default?cat=actualite"], site: "https://www.aa.com.tr/fr"}
   - {nom: The Times of Israel, type: international, flux: ["https://www.timesofisrael.com/feed/"], site: "https://www.timesofisrael.com"}
   - {nom: Le Monde Afrique, type: international, flux: ["https://www.lemonde.fr/afrique/rss_full.xml"], site: "https://www.lemonde.fr/afrique"}
   - {nom: AP News, type: international, flux: [], site: "https://apnews.com"}
-  - {nom: Politico Europe, type: international, flux: ["https://www.politico.eu/feed/"], site: "https://www.politico.eu"}
+  - {nom: Politico Europe, proprietaire: "Axel Springer", type: international, flux: ["https://www.politico.eu/feed/"], site: "https://www.politico.eu"}

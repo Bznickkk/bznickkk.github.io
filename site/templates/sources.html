@@ -3,7 +3,7 @@
 {% block contenu %}
 <h1>Les sources suivies</h1>
 <p>Liste complète des médias dont nous lisons les flux publics. Le statut indique si le flux a répondu lors de la dernière collecte. Vous pouvez proposer l'ajout d'un média, y compris un petit média local, à l'adresse indiquée dans les mentions légales.</p>
-<p class="meta">Propriétaire final : d'après le jeu de données ouvert <a href="{{ source_proprietaires }}" rel="noopener" target="_blank">« Médias français : qui possède quoi ? »</a> (data.gouv.fr, licence ODC-BY), établi à partir de la carte d'Acrimed et du Monde diplomatique. « Non renseigné » veut dire que le média n'y figure pas, pas qu'il est indépendant.</p>
+<p class="meta">Propriétaire final : d'après le jeu de données ouvert <a href="{{ source_proprietaires }}" rel="noopener" target="_blank">« Médias français : qui possède quoi ? »</a> (data.gouv.fr, licence ODC-BY), établi à partir de la carte d'Acrimed et du Monde diplomatique. Pour les médias étrangers absents de ce fichier, le propriétaire a été ajouté par nos soins à partir d'informations publiques. « Non renseigné » veut dire que nous ne l'avons pas documenté, pas que le média est indépendant.</p>
 <div class="defile"><table class="sources-liste">
   <tr><th>Média</th><th>Catégorie</th><th>Région</th><th>Propriétaire final</th><th>Dernière collecte</th></tr>
   {% for m in medias %}{% set r = rapport.get(m.nom) %}

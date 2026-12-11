@@ -144,7 +144,8 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     type_media = {m["nom"]: m.get("type", "national") for m in medias}
     from .proprietaires import PAGE as SOURCE_PROPRIETAIRES, charger as charger_proprietaires, proprietaire
     table_prop = charger_proprietaires()
-    proprio = {m["nom"]: proprietaire(m["nom"], table_prop) for m in medias}
+    # Jeu de données d'abord ; à défaut, le propriétaire indiqué dans config/medias.yaml (médias étrangers surtout)
+    proprio = {m["nom"]: proprietaire(m["nom"], table_prop) or m.get("proprietaire") for m in medias}
     for m in medias:
         m["proprietaire"] = proprio[m["nom"]]
     actifs = {r["media"] for r in rapport if r.get("articles")}

@@ -182,6 +182,10 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
 
         texte = (r.json().get("choices") or [{}])[0].get("message", {}).get("content") or ""
         if not texte.strip():
+            if suivants and not os.getenv(f["modele"]):
+                _modeles_auto[f["nom"]] = suivants.pop(0)
+                print(f"[relais] {f['nom']} : réponse vide, passage au modèle {_modeles_auto[f['nom']]}")
+                return generer(prompt, systeme, max_tokens)
             erreurs.append(f"{f['nom']} : réponse vide")
             continue
         print(f"[relais] résumé produit par {f['nom']}")

@@ -25,7 +25,20 @@ ENTETES = {
     "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8",
     "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.6",
 }
+# Ancienne identification, qui fonctionnait avec certains sites : essayée si la première est refusée
+ENTETES_SECOURS = {"User-Agent": "LibraMediaBot/1.0 (agregateur de titres et de liens; respecte robots.txt)"}
 DELAI = 20
+
+
+def _telecharger(url):
+    try:
+        r = requests.get(url, headers=ENTETES, timeout=DELAI)
+        r.raise_for_status()
+        return r
+    except requests.HTTPError:
+        r = requests.get(url, headers=ENTETES_SECOURS, timeout=DELAI)
+        r.raise_for_status()
+        return r
 
 
 def _nettoyer(texte, limite=400):
@@ -50,8 +63,7 @@ SUFFIXES_FLUX = ["/rss.xml", "/rss", "/feed", "/rss/une.xml", "/arc/outboundfeed
 def decouvrir_flux(site):
     """Cherche le flux RSS/Atom déclaré dans la page d'accueil d'un site."""
     try:
-        r = requests.get(site, headers=ENTETES, timeout=DELAI)
-        r.raise_for_status()
+        r = _telecharger(site)
     except requests.RequestException:
         return None
     for balise in re.findall(r"<link[^>]+>", r.text, flags=re.I):
@@ -82,8 +94,7 @@ def lire_flux(media):
             if not essai or essai == url:
                 continue
         try:
-            r = requests.get(essai, headers=ENTETES, timeout=DELAI)
-            r.raise_for_status()
+            r = _telecharger(essai)
             flux = feedparser.parse(r.content)
         except requests.RequestException as e:
             derniere_erreur = e.__class__.__name__

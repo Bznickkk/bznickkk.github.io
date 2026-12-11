@@ -9,8 +9,8 @@ rubriques:
   international:
     nom: International
     mots: [israel, israelien, gaza, palestin, palestinien, hamas, hezbollah, liban, iran, syrie, ukraine, ukrainien, kiev, kyiv, zaporijia, russie, russe, moscou, poutine, zelensky, etats-unis, americain,
-      washington, trump, chine, chinois, pekin, japon, coree, coree du nord, kim jong, inde, pakistan, otan, onu, union europeenne, ue, bruxelles, allemagne, italie, rome, espagne, royaume-uni, londres,
-      canada, afrique, algerie, maroc, tunisie, mali, niger, sahel, congo, venezuela, guerre, frappe, frappes, cessez-le-feu, diplomatie, sanctions, netanyahou, eisenkot, kremlin, ambassade]
+      washington, trump, chine, chinois, pekin, coree, coree du nord, kim jong, inde, pakistan, otan, onu, union europeenne, ue, bruxelles, allemagne, italie, rome, espagne, royaume-uni, londres, canada,
+      afrique, algerie, maroc, tunisie, mali, niger, sahel, congo, venezuela, guerre, frappe, frappes, cessez-le-feu, diplomatie, sanctions, netanyahou, eisenkot, kremlin, ambassade, tokyo, japonais]
   justice:
     nom: Justice et faits divers
     mots: [proces, condamne, condamnation, tribunal, cour d'assises, assises, garde a vue, interpelle, interpellation, enquete, parquet, juge, juges, meurtre, assassinat, viol, agression, vol, vols, trafic,
@@ -19,17 +19,17 @@ rubriques:
         comptes]
   economie:
     nom: Économie et social
-    mots: [economie, economique, inflation, prix, salaire, smic, chomage, emploi, entreprise, entreprises, greve, syndicat, retraite, retraites, impot, taxe, taxes, surtaxe, fiscal, budget de la secu, dette,
-      croissance, bourse, banque, faillite, licenciement, pouvoir d'achat, carburant, gazole, electricite, gaz, logement, loyer, insee, consommation, magasin, magasins, enseigne, supermarche, leclerc, carrefour,
-      euro numerique, agriculteurs, industrie, usine]
+    mots: [economie, economique, inflation, prix, salaire, smic, chomage, emploi, entreprise, entreprises, greve, syndicat, impot, taxe, taxes, surtaxe, fiscal, budget de la secu, dette, croissance, bourse,
+      banque, faillite, licenciement, pouvoir d'achat, carburant, gazole, electricite, gaz, logement, loyer, insee, consommation, magasin, magasins, enseigne, supermarche, leclerc, carrefour, euro numerique,
+      agriculteurs, industrie, usine, reforme des retraites, retraite par capitalisation, pensions de retraite, age de depart]
   sante:
     nom: Santé
     mots: [sante, hopital, medecin, medecins, urgences, epidemie, virus, vaccin, maladie, cancer, medicament, ars, assurance maladie, covid, variant, ebola, grippe, essai clinique, patient, patients, soins,
       tabac, tabagisme, nicotine, vapotage, burn-out]
   environnement:
-    nom: Environnement et climat
+    nom: Environnement et animaux
     mots: [climat, climatique, rechauffement, canicule, secheresse, inondation, inondations, feux de foret, tempete, pollution, biodiversite, eau, nucleaire, energie, eolien, meteo, neige, loup, loups,
-      ofb, animaux, especes, foret, vigilance orange, vigilance rouge, crue, l214]
+      ofb, animaux, especes, foret, vigilance orange, vigilance rouge, crue, l214, singe, zoo, animal, peluche, tigre, faune]
   sciences:
     nom: Sciences et tech
     mots: [intelligence artificielle, ia, chatgpt, whatsapp, smartphone, apple, google, meta, numerique, internet, cyberattaque, piratage, espace, fusee, nasa, satellite, etude, chercheurs, scientifiques,
@@ -37,11 +37,13 @@ rubriques:
   societe:
     nom: Société
     mots: [ecole, education, enseignant, eleves, universite, etudiants, immigration, migrants, religion, laicite, islam, antisemitisme, racisme, feminicide, violences, securite, quartier, jeunes, famille,
-      handicap, sans-abri, sdf, dorment dans la rue, pauvrete, reseaux sociaux, ecrans, enfants, mineurs, noel, creche, directrice, harcelement]
+      handicap, sans-abri, sdf, dorment dans la rue, pauvrete, reseaux sociaux, ecrans, enfants, mineurs, noel, creche, directrice, harcelement, auschwitz, shoah, deportation, rescapee, rescape, memoire,
+      hommage national]
   sport:
     nom: Sport
     mots: [football, footballeur, ligue 1, ligue des champions, psg, om, rugby, tennis, tennis de table, cyclisme, tour de france, jeux olympiques, match, championnat, coupe du monde, mondial, euro 2026,
-      euro 2027, handball, basket, biathlon, ski, boxe, patinage, grand prix, entraineur, selectionneur, athletisme, natation, f1, formule 1, nba, jo, wembanyama, deschamps, olympique, stade, club]
+      euro 2027, handball, basket, biathlon, ski, boxe, patinage, grand prix, entraineur, selectionneur, athletisme, natation, f1, formule 1, nba, jo, wembanyama, deschamps, olympique, stade, club, bleus,
+      champion du monde, capitaine, gardien, ligue 2, top 14, annonce sa retraite]
   culture:
     nom: Culture et médias
     mots: [cinema, film, musique, concert, festival, livre, exposition, musee, television, serie, theatre, artiste, chanson, chanteur, chanteuse, album, jeu video, jeux video, game awards, encheres, vente

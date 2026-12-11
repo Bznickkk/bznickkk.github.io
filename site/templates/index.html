@@ -1,75 +1,69 @@
 {% extends "base.html" %}
 {% block titre %}À la une{% endblock %}
 {% block contenu %}
-<section class="tete">
-  <div class="mosaique">
-    <img src="{{ img('une', 1000, 700) }}" alt="{{ IMAGES.une.alt }}" width="1000" height="700">
-    <img src="{{ img('politique', 700, 700) }}" alt="{{ IMAGES.politique.alt }}" width="700" height="700">
-    <div class="tuile-jaune"><p>{{ nb_sources }} médias lus. Un seul endroit.</p></div>
-    <img src="{{ img('regions', 900, 700) }}" alt="{{ IMAGES.regions.alt }}" width="900" height="700">
-  </div>
-  <div class="tete-texte">
-    <h1>Toute l'actualité, recoupée.</h1>
-    <p class="chapeau">Les titres de {{ nb_sources }} médias français, de toutes tendances, rangés par sujet. Ce qui est en tête, c'est ce dont le plus de médias parlent. Personne ne trie à la main.</p>
-  </div>
+<section class="intro">
+  <h1>{{ SLOGAN }}</h1>
+  <p>{{ nb_sources }} sources suivies, {{ nb_articles }} articles analysés cette semaine. Les sujets sont classés selon le nombre de médias qui en parlent, sans choix éditorial ni algorithme de recommandation.</p>
 </section>
 
-<section id="essentiel" class="essentiel">
-  <h2>L'essentiel</h2>
-  {% if nationaux %}{% set premier = nationaux[0] %}
-  <div class="essentiel-grille">
-    <article class="une">
-      <img src="{{ img(premier.rubrique, 1200, 750) }}" alt="{{ IMAGES[premier.rubrique].alt if premier.rubrique in IMAGES else '' }}" width="1200" height="750">
-      <h3><a href="sujet/{{ premier.id }}.html">{{ premier.synthese.titre if premier.synthese and premier.synthese.titre else premier.titre }}</a></h3>
-      {% if premier.synthese %}<p class="resume">{{ premier.synthese.resume | truncate(320) }}</p>{% endif %}
-      <p class="meta">{{ premier.nb_medias }} médias en parlent · {{ premier.date | date_fr }}</p>
-    </article>
-    <div class="suite">
-      {% for s in nationaux[1:6] %}{% with avec_resume = false %}{% include "_sujet_carte.html" %}{% endwith %}{% endfor %}
+<div id="ma-ville" class="ma-ville">
+  <div class="choix" id="choix-ville">
+    <p><strong>Où êtes-vous ?</strong> Indiquez votre ville pour voir l'actualité de votre région et de chez vous. Elle est enregistrée sur votre appareil uniquement, rien n'est envoyé.</p>
+    <div class="champ-ville">
+      <input id="saisie-ville" type="text" autocomplete="off" placeholder="Votre ville, ex. Perpignan">
+      <button id="me-localiser" type="button">Me localiser</button>
+      <ul id="suggestions" class="suggestions"></ul>
     </div>
   </div>
-  {% else %}<p>La première collecte arrive dans quelques minutes.</p>{% endif %}
-</section>
+  <p class="ville-choisie" id="ville-choisie" hidden>Votre ville : <strong id="nom-ville"></strong> · <button type="button" id="changer-ville" class="lien">changer</button> · <button type="button" id="oublier-ville" class="lien">oublier</button></p>
+</div>
 
-<section id="ma-ville" class="pres">
-  <div class="pres-texte">
-    <h2>Près de chez vous</h2>
-    <div id="choix-ville">
-      <p>Indiquez votre ville : l'actualité de votre région et de votre département s'affiche ici. Elle reste sur votre appareil, rien n'est envoyé.</p>
-      <div class="champ-ville">
-        <input id="saisie-ville" type="text" autocomplete="off" placeholder="Votre ville" aria-label="Votre ville">
-        <button id="me-localiser" type="button">Me localiser</button>
-        <ul id="suggestions" class="suggestions"></ul>
+<nav class="onglets">
+  <a href="#national">National</a>
+  <a href="#regional">Ma région</a>
+  <a href="#local">Près de chez moi</a>
+</nav>
+
+<div class="colonnes">
+  <div>
+    <section id="national">
+      <h2>National et international</h2>
+      <div class="filtres" id="filtres-rubriques">
+        <button type="button" data-r="" class="actif">Tout</button>
+        {% for cle, r in rubriques.items() %}<button type="button" data-r="{{ cle }}">{{ r.nom }}</button>{% endfor %}
       </div>
+      {% for s in nationaux %}{% include "_sujet_carte.html" %}{% else %}<p>Aucun sujet pour l'instant. La prochaine collecte aura lieu sous peu.</p>{% endfor %}
+    </section>
+    <section id="regional">
+      <h2>Ma région <span id="titre-region"></span></h2>
+      <div id="contenu-region"><p class="vide">Choisissez votre ville ci-dessus, ou ouvrez une région dans la liste.</p></div>
+    </section>
+    <section id="local">
+      <h2>Près de chez moi <span id="titre-local"></span></h2>
+      <div id="contenu-local"><p class="vide">Choisissez votre ville pour voir ce qui se passe autour de vous.</p></div>
+    </section>
+  </div>
+  <aside>
+    <h2>Toutes les régions</h2>
+    <ul class="regions">
+      {% for r in regions %}<li><a href="{{ base }}region/{{ r.slug }}.html">{{ r.nom }}</a> <span>{{ r.nb }}</span></li>{% endfor %}
+    </ul>
+    <div class="encart angle">
+      <h3>Angles morts</h3>
+      <p>Les sujets traités par plusieurs sources, souvent étrangères ou régionales, mais presque pas repris par les grands médias français.</p>
+      <a href="{{ base }}angles-morts.html">Voir les angles morts</a>
     </div>
-    <p class="ville-choisie" id="ville-choisie" hidden>Autour de <strong id="nom-ville"></strong>. <button type="button" id="changer-ville" class="lien">Changer</button> <button type="button" id="oublier-ville" class="lien">Oublier</button></p>
-  </div>
-  <div class="pres-colonnes">
-    <div><h3>Ma région <span id="titre-region"></span></h3><div id="contenu-region"><p class="vide">Choisissez votre ville pour voir les sujets de votre région.</p></div></div>
-    <div><h3>Mon département <span id="titre-local"></span></h3><div id="contenu-local"><p class="vide">Et ici, ce qui se passe autour de vous.</p></div></div>
-  </div>
-</section>
-
-{% for cle, r in rubriques.items() %}{% set liste = par_rubrique[cle] %}{% if liste %}
-<section class="rubrique {{ loop.cycle('clair', 'gris') }}" id="r-{{ cle }}">
-  <div class="rubrique-image"><img src="{{ img(cle, 800, 1000) }}" alt="{{ IMAGES[cle].alt if cle in IMAGES else '' }}" width="800" height="1000" loading="lazy"></div>
-  <div class="rubrique-texte">
-    <h2>{{ r.nom }}</h2>
-    {% for s in liste[:4] %}{% with avec_resume = loop.first %}{% include "_sujet_carte.html" %}{% endwith %}{% endfor %}
-    {% if liste|length > 4 %}<p class="tout"><a href="rubrique/{{ cle }}.html">Les {{ liste|length }} sujets {{ r.nom | lower }}</a></p>{% endif %}
-  </div>
-</section>
-{% endif %}{% endfor %}
-
-<section class="trio">
-  <a class="bloc jaune" href="presidentielle-2027.html"><h2>Présidentielle 2027</h2><p>Les candidats, leurs programmes et leur parcours, avec la même grille pour chacun.</p></a>
-  <a class="bloc vert" href="peines.html"><h2>Peines comparées</h2><p>Ce que prévoit la loi en France et chez nos voisins, sous chaque affaire jugée.</p></a>
-  <a class="bloc gris" href="angles-morts.html"><h2>Angles morts</h2><p>Les sujets que la presse étrangère ou régionale traite et que les grands médias nationaux reprennent peu.</p></a>
-</section>
-
-<section class="regions-liste">
-  <h2>Par région</h2>
-  <ul>{% for r in regions %}<li><a href="region/{{ r.slug }}.html">{{ r.nom }}</a> <span>{{ r.nb }} articles</span></li>{% endfor %}</ul>
-</section>
+    <div class="encart">
+      <h3>Présidentielle 2027</h3>
+      <p>Programmes, actualité et parcours judiciaire de chaque candidat, présentés avec la même grille pour tous.</p>
+      <a href="{{ base }}presidentielle-2027.html">Voir les candidats</a>
+    </div>
+    <div class="encart">
+      <h3>Peines comparées</h3>
+      <p>Ce que prévoit la loi française pour un meurtre, un viol, un trafic de drogue, et ce que prévoient nos voisins.</p>
+      <a href="{{ base }}peines.html">Voir le comparatif</a>
+    </div>
+  </aside>
+</div>
 <script>window.COCKPIT_REGIONS = {{ REGIONS | tojson }};</script>
 {% endblock %}

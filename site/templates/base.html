@@ -5,46 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block titre %}{{ NOM_SITE }}{% endblock %} · {{ NOM_SITE }}</title>
 <meta name="description" content="{{ SLOGAN }}">
-<link rel="preload" href="{{ base }}static/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="claude:search" content="Site d agrégation d actualité française qui regroupe les articles de nombreux médias par sujet, par région et par ville. On choisit sa ville, on filtre par rubrique, on cherche un lieu ou un sujet. Présentation sobre façon journal, avec comparatif des peines et section présidentielle.">
 <link rel="stylesheet" href="{{ base }}static/style.css">
 </head>
 <body>
-<header class="barre">
-  <a class="logo" href="{{ base }}index.html">Libra</a>
-  <nav class="liens">
-    <a href="{{ base }}index.html#essentiel">À la une</a>
-    <details class="menu-regions"><summary>Régions</summary>
-      <div>{% for code, r in REGIONS.items() %}<a href="{{ base }}region/{{ r[1] }}.html">{{ r[0] }}</a>{% endfor %}</div>
-    </details>
-    <a href="{{ base }}presidentielle-2027.html">Présidentielle 2027</a>
-    <a href="{{ base }}angles-morts.html">Angles morts</a>
-  </nav>
-  <form class="recherche" action="{{ base }}recherche.html" method="get" role="search">
-    <input type="search" name="q" placeholder="Une ville, un sujet, un nom" aria-label="Rechercher">
-  </form>
+<header class="entete">
+  <div class="largeur">
+    <a class="logo" href="{{ base }}index.html">Libra<span>Média</span></a>
+    <form class="recherche" action="{{ base }}recherche.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Rechercher une ville, un sujet, un nom…" aria-label="Rechercher">
+    </form>
+    <nav>
+      <a href="{{ base }}index.html">À la une</a>
+      <details class="menu-regions"><summary>Régions</summary>
+        <div>{% for code, r in REGIONS.items() %}<a href="{{ base }}region/{{ r[1] }}.html">{{ r[0] }}</a>{% endfor %}</div>
+      </details>
+      <a href="{{ base }}angles-morts.html">Angles morts</a>
+      <a href="{{ base }}presidentielle-2027.html">Présidentielle 2027</a>
+      <a href="{{ base }}peines.html">Peines comparées</a>
+      <a href="{{ base }}newsletter.html">Newsletter</a>
+    </nav>
+  </div>
 </header>
-{% if DEMO %}<div class="demo">Version de démonstration : les médias et les articles affichés sont fictifs.</div>{% endif %}
-<main>
+{% if DEMO %}<div class="demo">Version de démonstration : les médias et les articles affichés sont fictifs. La vraie version lira les flux des 129 médias réels.</div>{% endif %}
+<main class="largeur">
 {% block contenu %}{% endblock %}
 </main>
 <footer class="pied">
-  <p class="pied-nom">Libra</p>
-  <div class="pied-grille">
-    <div class="pied-intro">
-      <p>Les titres de tous les médias français, regroupés par sujet, par région et par ville. Chaque article reste la propriété de son éditeur : un clic sur un titre l'ouvre sur son site.</p>
-      <p class="petit">Mis à jour le {{ maj | date_fr }}. Aucun cookie publicitaire, aucun traceur.</p>
-    </div>
-    <ul>
-      <li><a href="{{ base }}peines.html">Peines comparées</a></li>
-      <li><a href="{{ base }}newsletter.html">Newsletter</a></li>
-      <li><a href="{{ base }}sources.html">Sources suivies</a></li>
-      <li><a href="{{ base }}methode.html">Méthode et impartialité</a></li>
-    </ul>
-    <ul>
-      <li><a href="{{ base }}mentions-legales.html">Mentions légales</a></li>
-      <li><a href="{{ base }}confidentialite.html">Données personnelles</a></li>
-      <li><a href="{{ base }}credits.html">Crédits photo</a></li>
-    </ul>
+  <div class="largeur">
+    <p>{{ NOM_SITE }} rassemble les titres et les liens publiés par les médias français. Chaque article reste la propriété de son éditeur : cliquez sur un titre pour le lire sur le site d'origine.</p>
+    <p>Dernière mise à jour : {{ maj | date_fr }}. Aucun cookie publicitaire, aucun traceur. Votre ville, si vous la choisissez, reste enregistrée sur votre appareil uniquement.</p>
+    <p><a href="{{ base }}mentions-legales.html">Mentions légales</a> · <a href="{{ base }}confidentialite.html">Données personnelles</a> · <a href="{{ base }}methode.html">Méthode et impartialité</a> · <a href="{{ base }}sources.html">Sources suivies</a></p>
   </div>
 </footer>
 <script>window.COCKPIT_BASE = "{{ base }}";</script>

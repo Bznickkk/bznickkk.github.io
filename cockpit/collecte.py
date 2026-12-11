@@ -36,7 +36,9 @@ def _date(entree):
     for cle in ("published_parsed", "updated_parsed"):
         t = entree.get(cle)
         if t:
-            return datetime(*t[:6], tzinfo=timezone.utc)
+            d = datetime(*t[:6], tzinfo=timezone.utc)
+            # Certains flux annoncent des dates dans le futur : on les ramène à maintenant
+            return min(d, datetime.now(timezone.utc))
     return datetime.now(timezone.utc)
 
 

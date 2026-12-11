@@ -35,18 +35,20 @@ def _prompt(sujet):
         "1. Un titre neutre de 12 mots maximum, sur la première ligne, précédé de « TITRE: ».\n"
         "2. Un résumé de 3 à 5 phrases des faits établis, précédé de « RÉSUMÉ: ».\n"
         "3. Si les médias présentent le sujet différemment (angle, chiffres, vocabulaire), "
-        "une ou deux phrases précédées de « DIVERGENCES: », sinon « DIVERGENCES: aucune notable »."
+        "une ou deux phrases précédées de « DIVERGENCES: », sinon « DIVERGENCES: aucune notable ».\n"
+        "4. La rubrique du sujet, un seul mot parmi politique, international, justice, economie, sante, "
+        "environnement, sciences, societe, sport, culture, précédé de « RUBRIQUE: »."
     )
 
 
 def _analyser(texte):
     """Lit la réponse de l'IA, même si elle ajoute du gras, des titres ou des espaces."""
-    res = {"titre": "", "resume": "", "divergences": ""}
-    champs = {"TITRE": "titre", "RÉSUMÉ": "resume", "RESUME": "resume", "DIVERGENCES": "divergences"}
+    res = {"titre": "", "resume": "", "divergences": "", "rubrique": ""}
+    champs = {"TITRE": "titre", "RÉSUMÉ": "resume", "RESUME": "resume", "DIVERGENCES": "divergences", "RUBRIQUE": "rubrique"}
     cle = None
     for ligne in texte.splitlines():
         l = re.sub(r"[*#_`]", "", ligne).strip()
-        m = re.match(r"^(\d\.\s*)?(TITRE|RÉSUMÉ|RESUME|DIVERGENCES)\s*:\s*", l, re.I)
+        m = re.match(r"^(\d\.\s*)?(TITRE|RÉSUMÉ|RESUME|DIVERGENCES|RUBRIQUE)\s*:\s*", l, re.I)
         if m:
             cle = champs[m.group(2).upper()]
             l = l[m.end():]

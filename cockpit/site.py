@@ -84,12 +84,21 @@ def _norm(t):
 
 
 def _rubrique(sujet, rubriques):
-    texte = " " + _norm(" ".join(a["titre"] + " " + a.get("extrait", "") for a in sujet["articles"][:8])) + " "
+    """Rubrique donnée par l'IA si elle existe, sinon mots-clés (titre compté triple, mots entiers)."""
+    ia = _norm(((sujet.get("synthese") or {}).get("rubrique") or "")).strip(" .")
+    if ia in rubriques:
+        return ia
+    titres = " " + _norm(" ".join(a["titre"] for a in sujet["articles"][:8])) + " "
+    extraits = " " + _norm(" ".join(a.get("extrait", "") for a in sujet["articles"][:8])) + " "
     scores = {}
     for cle, r in rubriques.items():
-        scores[cle] = sum(len(re.findall(r"\b" + re.escape(_norm(str(m))), texte)) for m in r["mots"])
+        n = 0
+        for m in r["mots"]:
+            motif = r"\b" + re.escape(_norm(str(m))) + r"(s|x|es)?\b"
+            n += 3 * len(re.findall(motif, titres)) + len(re.findall(motif, extraits))
+        scores[cle] = n
     meilleure = max(scores, key=scores.get) if scores else None
-    return meilleure if meilleure and scores[meilleure] > 0 else "autre"
+    return meilleure if meilleure and scores[meilleure] >= 2 else "autre"
 
 
 def _carte(s):

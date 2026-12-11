@@ -230,7 +230,7 @@ main > h1:first-child, main > article:first-child, main > section:not([class]):f
 /* Couleurs des rubriques : seule couleur du site */
 .r-politique { --r: #3a4fb8; } .r-international { --r: #0b7aa8; } .r-justice { --r: #b3261e; }
 .r-economie { --r: #a85d00; } .r-sante { --r: #0e7c6b; } .r-environnement { --r: #2f8a3b; }
-.r-societe { --r: #b0306e; } .r-sport { --r: #d4561a; } .r-culture { --r: #7b3fb0; }
+.r-sciences { --r: #4a5d8a; } .r-societe { --r: #b0306e; } .r-sport { --r: #d4561a; } .r-culture { --r: #7b3fb0; }
 .etiquette[class*="r-"] { color: var(--r, var(--muted)); }
 .titre-ligne[class*="r-"] { border-bottom-color: var(--r); }
 .titre-ligne[class*="r-"] .titre-section { color: var(--r); }

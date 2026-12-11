@@ -130,12 +130,21 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     for d in ("sujet", "region", "candidat", "newsletter", "donnees/region", "donnees/dep"):
         (DOSSIER_SITE / d).mkdir(parents=True, exist_ok=True)
     shutil.copytree(DOSSIER_STATIC, DOSSIER_SITE / "static")
+    from .icones import DOSSIER as DOSSIER_ICONES, existante
+    if DOSSIER_ICONES.exists():
+        shutil.copytree(DOSSIER_ICONES, DOSSIER_SITE / "static" / "icones")
+    env.globals["icone"] = lambda nom: existante(nom)
 
     medias = charger_medias()
     reglages = charger_yaml("site.yaml") or {}
     elections = charger_yaml("elections.yaml") or {}
     rubriques = (charger_yaml("rubriques.yaml") or {}).get("rubriques", {})
     type_media = {m["nom"]: m.get("type", "national") for m in medias}
+    from .proprietaires import PAGE as SOURCE_PROPRIETAIRES, charger as charger_proprietaires, proprietaire
+    table_prop = charger_proprietaires()
+    proprio = {m["nom"]: proprietaire(m["nom"], table_prop) for m in medias}
+    for m in medias:
+        m["proprietaire"] = proprio[m["nom"]]
     actifs = {r["media"] for r in rapport if r.get("articles")}
     nationaux_actifs = sorted(m["nom"] for m in medias
                               if m.get("type") in ("national", "public", "pure_player") and not m.get("region")
@@ -151,6 +160,10 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         s["region"] = _region_majoritaire(s)
         for a in s["articles"]:
             a["type_media"] = TYPES_MEDIA.get(type_media.get(a["media"], "national"), "Autre")
+            a["proprietaire"] = proprio.get(a["media"])
+        props = [proprio.get(m) for m in s["medias"] if proprio.get(m)]
+        s["nb_proprietaires"] = len(set(props))
+        s["nb_medias_prop"] = len(props)
         div = _norm(((s.get("synthese") or {}).get("divergences") or "")).strip(" .")
         s["divergent"] = bool(div) and not div.startswith("aucune")
         s["nb_nationaux"] = sum(1 for m in s["medias"] if type_media.get(m) not in ("regional", "international"))
@@ -296,7 +309,7 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
                                      "maj_candidats": maj_candidats, "source_candidats": SOURCE_CANDIDATS},
         "newsletter.html": {"newsletter_url": reglages.get("newsletter_url") or ""},
         "peines.html": {"peines": peines, "pays": list(peines[0]["cases"]) if peines else []},
-        "sources.html": {"medias": medias, "rapport": {r["media"]: r for r in rapport}},
+        "sources.html": {"medias": medias, "rapport": {r["media"]: r for r in rapport}, "source_proprietaires": SOURCE_PROPRIETAIRES},
         "methode.html": {},
         "credits.html": {},
         "mentions-legales.html": {},

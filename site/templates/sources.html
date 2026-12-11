@@ -3,11 +3,12 @@
 {% block contenu %}
 <h1>Les sources suivies</h1>
 <p>Liste complète des médias dont nous lisons les flux publics. Le statut indique si le flux a répondu lors de la dernière collecte. Vous pouvez proposer l'ajout d'un média, y compris un petit média local, à l'adresse indiquée dans les mentions légales.</p>
-<table class="sources-liste">
-  <tr><th>Média</th><th>Catégorie</th><th>Région</th><th>Dernière collecte</th></tr>
+<p class="meta">Propriétaire final : d'après le jeu de données ouvert <a href="{{ source_proprietaires }}" rel="noopener" target="_blank">« Médias français : qui possède quoi ? »</a> (data.gouv.fr, licence ODC-BY), établi à partir de la carte d'Acrimed et du Monde diplomatique. « Non renseigné » veut dire que le média n'y figure pas, pas qu'il est indépendant.</p>
+<div class="defile"><table class="sources-liste">
+  <tr><th>Média</th><th>Catégorie</th><th>Région</th><th>Propriétaire final</th><th>Dernière collecte</th></tr>
   {% for m in medias %}{% set r = rapport.get(m.nom) %}
-  <tr><td><a href="{{ m.site }}" rel="noopener" target="_blank">{{ m.nom }}</a></td><td>{{ TYPES_MEDIA.get(m.type, m.type) }}</td><td>{{ REGIONS[m.region][0] if m.region else "National" }}</td>
+  <tr><td>{% set ic = icone(m.nom) %}{% if ic %}<img class="ic" src="{{ base }}static/icones/{{ ic }}" alt="" width="16" height="16" loading="lazy">{% endif %}<a href="{{ m.site }}" rel="noopener" target="_blank">{{ m.nom }}</a></td><td>{{ TYPES_MEDIA.get(m.type, m.type) }}</td><td>{{ REGIONS[m.region][0] if m.region else "National" }}</td><td>{{ m.proprietaire or "non renseigné" }}</td>
   <td>{% if r and r.articles %}<span class="ok">{{ r.articles }} articles</span>{% elif r %}<span class="ko">indisponible</span>{% else %}<span class="ko">pas encore testé</span>{% endif %}</td></tr>
   {% endfor %}
-</table>
+</table></div>
 {% endblock %}

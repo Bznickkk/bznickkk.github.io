@@ -42,6 +42,9 @@ def main(argv=None):
     recents = [a for a in articles if a["date"] >= limite and "$content" not in a["titre"] and "{{" not in a["titre"]]
     # Type de chaque média (national, régional, étranger...) : l'IA en tient compte pour comparer les traitements
     from .config import TYPES_MEDIA, charger_medias
+    if not args.sans_collecte:
+        from .icones import recuperer
+        recuperer(charger_medias())
     types = {m["nom"]: TYPES_MEDIA.get(m.get("type", "national"), "") for m in charger_medias()}
     for a in recents:
         a["type_media"] = types.get(a["media"], "")

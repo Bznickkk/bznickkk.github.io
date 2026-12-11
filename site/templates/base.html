@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block titre %}{{ NOM_SITE }}{% endblock %} · {{ NOM_SITE }}</title>
 <meta name="description" content="{{ SLOGAN }}">
+<link rel="icon" href="{{ base }}static/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ base }}static/logo-180.png">
 <link rel="stylesheet" href="{{ base }}static/style.css">
 </head>
 <body>
 <header class="barre">
-  <a class="logo" href="{{ base }}index.html">Libra<span class="logo-point" aria-hidden="true">.</span></a>
+  <a class="logo" href="{{ base }}index.html"><img src="{{ base }}static/logo.svg" alt="" width="34" height="34">Libra<span class="logo-point" aria-hidden="true">.</span></a>
   <nav class="liens niveaux" aria-label="Niveaux">
     <a href="{{ base }}international.html">International</a>
     <a href="{{ base }}national.html">National</a>

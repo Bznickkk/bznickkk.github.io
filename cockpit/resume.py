@@ -5,6 +5,7 @@ n'est pas renvoyé à l'IA, ce qui économise les quotas gratuits.
 """
 
 import json
+import re
 import time
 
 from .config import DOSSIER_DATA
@@ -39,15 +40,16 @@ def _prompt(sujet):
 
 
 def _analyser(texte):
+    """Lit la réponse de l'IA, même si elle ajoute du gras, des titres ou des espaces."""
     res = {"titre": "", "resume": "", "divergences": ""}
+    champs = {"TITRE": "titre", "RÉSUMÉ": "resume", "RESUME": "resume", "DIVERGENCES": "divergences"}
     cle = None
     for ligne in texte.splitlines():
-        l = ligne.strip()
-        for etiquette, champ in (("TITRE:", "titre"), ("RÉSUMÉ:", "resume"), ("RESUME:", "resume"), ("DIVERGENCES:", "divergences")):
-            if l.upper().startswith(etiquette):
-                cle = champ
-                l = l[len(etiquette):].strip()
-                break
+        l = re.sub(r"[*#_`]", "", ligne).strip()
+        m = re.match(r"^(\d\.\s*)?(TITRE|RÉSUMÉ|RESUME|DIVERGENCES)\s*:\s*", l, re.I)
+        if m:
+            cle = champs[m.group(2).upper()]
+            l = l[m.end():]
         if cle and l:
             res[cle] = (res[cle] + " " + l).strip()
     if res["divergences"].lower().startswith("aucune"):

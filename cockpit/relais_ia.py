@@ -107,7 +107,7 @@ def _disponible(f):
     return time.time() >= _en_pause_jusqua.get(f["nom"], 0)
 
 
-def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens=600):
+def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens=600, essai=0):
     """Envoie le prompt au premier fournisseur disponible et renvoie le texte."""
     erreurs = []
     for f in FOURNISSEURS:
@@ -135,9 +135,13 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             erreurs.append(f"{f['nom']} : injoignable ({e.__class__.__name__})")
             continue
 
-        if r.status_code == 429 and f["nom"] == "Gemini" and not os.getenv(f["modele"]) \
+        if r.status_code >= 500 and essai == 0:
+            # Surcharge passagère : on réessaie une fois après une courte pause
+            time.sleep(10)
+            return generer(prompt, systeme, max_tokens, essai=1)
+        if r.status_code in (429, 500, 502, 503, 504) and f["nom"] == "Gemini" and not os.getenv(f["modele"]) \
                 and _modeles_auto.get("Gemini_suivants"):
-            # Quota épuisé sur ce modèle : on essaie le modèle Gemini suivant
+            # Quota épuisé ou modèle surchargé : on essaie le modèle Gemini suivant
             _modeles_auto["Gemini"] = _modeles_auto["Gemini_suivants"].pop(0)
             print(f"[relais] quota atteint, passage au modèle {_modeles_auto['Gemini']}")
             return generer(prompt, systeme, max_tokens)

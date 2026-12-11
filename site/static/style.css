@@ -53,7 +53,9 @@ button { font: inherit; cursor: pointer; }
 .demo { background: var(--accent); text-align: center; padding: 8px; font-size: var(--s-petit); }
 @media (max-width: 900px) {
   .barre { flex-wrap: wrap; gap: 10px 18px; }
-  .liens { order: 3; width: 100%; overflow-x: auto; gap: 18px; white-space: nowrap; }
+  .liens { order: 3; width: 100%; overflow-x: auto; gap: 20px; white-space: nowrap; padding-bottom: 4px; scrollbar-width: none; }
+  .liens > * { flex-shrink: 0; }
+  .liens::-webkit-scrollbar { display: none; }
   .recherche { flex: 1 1 160px; }
   .menu-regions div { position: fixed; left: 0; right: 0; top: 110px; width: auto; grid-template-columns: 1fr; }
 }
@@ -68,6 +70,7 @@ button { font: inherit; cursor: pointer; }
 .tete-texte h1 { font-size: clamp(2.4rem, 1.2rem + 4.2vw, 5.2rem); }
 .chapeau { font-size: var(--s-chapeau); line-height: 1.4; max-width: 34em; margin: 0; }
 @media (max-width: 760px) {
+  .barre { position: static; }
   .mosaique { grid-template-columns: 1.3fr 1fr; height: 150px; }
   .mosaique img:nth-of-type(2), .mosaique img:nth-of-type(3) { display: none; }
   .tuile-jaune { padding: 14px; }

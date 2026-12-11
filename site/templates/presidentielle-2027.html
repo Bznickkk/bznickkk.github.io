@@ -16,7 +16,7 @@
   {% for c in candidats %}
     <a class="fiche-candidat" href="{{ base }}candidat/{{ c.slug }}.html" data-texte="{{ (c.nom ~ ' ' ~ c.parti) | lower }}">
       <strong>{{ c.nom }}</strong><span>{{ c.parti }}</span>
-      <small>{% if c.programme %}Programme publié{% else %}Programme pas encore publié{% endif %} · {{ c.nb_articles }} articles cette semaine</small>
+      <small>{% if c.programme %}Programme publié{% else %}Programme pas encore publié{% endif %} · {{ c.nb_articles }} article{{ "s" if c.nb_articles > 1 }} cette semaine</small>
     </a>
   {% endfor %}
   </div>

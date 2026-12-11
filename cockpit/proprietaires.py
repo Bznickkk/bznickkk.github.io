@@ -52,9 +52,19 @@ def charger():
     return res
 
 
+# Nos noms de médias qui diffèrent de ceux du jeu de données (même titre, ou même groupe documenté)
+ALIAS = {
+    "Le Nouvel Obs": "L'Obs", "Le JDD": "Le Journal du Dimanche", "TF1 Info": "TF1",
+    "LCP": "LCP Public Sénat", "Public Sénat": "LCP Public Sénat", "Dernières Nouvelles d'Alsace": "DNA",
+    "Le Journal de Saône-et-Loire": "Le Progrès", "i24NEWS (français)": "i24",
+    "Outre-mer la 1ère": "France 3", "Guadeloupe la 1ère": "France 3", "Martinique la 1ère": "France 3",
+    "Guyane la 1ère": "France 3", "Réunion la 1ère": "France 3", "Mayotte la 1ère": "France 3",
+}
+
+
 def proprietaire(nom_media, table):
     """Cherche le propriétaire d'un média, nom exact d'abord, puis sans les précisions (« France 3 Bretagne » → « France 3 »)."""
-    cle = _cle(nom_media)
+    cle = _cle(ALIAS.get(nom_media, nom_media))
     if cle in table:
         return table[cle]
     for k, v in table.items():

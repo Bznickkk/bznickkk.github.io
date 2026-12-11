@@ -185,7 +185,7 @@ medias:
   - {nom: The New York Times, type: international, flux: ["https://rss.nytimes.com/services/xml/rss/nyt/World.xml"], site: "https://www.nytimes.com"}
   - {nom: Fox News, type: international, flux: ["https://moxie.foxnews.com/google-publisher/world.xml"], site: "https://www.foxnews.com"}
   - {nom: Kyiv Independent, type: international, flux: ["https://kyivindependent.com/rss/"], site: "https://kyivindependent.com"}
-  - {nom: Meduza (Russie, en exil), type: international, flux: ["https://meduza.io/rss/en/all"], site: "https://meduza.io/en"}
+  - {nom: "Meduza (Russie, en exil)", type: international, flux: ["https://meduza.io/rss/en/all"], site: "https://meduza.io/en"}
   - {nom: Courrier des Balkans, type: international, flux: ["https://www.courrierdesbalkans.fr/spip.php?page=backend"], site: "https://www.courrierdesbalkans.fr"}
   - {nom: Anadolu (français), type: international, flux: ["https://www.aa.com.tr/fr/rss/default?cat=actualite"], site: "https://www.aa.com.tr/fr"}
   - {nom: The Times of Israel, type: international, flux: ["https://www.timesofisrael.com/feed/"], site: "https://www.timesofisrael.com"}

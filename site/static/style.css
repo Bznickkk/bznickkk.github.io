@@ -301,3 +301,17 @@ img.ic { display: inline-block; width: 16px; height: 16px; object-fit: contain; 
 .icones-sources:empty { display: none; }
 .liens a { white-space: nowrap; }
 @media (max-width: 1100px) and (min-width: 901px) { .liens { gap: 14px; font-size: 0.88rem; } .recherche { flex-basis: 220px; } }
+
+/* Sondages */
+.fourchettes { list-style: none; padding: 0; margin: 12px 0 36px; }
+.fourchettes li { display: grid; grid-template-columns: minmax(140px, 220px) 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.f-nom { font-weight: 600; }
+.f-barre { position: relative; height: 10px; background: var(--surface); border-radius: 5px; }
+.f-plage { position: absolute; top: 0; bottom: 0; min-width: 4px; background: #9ca3af; border-radius: 5px; }
+.f-moy { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--ink); }
+.f-val { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.95rem; }
+.f-val small { color: var(--muted); }
+.tableau-sondage { max-width: 420px; margin: 8px 0; }
+.tableau-sondage td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.mentions { margin-bottom: 14px; }
+@media (max-width: 600px) { .fourchettes li { grid-template-columns: 1fr auto; } .f-barre { grid-column: 1 / -1; grid-row: 2; } }

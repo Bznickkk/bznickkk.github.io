@@ -310,11 +310,15 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         html = env.get_template("candidat.html").render(**sous, c=fiche, election=elections.get("election", {}))
         (DOSSIER_SITE / "candidat" / f"{fiche['slug']}.html").write_text(html, encoding="utf-8")
 
+    from .sondages import charger as charger_sondages, periode_de_silence
+    _silence = periode_de_silence()
+    _sondages = None if _silence else charger_sondages()
     pages = {
         "angles-morts.html": {"angles_morts": angles_morts},
         "index.html": {"rubriques": rubriques, "nationaux": nationaux, "par_rubrique": par_rubrique, "regions": resume_regions, "nb_articles": len(articles),
                        "nb_sources": len(actifs), "angles_morts": angles_morts},
         "recherche.html": {},
+        "sondages.html": {"s": _sondages, "silence": _silence},
         "presidentielle-2027.html": {"election": elections.get("election", {}), "candidats": candidats,
                                      "maj_candidats": maj_candidats, "source_candidats": SOURCE_CANDIDATS},
         "newsletter.html": {"newsletter_url": reglages.get("newsletter_url") or ""},

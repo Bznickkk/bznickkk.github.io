@@ -45,8 +45,14 @@ def charger_referentiel():
     if CACHE.exists():
         return json.loads(CACHE.read_text(encoding="utf-8"))
     print("[localisation] téléchargement du référentiel des communes (geo.api.gouv.fr)")
-    communes = requests.get(URL_COMMUNES, timeout=60).json()
-    deps = requests.get(URL_DEPARTEMENTS, timeout=60).json()
+    try:
+        communes = requests.get(URL_COMMUNES, timeout=60).json()
+        deps = requests.get(URL_DEPARTEMENTS, timeout=60).json()
+    except (requests.RequestException, ValueError) as e:
+        # Sans référentiel, le site est publié sans localisation plutôt que pas du tout ;
+        # rien n'est mis en cache, le téléchargement sera retenté à la mise à jour suivante.
+        print(f"[localisation] référentiel indisponible ({e.__class__.__name__}), articles non localisés cette fois")
+        return {"communes": [], "departements": {}}
     ref = {
         "communes": [
             {**{k: c[k] for k in ("nom", "code", "codeDepartement", "codeRegion", "population")},

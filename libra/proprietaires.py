@@ -35,6 +35,8 @@ def charger():
         r = requests.get(URL, timeout=30, headers={"User-Agent": "LibraMediaBot/1.0"})
         r.raise_for_status()
         texte = r.content.decode("utf-8-sig")
+        if texte.lstrip().startswith("<"):
+            raise ValueError("page HTML reçue au lieu du CSV")  # ne pas écraser la bonne copie locale
         DOSSIER_DATA.mkdir(exist_ok=True)
         CACHE.write_text(texte, encoding="utf-8")
     except Exception as e:
@@ -42,8 +44,14 @@ def charger():
         texte = CACHE.read_text(encoding="utf-8") if CACHE.exists() else ""
     if not texte:
         return {}
-    dialecte = csv.Sniffer().sniff(texte[:2000], delimiters=",;\t")
-    lignes = list(csv.reader(io.StringIO(texte), dialecte))
+    try:
+        dialecte = csv.Sniffer().sniff(texte[:2000], delimiters=",;\t")
+        lignes = list(csv.reader(io.StringIO(texte), dialecte))
+    except csv.Error as e:
+        # Bloc facultatif (les propriétaires de config/medias.yaml prennent le relais) :
+        # une source illisible ne doit pas arrêter la mise à jour du site.
+        print(f"[propriétaires] source illisible ({e}), propriétaires du fichier de configuration seuls")
+        return {}
     res = {}
     for l in lignes[1:]:
         if len(l) >= 2 and l[0].strip() and l[1].strip():

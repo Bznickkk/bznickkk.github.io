@@ -72,6 +72,8 @@ def _texte():
         r = requests.get(URL, timeout=30, headers={"User-Agent": "LibraMediaBot/1.0"})
         r.raise_for_status()
         texte = r.content.decode("utf-8-sig")
+        if texte.lstrip().startswith("<"):
+            raise ValueError("page HTML reçue au lieu du CSV")  # ne pas écraser la bonne copie locale
         DOSSIER_DATA.mkdir(exist_ok=True)
         CACHE.write_text(texte, encoding="utf-8")
         return texte

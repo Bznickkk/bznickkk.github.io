@@ -63,6 +63,16 @@ medias:
   - {nom: Capital, type: national, flux: ["https://feed.prismamediadigital.com/v1/cap/rss?limit=20", "https://www.capital.fr/rss"], site: "https://www.capital.fr"}
   - {nom: Courrier international, type: national, flux: ["https://www.courrierinternational.com/feed/all/rss.xml"], site: "https://www.courrierinternational.com"}
   - {nom: Franc-Tireur, type: national, flux: [], site: "https://www.franc-tireur.fr"}
+  - {nom: Konbini, type: pure_player, flux: ["https://www.konbini.com/feed/"], site: "https://www.konbini.com/fr"}
+  - {nom: Numerama, type: pure_player, flux: ["https://www.numerama.com/feed"], site: "https://www.numerama.com"}
+  - {nom: Les Jours, type: pure_player, flux: ["https://lesjours.fr/rss.xml"], site: "https://lesjours.fr"}
+  - {nom: Le Grand Continent, type: pure_player, flux: ["https://legrandcontinent.eu/fr/feed/"], site: "https://legrandcontinent.eu/fr"}
+  - {nom: Mediacités, type: pure_player, flux: ["https://www.mediacites.fr/feed/"], site: "https://www.mediacites.fr"}
+  - {nom: Basta!, type: pure_player, flux: ["https://basta.media/spip.php?page=backend"], site: "https://basta.media"}
+  - {nom: Le Bondy Blog, type: pure_player, flux: ["https://www.bondyblog.fr/feed/"], site: "https://www.bondyblog.fr"}
+  - {nom: Futura, type: pure_player, flux: ["https://www.futura-sciences.com/rss/actualites.xml"], site: "https://www.futura-sciences.com"}
+  - {nom: Sciences et Avenir, type: national, flux: ["https://www.sciencesetavenir.fr/rss/une.xml"], site: "https://www.sciencesetavenir.fr"}
+  - {nom: L'Équipe, type: national, flux: ["https://dwh.lequipe.fr/api/edito/rss?path=/"], site: "https://www.lequipe.fr"}
 
   # ---------- Radio et télévision ----------
   - {nom: franceinfo, type: public, flux: "https://www.francetvinfo.fr/titres.rss", site: "https://www.francetvinfo.fr"}
@@ -79,6 +89,7 @@ medias:
   - {nom: RMC, type: national, flux: ["https://rmc.bfmtv.com/rss/actualites/"], site: "https://rmc.bfmtv.com"}
   - {nom: Sud Radio, type: national, flux: ["https://www.sudradio.fr/feed/"], site: "https://www.sudradio.fr"}
   - {nom: Arte, type: public, flux: "", site: "https://www.arte.tv/fr"}
+  - {nom: ici (Radio France), type: public, flux: ["https://www.francebleu.fr/rss/a-la-une.xml"], site: "https://www.francebleu.fr"}
 
   # ---------- Presse quotidienne régionale ----------
   - {nom: Ouest-France, type: regional, region: "53", flux: "https://www.ouest-france.fr/rss/une", site: "https://www.ouest-france.fr"}
@@ -134,6 +145,9 @@ medias:
   - {nom: RCI, type: regional, region: "02", flux: ["https://rci.fm/martinique/fb/articles_rss_mq"], site: "https://www.rci.fm"}
   - {nom: Le Journal de Mayotte, type: regional, region: "06", flux: ["https://lejournaldemayotte.yt/feed/"], site: "https://lejournaldemayotte.yt"}
   - {nom: La Gazette des communes, type: national, flux: ["https://www.lagazettedescommunes.com/rss"], site: "https://www.lagazettedescommunes.com"}
+  - {nom: Centre Presse Aveyron, type: regional, region: "76", flux: ["https://www.centrepresseaveyron.fr/rss.xml"], site: "https://www.centrepresseaveyron.fr"}
+  - {nom: Charente libre, type: regional, region: "75", flux: ["https://www.charentelibre.fr/rss.xml"], site: "https://www.charentelibre.fr"}
+  - {nom: Rue89 Strasbourg, type: regional, region: "44", flux: ["https://www.rue89strasbourg.com/feed"], site: "https://www.rue89strasbourg.com"}
 
   # ---------- France 3 Régions (service public) ----------
   - {nom: France 3 Auvergne-Rhône-Alpes, type: public, region: "84", flux: "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes/rss", site: "https://france3-regions.francetvinfo.fr/auvergne-rhone-alpes"}
@@ -162,6 +176,7 @@ medias:
   - {nom: Assemblée nationale (actualités), type: agence, flux: ["https://www.assemblee-nationale.fr/dyn/rss/communiques-de-presse.xml"], site: "https://www.assemblee-nationale.fr"}
 
   # ---------- International (pour couvrir ce que la presse française reprend peu) ----------
+  - {nom: Le Devoir (Québec), type: international, flux: ["https://www.ledevoir.com/rss/manchettes.xml"], site: "https://www.ledevoir.com"}
   # Sources de plusieurs pays et de points de vue différents, notamment sur le Proche-Orient.
   - {nom: AFP (fil public), type: agence, flux: "", site: "https://www.afp.com/fr"}
   - {nom: Euronews, proprietaire: "Alpac Capital", type: international, flux: ["https://fr.euronews.com/rss"], site: "https://fr.euronews.com"}

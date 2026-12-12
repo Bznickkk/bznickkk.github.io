@@ -56,6 +56,11 @@ button { font: inherit; cursor: pointer; }
   .liens > * { flex-shrink: 0; }
   .recherche { flex: 1 1 160px; }
   .menu-regions div { position: fixed; left: 8px; right: 8px; top: 110px; width: auto; grid-template-columns: 1fr 1fr; }
+  /* Barres qui défilent : fondu à droite pour montrer qu'il y a une suite */
+  .liens, .bandeau { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); padding-right: 28px; }
+}
+@media (max-width: 600px) {
+  .recherche input { padding: 9px 10px; font-size: 0.88rem; }
 }
 
 /* Accueil */
@@ -315,3 +320,6 @@ img.ic { display: inline-block; width: 16px; height: 16px; object-fit: contain; 
 .tableau-sondage td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .mentions { margin-bottom: 14px; }
 @media (max-width: 600px) { .fourchettes li { grid-template-columns: 1fr auto; } .f-barre { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Mobile : encadré de synthèse moins large (en fin de fichier pour passer après les règles de base) */
+@media (max-width: 600px) { .synthese { padding: 4px 16px 16px; } }

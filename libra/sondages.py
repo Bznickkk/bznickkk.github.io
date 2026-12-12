@@ -80,12 +80,49 @@ def _texte():
         return CACHE.read_text(encoding="utf-8") if CACHE.exists() else ""
 
 
+def _dialecte(texte):
+    """Dialecte CSV : d'abord le détecteur de Python (comportement d'origine),
+    puis, s'il échoue (textes pleins de virgules comme « 32,5 »), le séparateur
+    le plus fréquent dans la ligne d'en-tête, hors des champs entre guillemets."""
+    try:
+        return csv.Sniffer().sniff(texte[:4000], delimiters=",;\t")
+    except csv.Error:
+        pass
+    entete = texte.splitlines()[0] if texte.strip() else ""
+    hors_guillemets = "".join(morceau for i, morceau in enumerate(entete.split('"')) if i % 2 == 0)
+    compte = {s: hors_guillemets.count(s) for s in (";", ",", "\t")}
+    meilleur = max(compte, key=compte.get)
+    if not compte[meilleur]:
+        return None
+
+    class Dialecte(csv.excel):
+        delimiter = meilleur
+        skipinitialspace = True
+    return Dialecte
+
+
 def charger():
-    """Renvoie {"sondages": [...], "candidats": [...], "maj": date} ou None si rien d'exploitable."""
+    """Renvoie {"sondages": [...], "candidats": [...], "maj": date} ou None si rien d'exploitable.
+
+    Les sondages sont un bloc facultatif : une source illisible ne doit jamais
+    empêcher la mise à jour du reste du site.
+    """
+    try:
+        return _charger()
+    except Exception as e:
+        print(f"[sondages] source illisible ({e.__class__.__name__}: {e}), bloc non affiché")
+        return None
+
+
+def _charger():
     texte = _texte()
     if not texte.strip():
         return None
-    dialecte = csv.Sniffer().sniff(texte[:4000], delimiters=",;\t")
+    texte = texte.lstrip("﻿")
+    dialecte = _dialecte(texte)
+    if not dialecte:
+        print("[sondages] séparateur introuvable, bloc non affiché")
+        return None
     lignes = list(csv.DictReader(io.StringIO(texte), dialect=dialecte))
     if not lignes:
         return None

@@ -82,10 +82,10 @@ medias:
 
   # ---------- Presse quotidienne régionale ----------
   - {nom: Ouest-France, type: regional, region: "53", flux: "https://www.ouest-france.fr/rss/une", site: "https://www.ouest-france.fr"}
-  - {nom: Le Télégramme, type: regional, region: "53", flux: ["https://www.letelegramme.fr/rss.xml", "https://www.letelegramme.fr/rss/une.xml"], site: "https://www.letelegramme.fr"}
+  - {nom: Le Télégramme, type: regional, region: "53", flux: ["https://www.letelegramme.fr/bretagne/rss.xml"], site: "https://www.letelegramme.fr"}
   - {nom: Sud Ouest, type: regional, region: "75", flux: ["https://www.sudouest.fr/rss.xml"], site: "https://www.sudouest.fr"}
   - {nom: La Nouvelle République, type: regional, region: "24", flux: ["https://www.lanouvellerepublique.fr/api/v1/rss/592bf255489a4555008b4568", "https://www.lanouvellerepublique.fr/rss", "https://www.lanouvellerepublique.fr/rss.xml"], site: "https://www.lanouvellerepublique.fr"}
-  - {nom: La Montagne, type: regional, region: "84", flux: ["https://www.lamontagne.fr/rss", "https://www.lamontagne.fr/accueil.rss"], site: "https://www.lamontagne.fr"}
+  - {nom: La Montagne, type: regional, region: "84", flux: ["https://www.lamontagne.fr/MT-tempsforts-tous.xml"], site: "https://www.lamontagne.fr"}
   - {nom: Le Progrès, type: regional, region: "84", flux: ["https://www.leprogres.fr/rss"], site: "https://www.leprogres.fr"}
   - {nom: Le Dauphiné libéré, type: regional, region: "84", flux: ["https://www.ledauphine.com/rss"], site: "https://www.ledauphine.com"}
   - {nom: Lyon Mag, type: regional, region: "84", flux: ["https://www.lyonmag.com/rss"], site: "https://www.lyonmag.com"}
@@ -96,9 +96,9 @@ medias:
   - {nom: La Provence, type: regional, region: "93", flux: ["https://www.laprovence.com/rss/actualites.xml"], site: "https://www.laprovence.com"}
   - {nom: Nice-Matin, type: regional, region: "93", flux: ["https://www.nicematin.com/rss"], site: "https://www.nicematin.com"}
   - {nom: Var-Matin, type: regional, region: "93", flux: ["https://www.nicematin.com/var/rss"], site: "https://www.varmatin.com"}
-  - {nom: Corse-Matin, type: regional, region: "94", flux: ["https://www.corsematin.com/rss", "https://www.corsematin.com/rss.xml"], site: "https://www.corsematin.com"}
+  - {nom: Corse-Matin, type: regional, region: "94", flux: ["https://www.corsematin.com/rss/societe.xml"], site: "https://www.corsematin.com"}
   - {nom: La Voix du Nord, type: regional, region: "32", flux: ["https://www.lavoixdunord.fr/rss.xml"], site: "https://www.lavoixdunord.fr"}
-  - {nom: Le Courrier picard, type: regional, region: "32", flux: ["https://www.courrier-picard.fr/rss", "https://www.courrier-picard.fr/rss.xml"], site: "https://www.courrier-picard.fr"}
+  - {nom: Le Courrier picard, type: regional, region: "32", flux: ["https://www.courrier-picard.fr/destinations/50/cible_principale/rss"], site: "https://www.courrier-picard.fr"}
   - {nom: Nord Littoral, type: regional, region: "32", flux: ["https://www.nordlittoral.fr/rss.xml"], site: "https://www.nordlittoral.fr"}
   - {nom: L'Est Républicain, type: regional, region: "44", flux: ["https://www.estrepublicain.fr/rss"], site: "https://www.estrepublicain.fr"}
   - {nom: Dernières Nouvelles d'Alsace, type: regional, region: "44", flux: ["https://www.dna.fr/rss"], site: "https://www.dna.fr"}
@@ -109,29 +109,29 @@ medias:
   - {nom: Le Bien public, type: regional, region: "27", flux: ["https://www.bienpublic.com/rss"], site: "https://www.bienpublic.com"}
   - {nom: Le Journal de Saône-et-Loire, type: regional, region: "27", flux: ["https://www.lejsl.com/rss"], site: "https://www.lejsl.com"}
   - {nom: L'Est éclair, type: regional, region: "44", flux: ["https://www.lest-eclair.fr/rss.xml"], site: "https://www.lest-eclair.fr"}
-  - {nom: L'Yonne républicaine, type: regional, region: "27", flux: ["https://www.lyonne.fr/rss", "https://www.lyonne.fr/accueil.rss"], site: "https://www.lyonne.fr"}
+  - {nom: L'Yonne républicaine, type: regional, region: "27", flux: ["https://www.lyonne.fr/YR-tempsforts-tous.xml"], site: "https://www.lyonne.fr"}
   - {nom: Paris-Normandie, type: regional, region: "28", flux: ["https://www.paris-normandie.fr/rss.xml"], site: "https://www.paris-normandie.fr"}
   - {nom: Actu.fr, type: regional, region: "", flux: ["https://actu.fr/rss.xml"], site: "https://actu.fr"}
   - {nom: Le Maine libre, type: regional, region: "52", flux: ["https://www.lemainelibre.fr/rss.xml", "https://www.lemainelibre.fr/rss"], site: "https://www.lemainelibre.fr"}
   - {nom: Presse Océan, type: regional, region: "52", flux: ["https://www.presseocean.fr/rss.xml", "https://www.presseocean.fr/rss"], site: "https://www.presseocean.fr"}
   - {nom: Le Courrier de l'Ouest, type: regional, region: "52", flux: ["https://www.courrierdelouest.fr/rss.xml", "https://www.courrierdelouest.fr/rss"], site: "https://www.courrierdelouest.fr"}
   - {nom: La Charente libre, type: regional, region: "75", flux: ["https://www.charentelibre.fr/rss.xml"], site: "https://www.charentelibre.fr"}
-  - {nom: Le Populaire du Centre, type: regional, region: "75", flux: ["https://www.lepopulaire.fr/rss", "https://www.lepopulaire.fr/accueil.rss"], site: "https://www.lepopulaire.fr"}
+  - {nom: Le Populaire du Centre, type: regional, region: "75", flux: ["https://www.lepopulaire.fr/PC-tempsforts-tous.xml"], site: "https://www.lepopulaire.fr"}
   - {nom: La République des Pyrénées, type: regional, region: "75", flux: ["https://www.larepubliquedespyrenees.fr/rss.xml"], site: "https://www.larepubliquedespyrenees.fr"}
-  - {nom: Le Berry républicain, type: regional, region: "24", flux: ["https://www.leberry.fr/rss", "https://www.leberry.fr/accueil.rss"], site: "https://www.leberry.fr"}
-  - {nom: La République du Centre, type: regional, region: "24", flux: ["https://www.larep.fr/rss", "https://www.larep.fr/accueil.rss"], site: "https://www.larep.fr"}
-  - {nom: Actu Lyon, type: regional, region: "84", flux: ["https://actu.fr/auvergne-rhone-alpes/lyon_69123/rss.xml"], site: "https://actu.fr/auvergne-rhone-alpes/lyon_69123"}
+  - {nom: Le Berry républicain, type: regional, region: "24", flux: ["https://www.leberry.fr/BR-tempsforts-tous.xml"], site: "https://www.leberry.fr"}
+  - {nom: La République du Centre, type: regional, region: "24", flux: ["https://www.larep.fr/RC-tempsforts-tous.xml"], site: "https://www.larep.fr"}
+  - {nom: Actu Lyon, type: regional, region: "84", flux: ["https://actu.fr/lyon/rss.xml"], site: "https://actu.fr/auvergne-rhone-alpes/lyon_69123"}
   - {nom: Le Journal de l'île de La Réunion, type: regional, region: "04", flux: ["https://www.clicanoo.re/rss"], site: "https://www.clicanoo.re"}
   - {nom: France-Antilles Martinique, type: regional, region: "02", flux: ["https://www.martinique.franceantilles.fr/rss"], site: "https://www.martinique.franceantilles.fr"}
   - {nom: France-Antilles Guadeloupe, type: regional, region: "01", flux: ["https://www.guadeloupe.franceantilles.fr/rss"], site: "https://www.guadeloupe.franceantilles.fr"}
-  - {nom: Actu Paris, type: regional, region: "11", flux: ["https://actu.fr/ile-de-france/paris_75056/rss.xml"], site: "https://actu.fr/ile-de-france/paris_75056"}
+  - {nom: Actu Paris, type: regional, region: "11", flux: ["https://actu.fr/paris/rss.xml"], site: "https://actu.fr/ile-de-france/paris_75056"}
   - {nom: Magcentre, type: regional, region: "24", flux: ["https://www.magcentre.fr/feed/"], site: "https://www.magcentre.fr"}
-  - {nom: L'Écho républicain, type: regional, region: "24", flux: ["https://www.lechorepublicain.fr/rss"], site: "https://www.lechorepublicain.fr"}
-  - {nom: Actu Nantes, type: regional, region: "52", flux: ["https://actu.fr/pays-de-la-loire/nantes_44109/rss.xml"], site: "https://actu.fr/pays-de-la-loire/nantes_44109"}
+  - {nom: L'Écho républicain, type: regional, region: "24", flux: ["https://www.lechorepublicain.fr/ER-tempsforts-tous.xml"], site: "https://www.lechorepublicain.fr"}
+  - {nom: Actu Nantes, type: regional, region: "52", flux: ["https://actu.fr/nantes/rss.xml"], site: "https://actu.fr/pays-de-la-loire/nantes_44109"}
   - {nom: Corse Net Infos, type: regional, region: "94", flux: ["https://www.corsenetinfos.corsica/xml/syndication.rss"], site: "https://www.corsenetinfos.corsica"}
   - {nom: Clicanoo, type: regional, region: "04", flux: ["https://www.clicanoo.re/rss"], site: "https://www.clicanoo.re"}
   - {nom: Zinfos974, type: regional, region: "04", flux: ["https://www.zinfos974.com/feed", "https://www.zinfos974.com/xml/syndication.rss"], site: "https://www.zinfos974.com"}
-  - {nom: RCI, type: regional, region: "02", flux: ["https://www.rci.fm/rss.xml"], site: "https://www.rci.fm"}
+  - {nom: RCI, type: regional, region: "02", flux: ["https://rci.fm/martinique/fb/articles_rss_mq"], site: "https://www.rci.fm"}
   - {nom: Le Journal de Mayotte, type: regional, region: "06", flux: ["https://lejournaldemayotte.yt/feed/"], site: "https://lejournaldemayotte.yt"}
   - {nom: La Gazette des communes, type: national, flux: ["https://www.lagazettedescommunes.com/rss"], site: "https://www.lagazettedescommunes.com"}
 
@@ -149,24 +149,24 @@ medias:
   - {nom: France 3 Paris Île-de-France, type: public, region: "11", flux: "https://france3-regions.francetvinfo.fr/paris-ile-de-france/rss", site: "https://france3-regions.francetvinfo.fr/paris-ile-de-france"}
   - {nom: France 3 Pays de la Loire, type: public, region: "52", flux: "https://france3-regions.francetvinfo.fr/pays-de-la-loire/rss", site: "https://france3-regions.francetvinfo.fr/pays-de-la-loire"}
   - {nom: France 3 Provence-Alpes-Côte d'Azur, type: public, region: "93", flux: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur/rss", site: "https://france3-regions.francetvinfo.fr/provence-alpes-cote-d-azur"}
-  - {nom: Outre-mer la 1ère, type: public, region: "", flux: ["https://la1ere.francetvinfo.fr/rss", "https://la1ere.franceinfo.fr/rss"], site: "https://la1ere.francetvinfo.fr"}
-  - {nom: Guadeloupe la 1ère, type: public, region: "01", flux: ["https://la1ere.francetvinfo.fr/guadeloupe/rss"], site: "https://la1ere.francetvinfo.fr/guadeloupe"}
-  - {nom: Martinique la 1ère, type: public, region: "02", flux: ["https://la1ere.francetvinfo.fr/martinique/rss"], site: "https://la1ere.francetvinfo.fr/martinique"}
-  - {nom: Guyane la 1ère, type: public, region: "03", flux: ["https://la1ere.francetvinfo.fr/guyane/rss"], site: "https://la1ere.francetvinfo.fr/guyane"}
-  - {nom: Réunion la 1ère, type: public, region: "04", flux: ["https://la1ere.francetvinfo.fr/reunion/rss"], site: "https://la1ere.francetvinfo.fr/reunion"}
-  - {nom: Mayotte la 1ère, type: public, region: "06", flux: ["https://la1ere.francetvinfo.fr/mayotte/rss"], site: "https://la1ere.francetvinfo.fr/mayotte"}
+  - {nom: Outre-mer la 1ère, type: public, region: "", flux: ["https://la1ere.franceinfo.fr/actu/rss"], site: "https://la1ere.francetvinfo.fr"}
+  - {nom: Guadeloupe la 1ère, type: public, region: "01", flux: ["https://la1ere.franceinfo.fr/guadeloupe/actu/rss"], site: "https://la1ere.francetvinfo.fr/guadeloupe"}
+  - {nom: Martinique la 1ère, type: public, region: "02", flux: ["https://la1ere.franceinfo.fr/martinique/actu/rss"], site: "https://la1ere.francetvinfo.fr/martinique"}
+  - {nom: Guyane la 1ère, type: public, region: "03", flux: ["https://la1ere.franceinfo.fr/guyane/actu/rss"], site: "https://la1ere.francetvinfo.fr/guyane"}
+  - {nom: Réunion la 1ère, type: public, region: "04", flux: ["https://la1ere.franceinfo.fr/reunion/actu/rss"], site: "https://la1ere.francetvinfo.fr/reunion"}
+  - {nom: Mayotte la 1ère, type: public, region: "06", flux: ["https://la1ere.franceinfo.fr/mayotte/actu/rss"], site: "https://la1ere.francetvinfo.fr/mayotte"}
 
   # ---------- Agences et institutions (sources primaires) ----------
-  - {nom: Vie publique, type: agence, flux: ["https://www.vie-publique.fr/rss", "https://www.vie-publique.fr/rss.xml"], site: "https://www.vie-publique.fr"}
+  - {nom: Vie publique, type: agence, flux: ["https://www.vie-publique.fr/actualites-feeds.xml"], site: "https://www.vie-publique.fr"}
   - {nom: Sénat (actualités), type: agence, flux: ["https://www.senat.fr/rss/presse.rss", "https://www.senat.fr/rss/rapports.rss"], site: "https://www.senat.fr"}
-  - {nom: Assemblée nationale (actualités), type: agence, flux: "", site: "https://www.assemblee-nationale.fr"}
+  - {nom: Assemblée nationale (actualités), type: agence, flux: ["https://www.assemblee-nationale.fr/dyn/rss/communiques-de-presse.xml"], site: "https://www.assemblee-nationale.fr"}
 
   # ---------- International (pour couvrir ce que la presse française reprend peu) ----------
   # Sources de plusieurs pays et de points de vue différents, notamment sur le Proche-Orient.
   - {nom: AFP (fil public), type: agence, flux: "", site: "https://www.afp.com/fr"}
   - {nom: Euronews, proprietaire: "Alpac Capital", type: international, flux: ["https://fr.euronews.com/rss"], site: "https://fr.euronews.com"}
   - {nom: TV5Monde Info, type: international, flux: ["https://information.tv5monde.com/rsstaxo/all"], site: "https://information.tv5monde.com"}
-  - {nom: Deutsche Welle (français), proprietaire: "État fédéral allemand (média public)", type: international, flux: ["https://rss.dw.com/rdf/rss-fr-all", "https://rss.dw.com/xml/rss-fr-all"], site: "https://www.dw.com/fr"}
+  - {nom: Deutsche Welle (français), proprietaire: "État fédéral allemand (média public)", type: international, flux: ["https://rss.dw.com/rdf/rss-fre-all"], site: "https://www.dw.com/fr"}
   - {nom: Le Soir (Belgique), proprietaire: "Groupe Rossel", type: international, flux: ["https://www.lesoir.be/rss.xml"], site: "https://www.lesoir.be"}
   - {nom: RTBF, proprietaire: "Service public belge (Fédération Wallonie-Bruxelles)", type: international, flux: ["https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml?source=internal"], site: "https://www.rtbf.be/info"}
   - {nom: Le Temps (Suisse), type: international, flux: ["https://www.letemps.ch/feed"], site: "https://www.letemps.ch"}

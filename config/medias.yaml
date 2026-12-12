@@ -42,7 +42,7 @@ medias:
   - {nom: Le Canard enchaîné, type: national, flux: "", site: "https://www.lecanardenchaine.fr"}
   - {nom: Mediapart, type: pure_player, flux: "https://www.mediapart.fr/articles/feed", site: "https://www.mediapart.fr"}
   - {nom: Reporterre, type: pure_player, flux: ["https://reporterre.net/spip.php?page=backend"], site: "https://reporterre.net"}
-  - {nom: Blast, type: pure_player, flux: ["https://www.blast-info.fr/feed", "https://www.blast-info.fr/articles.rss"], site: "https://www.blast-info.fr"}
+  - {nom: Blast, type: pure_player, flux: ["https://api.blast-info.fr/rss_articles.xml", "https://api.blast-info.fr/rss.xml"], site: "https://www.blast-info.fr"}
   - {nom: Le Média, type: pure_player, flux: "", site: "https://www.lemediatv.fr"}
   - {nom: Atlantico, type: pure_player, flux: "", site: "https://atlantico.fr"}
   - {nom: Boulevard Voltaire, type: pure_player, flux: "", site: "https://www.bvoltaire.fr"}
@@ -93,7 +93,7 @@ medias:
   - {nom: La Dépêche du Midi, type: regional, region: "76", flux: "", site: "https://www.ladepeche.fr"}
   - {nom: L'Indépendant, type: regional, region: "76", flux: "", site: "https://www.lindependant.fr"}
   - {nom: Objectif Gard, type: regional, region: "76", flux: "", site: "https://www.objectifgard.com"}
-  - {nom: La Provence, type: regional, region: "93", flux: ["https://www.laprovence.com/rss/une.xml", "https://www.laprovence.com/rss"], site: "https://www.laprovence.com"}
+  - {nom: La Provence, type: regional, region: "93", flux: ["https://www.laprovence.com/rss/actualites.xml"], site: "https://www.laprovence.com"}
   - {nom: Nice-Matin, type: regional, region: "93", flux: "", site: "https://www.nicematin.com"}
   - {nom: Var-Matin, type: regional, region: "93", flux: "", site: "https://www.varmatin.com"}
   - {nom: Corse-Matin, type: regional, region: "94", flux: ["https://www.corsematin.com/rss", "https://www.corsematin.com/rss.xml"], site: "https://www.corsematin.com"}

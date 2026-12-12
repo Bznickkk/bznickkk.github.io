@@ -226,6 +226,26 @@
     });
   });
 
+  /* ---------- Menu : signaler la page en cours ---------- */
+  function marquerPageEnCours() {
+    var ici = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".niveaux a, .bandeau a, .onglets-bas a, .onglet-plus .feuille a").forEach(function (a) {
+      var cible = (a.getAttribute("href") || "").split("?")[0].split("#")[0];
+      var page = cible.split("/").pop();
+      var memeDossier = cible.indexOf("rubrique/") === -1 || location.pathname.indexOf("/rubrique/") !== -1;
+      if (page === ici && memeDossier) {
+        a.setAttribute("aria-current", "page");
+        a.classList.add("actif");
+      }
+    });
+    // Le volet « Plus » se referme quand on touche ailleurs
+    var plus = document.querySelector(".onglet-plus");
+    if (plus) document.addEventListener("click", function (e) {
+      if (plus.open && !plus.contains(e.target)) plus.open = false;
+    });
+  }
+
+  marquerPageEnCours();
   initNiveau();
   initAccueil();
   initRecherche();

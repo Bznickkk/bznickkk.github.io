@@ -233,9 +233,9 @@ main > h1:first-child, main > article:first-child, main > section:not([class]):f
 .bouton { border-radius: 6px; }
 
 /* Couleurs des rubriques : seule couleur du site */
-.r-politique { --r: #3a4fb8; } .r-international { --r: #0b7aa8; } .r-justice { --r: #b3261e; }
-.r-economie { --r: #a85d00; } .r-sante { --r: #0e7c6b; } .r-environnement { --r: #2f8a3b; }
-.r-sciences { --r: #4a5d8a; } .r-societe { --r: #b0306e; } .r-sport { --r: #d4561a; } .r-culture { --r: #7b3fb0; }
+.r-politique { --r: #3a4fb8; } .r-international { --r: #0a6f99; } .r-justice { --r: #b3261e; }
+.r-economie { --r: #a85d00; } .r-sante { --r: #0e7c6b; } .r-environnement { --r: #2a7a34; }
+.r-sciences { --r: #4a5d8a; } .r-societe { --r: #b0306e; } .r-sport { --r: #b8470f; } .r-culture { --r: #7b3fb0; }
 .etiquette[class*="r-"] { color: var(--r, var(--muted)); }
 .titre-ligne[class*="r-"] { border-bottom-color: var(--r); }
 .titre-ligne[class*="r-"] .titre-section { color: var(--r); }
@@ -347,3 +347,8 @@ a[aria-current="page"] { font-weight: 700; }
   .onglet-plus .feuille a:active, .onglet-plus .feuille a:hover { background: var(--surface); }
 }
 @media print { .onglets-bas, .bandeau, .recherche { display: none !important; } body { padding-bottom: 0; } }
+
+/* Lien d evitement : visible seulement au clavier */
+.evitement { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; }
+.evitement:focus { top: 8px; }
+main:focus { outline: none; }

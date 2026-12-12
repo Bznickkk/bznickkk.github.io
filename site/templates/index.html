@@ -67,6 +67,13 @@
     <a class="fleche" href="angles-morts.html">Tous les angles morts</a>
   </section>{% endif %}
 
+  {% if verifications %}<section class="boite">
+    <h2>Vrai ou faux</h2>
+    <p class="petit">Les dernières vérifications de faits des rédactions.</p>
+    <ul class="liste-courte">{% for v in verifications %}<li><a href="{{ v.lien }}" rel="noopener" target="_blank">{{ v.titre }}</a> <span>{{ v.source }}</span></li>{% endfor %}</ul>
+    <a class="fleche" href="vrai-ou-faux.html">Toutes les vérifications</a>
+  </section>{% endif %}
+
   <a class="boite lien-boite" href="peines.html">
     <h2>Peines comparées</h2>
     <p>Ce que prévoit la loi en France et chez nos voisins, sous chaque affaire jugée.</p>

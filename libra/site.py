@@ -315,10 +315,13 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
     from .sondages import charger as charger_sondages, periode_de_silence
     _silence = periode_de_silence()
     _sondages = None if _silence else charger_sondages()
+    from .verifications import SOURCES as SOURCES_VERIF, charger as charger_verifications
+    verifications = charger_verifications()
     pages = {
         "angles-morts.html": {"angles_morts": angles_morts},
+        "vrai-ou-faux.html": {"verifications": verifications, "sources": SOURCES_VERIF},
         "index.html": {"rubriques": rubriques, "nationaux": nationaux, "par_rubrique": par_rubrique, "regions": resume_regions, "nb_articles": len(articles),
-                       "nb_sources": len(actifs), "angles_morts": angles_morts},
+                       "nb_sources": len(actifs), "angles_morts": angles_morts, "verifications": verifications[:4]},
         "recherche.html": {},
         "sondages.html": {"s": _sondages, "silence": _silence},
         "presidentielle-2027.html": {"election": elections.get("election", {}), "candidats": candidats,

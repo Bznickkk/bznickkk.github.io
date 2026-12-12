@@ -73,6 +73,13 @@ class Reponse:
             raise collecte.requests.HTTPError(str(self.status_code))
 
 
+# Vérifications de faits : un flux valide, un lien hors rubrique écarté, les autres sources en panne
+FLUX["https://www.lemonde.fr/les-decodeurs/rss_full.xml"] = _rss([
+    ("Ce chiffre sur le chômage est-il exact ?", "https://www.lemonde.fr/les-decodeurs/article/x", "", 4),
+    ("Article ordinaire hors vérification", "https://www.lemonde.fr/societe/article/y", "", 4),
+])
+
+
 def faux_get(url, **kw):
     if url in FLUX:
         return Reponse(FLUX[url])
@@ -156,6 +163,9 @@ def main():
     assert "Candidature piégée." in piege, "le détail du statut doit rester affiché"
     assert "javascript:" not in piege.lower() and "data:text/html" not in piege, "lien piégé publié"
     assert "Lire le programme complet" not in piege and "Site de campagne" not in piege
+    vof = (public / "vrai-ou-faux.html").read_text()
+    assert "Ce chiffre sur le chômage est-il exact ?" in vof and "Article ordinaire" not in vof
+    assert "vrai-ou-faux.html" in index and "Ce chiffre sur le chômage" in index
     plan = (public / "sitemap.xml").read_text()
     assert "https://libra-media.github.io/index.html" in plan and "newsletter/" not in plan
     assert "Sitemap: https://libra-media.github.io/sitemap.xml" in (public / "robots.txt").read_text()

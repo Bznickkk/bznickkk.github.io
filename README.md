@@ -1,8 +1,8 @@
 # Libra Média
 
-Site d'actualité française qui rassemble les titres de près de 130 médias (nationaux, régionaux, service public, médias en ligne, médias étrangers), les regroupe par sujet, les range par région et département, résume chaque sujet de façon neutre et compare les peines prévues par la loi en France et dans cinq pays européens.
+Site d'actualité française qui rassemble les titres de plus de 170 médias (nationaux, régionaux, service public, médias en ligne, médias étrangers), les regroupe par sujet, les range par région et département, résume chaque sujet de façon neutre et compare les peines prévues par la loi en France et dans cinq pays européens.
 
-Coût : 0 €. Le site est hébergé par GitHub Pages et mis à jour toutes les 3 heures par GitHub Actions.
+Coût : 0 €. Le site est hébergé par GitHub Pages et mis à jour toutes les heures par GitHub Actions.
 
 ## Mise en ligne (une seule fois, environ 20 minutes)
 
@@ -41,7 +41,7 @@ Le fichier `config/peines.yaml` contient les peines maximales, chacune avec sa s
 
 | Étape | Fichier | Rôle |
 |---|---|---|
-| Collecte | `libra/collecte.py` | lit les flux RSS, garde titre, lien, date (60 jours) |
+| Collecte | `libra/collecte.py` | lit les flux RSS, garde titre, lien, date (30 jours) |
 | Localisation | `libra/localisation.py` | rattache chaque article à une commune (référentiel INSEE via geo.api.gouv.fr) |
 | Sujets | `libra/regroupement.py` | regroupe les articles qui parlent du même événement, sans IA |
 | Résumés | `libra/resume.py` + `relais_ia.py` | résumé neutre par IA, en passant d'un fournisseur gratuit à l'autre |
@@ -58,3 +58,11 @@ Tester sans internet : `python -m tests.test_hors_ligne`.
 - Résumés signalés comme générés par IA, avec renvoi systématique aux articles d'origine.
 - Présomption d'innocence rappelée sur toutes les pages qui parlent d'une affaire judiciaire.
 - Mentions légales anonymes (éditeur non professionnel) et page données personnelles fournies.
+
+## Signaler une erreur
+
+Chaque page sujet a un lien « Signaler une erreur » qui ouvre un signalement public prérempli dans ce dépôt (onglet Issues). Une correction justifiée par une source est appliquée.
+
+## Vrai ou faux
+
+`libra/verifications.py` lit les rubriques de vérification des faits (Les Décodeurs, CheckNews, Vrai ou Fake, Fake Off) pour la page « Vrai ou faux » et l encart de l accueil. Elles ne sont pas comptées comme des médias à part, pour ne pas fausser le classement des sujets.

@@ -156,6 +156,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             r = requests.post(_url(f), headers=entetes, json=corps, timeout=120)
         except requests.RequestException as e:
             _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_PANNE
+            print(f"[relais] {f['nom']} : injoignable ({e.__class__.__name__}), mis en pause")
             erreurs.append(f"{f['nom']} : injoignable ({e.__class__.__name__})")
             continue
 
@@ -178,6 +179,7 @@ def generer(prompt, systeme="Tu es un rédacteur neutre et factuel.", max_tokens
             erreurs.append(f"{f['nom']} : erreur serveur {r.status_code}")
             continue
         if r.status_code != 200:
+            print(f"[relais] {f['nom']} : erreur {r.status_code} {r.text[:150]!r}, mis en pause")
             _en_pause_jusqua[f["nom"]] = time.time() + PAUSE_PANNE
             erreurs.append(f"{f['nom']} : erreur {r.status_code} {r.text[:200]}")
             continue

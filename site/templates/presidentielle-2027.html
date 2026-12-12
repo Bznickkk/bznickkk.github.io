@@ -24,7 +24,7 @@
   {% else %}
   <p class="encart">La liste des candidats est momentanément indisponible.</p>
   {% endif %}
-  <p class="meta">Liste des candidatures, résumés des propositions et liens vers les programmes : jeu de données « Candidatures à l'élection présidentielle 2027, statuts sourcés » (2027etmoi, data.gouv.fr){% if maj_candidats %}, mis à jour le {{ maj_candidats | date_fr }}{% endif %}. Chaque candidature renvoie à l'article de presse qui la confirme. <a href="{{ source_candidats }}" rel="noopener" target="_blank">Voir le jeu de données</a>. Une erreur ? Signalez-la, elle sera corrigée.</p>
+  <p class="meta">Liste des candidatures, résumés des propositions et liens vers les programmes : jeu de données « Candidatures à l'élection présidentielle 2027, statuts sourcés » (2027etmoi, data.gouv.fr){% if maj_candidats %}, mis à jour le {{ maj_candidats | date_fr }}{% endif %}. Chaque candidature renvoie à l'article de presse qui la confirme. <a href="{{ source_candidats }}" rel="noopener" target="_blank">Voir le jeu de données</a>. Une erreur ? <a href="{{ SIGNALER }}?title={{ 'Erreur : présidentielle 2027' | urlencode }}" rel="noopener" target="_blank">Signalez-la</a>, elle sera corrigée.</p>
 </section>
 <script>
 (function () {

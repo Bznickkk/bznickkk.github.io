@@ -17,6 +17,7 @@ JOURS_CONSERVATION = 30  # au-delà, les articles sont effacés pour de bon
 HEURES_SUJETS = 36
 
 NOM_SITE = "Libra Média"
+SIGNALER = "https://github.com/libra-media/libra-media.github.io/issues/new"  # signalement public d'une erreur
 SLOGAN = "Toute l'actualité française, toutes les sources, au même endroit."
 
 REGIONS = {

@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .config import (JOURS_CONSERVATION, DOSSIER_SITE, DOSSIER_STATIC, DOSSIER_TEMPLATES, NOM_SITE, REGIONS, SLOGAN, TYPES_MEDIA,
+from .config import (JOURS_CONSERVATION, DOSSIER_SITE, DOSSIER_STATIC, DOSSIER_TEMPLATES, NOM_SITE, REGIONS, SIGNALER, SLOGAN, TYPES_MEDIA,
                      charger_medias, charger_yaml)
 from .peines import contexte, tableau
 
@@ -61,7 +61,7 @@ def _env():
     env.globals["img"] = lambda cle, l=1200, h=None: _img(images, cle, l, h)
     env.filters["date_fr"] = _date_fr
     env.filters["slug"] = _slug
-    env.globals.update(DEMO=bool(os.environ.get("LIBRA_DEMO")), RUBRIQUES=(charger_yaml("rubriques.yaml") or {}).get("rubriques", {}), NOM_SITE=NOM_SITE, SLOGAN=SLOGAN, REGIONS=REGIONS, TYPES_MEDIA=TYPES_MEDIA,
+    env.globals.update(DEMO=bool(os.environ.get("LIBRA_DEMO")), RUBRIQUES=(charger_yaml("rubriques.yaml") or {}).get("rubriques", {}), NOM_SITE=NOM_SITE, SLOGAN=SLOGAN, SIGNALER=SIGNALER, REGIONS=REGIONS, TYPES_MEDIA=TYPES_MEDIA,
                        CATEGORIES_FAITS=CATEGORIES_FAITS)
     return env
 

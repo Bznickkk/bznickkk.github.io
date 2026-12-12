@@ -134,6 +134,7 @@ def main():
     assert len(sujets) >= 3, sujets
     index = (public / "index.html").read_text()
     assert "Titre neutre de test" in index
+    assert "issues/new" in index, "lien de signalement absent du pied de page"
     occitanie = (public / "region" / "occitanie.html").read_text()
     assert "Perpignan" in occitanie and "66 Pyrénées-Orientales" in occitanie
     justice = [p for p in sujets if "La peine dans cette affaire" in p.read_text()]

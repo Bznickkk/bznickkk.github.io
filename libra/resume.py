@@ -8,7 +8,7 @@ import json
 import re
 import time
 
-from .config import DOSSIER_DATA
+from .config import DOSSIER_DATA, TYPES_MEDIA
 from .relais_ia import AucunFournisseurDisponible, generer
 
 CACHE = DOSSIER_DATA / "resumes.json"
@@ -63,6 +63,17 @@ def _analyser(texte):
     return res
 
 
+UNE = 15  # nombre de sujets de tête résumés en priorité
+
+
+def _surtout_etranger(sujet):
+    """Vrai si au moins la moitié des articles du sujet viennent de médias étrangers."""
+    articles = sujet.get("articles") or []
+    # type_media contient le libellé de TYPES_MEDIA (ex. « Média international »)
+    etrangers = sum(1 for a in articles if a.get("type_media") in ("international", TYPES_MEDIA["international"]))
+    return bool(articles) and 2 * etrangers >= len(articles)
+
+
 def charger_cache():
     return json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
 
@@ -74,8 +85,12 @@ def resumer(sujets, maximum=60):
     for sujet in sujets:
         if sujet["id"] in cache:
             sujet["synthese"] = cache[sujet["id"]]
-            continue
-        if sujet["nb_medias"] < 2 or appels >= maximum:
+    # Ordre des nouveaux résumés : la une d'abord, puis les sujets surtout couverts par
+    # des médias étrangers (leurs titres sont souvent en anglais : le résumé leur donne
+    # un titre en français), puis le reste dans l'ordre habituel.
+    ordre = sorted(range(len(sujets)), key=lambda i: (0 if i < UNE else 1 if _surtout_etranger(sujets[i]) else 2, i))
+    for sujet in (sujets[i] for i in ordre):
+        if "synthese" in sujet or sujet["nb_medias"] < 2 or appels >= maximum:
             continue
         try:
             texte = generer(_prompt(sujet), systeme=SYSTEME, max_tokens=4000)  # large : les modèles récents « réfléchissent » avant de répondre

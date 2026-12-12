@@ -9,7 +9,7 @@
 #   region  : code de région INSEE pour les médias régionaux (vide si national)
 #
 # Les adresses de flux ci-dessous n'ont PAS pu être testées depuis l'endroit où
-# le projet a été construit. Le script "python -m cockpit.verifier" les teste
+# le projet a été construit. Le script "python -m libra.verifier" les teste
 # toutes et produit un rapport (data/rapport_flux.json). Les flux morts sont
 # ignorés automatiquement, puis on corrige la liste à la main.
 #

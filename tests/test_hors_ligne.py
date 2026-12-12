@@ -12,11 +12,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-import cockpit.collecte as collecte
-import cockpit.config as config
-import cockpit.localisation as localisation
-import cockpit.resume as resume
-import cockpit.site as site
+import libra.collecte as collecte
+import libra.config as config
+import libra.localisation as localisation
+import libra.resume as resume
+import libra.site as site
 
 MAINTENANT = datetime.now(timezone.utc)
 
@@ -98,7 +98,11 @@ def faux_yaml(nom):
 CANDIDATS = {"mise_a_jour": "2026-12-01", "candidats": [
     {"id": "test", "nom": "Jean Test", "parti": "Parti A", "statut": "declare", "statut_detail": "Candidature annoncée.",
      "source": {"titre": "Article", "url": "https://x.test/a", "date": "2026-11-01"},
-     "propositions": ["Proposition une.", "Proposition deux."], "liens": {"programme": "https://x.test/prog", "campagne": "https://x.test"}},
+     "propositions": ["Proposition une.", "Proposition deux."], "liens": {"programme": "https://x.test/prog", "campagne": "https://x.test/campagne"}},
+    # Liens piégés : ils ne doivent jamais apparaître sur le site
+    {"id": "piege", "nom": "Paul Piege", "parti": "Parti C", "statut": "declare", "statut_detail": "Candidature piégée.",
+     "source": {"titre": "Article", "url": " JaVaScRiPt:alert(1)", "date": "2026-11-02"},
+     "propositions": [], "liens": {"programme": "javascript:alert(2)", "campagne": "data:text/html,x"}},
     {"id": "autre", "nom": "Anne Autre", "parti": "Parti B", "statut": "pressenti", "propositions": []},
 ]}
 
@@ -116,11 +120,11 @@ def main():
          mock.patch.object(site, "DOSSIER_SITE", public), \
          mock.patch.object(site, "charger_medias", lambda: MEDIAS), \
          mock.patch.object(site, "charger_yaml", faux_yaml), \
-         mock.patch("cockpit.candidats.charger_yaml", faux_yaml), \
-         mock.patch("cockpit.candidats.telecharger", lambda: CANDIDATS), \
+         mock.patch("libra.candidats.charger_yaml", faux_yaml), \
+         mock.patch("libra.candidats.telecharger", lambda: CANDIDATS), \
          mock.patch.object(localisation, "charger_referentiel", lambda: REFERENTIEL), \
          mock.patch.object(collecte.requests, "get", faux_get):
-        from cockpit import pipeline
+        from libra import pipeline
         with mock.patch.object(pipeline, "collecter", lambda: collecte.collecter(MEDIAS, threads=2)):
             pipeline.main([])
 
@@ -145,8 +149,14 @@ def main():
     cand = (public / "candidat" / "jean-test.html").read_text()
     assert "Enquête ou information judiciaire" in cand and "Conteste." in cand and "Retraites" in cand
     assert "Proposition une." in cand and "https://x.test/prog" in cand
+    for lien in ("https://x.test/a", "https://x.test/prog", "https://x.test/campagne"):
+        assert f'href="{lien}"' in cand, f"lien légitime manquant : {lien}"
+    piege = (public / "candidat" / "paul-piege.html").read_text()
+    assert "Candidature piégée." in piege, "le détail du statut doit rester affiché"
+    assert "javascript:" not in piege.lower() and "data:text/html" not in piege, "lien piégé publié"
+    assert "Lire le programme complet" not in piege and "Site de campagne" not in piege
     pres = (public / "presidentielle-2027.html").read_text()
-    assert "1 candidatures" in pres and "Anne Autre" not in pres
+    assert "2 candidatures" in pres and "Anne Autre" not in pres
     assert "Occitanie" in (public / "newsletter" / "occitanie.html").read_text()
     assert "bientôt" in (public / "newsletter.html").read_text()
     print(f"\nTEST OK — site généré dans {public}")

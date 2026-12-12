@@ -26,6 +26,16 @@ def _norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
 
+def _url_sure(u):
+    """Garde un lien seulement s'il commence par http:// ou https://.
+
+    Les liens viennent d'un jeu de données extérieur : un lien « javascript: »
+    s'exécuterait sur le site au clic.
+    """
+    u = u.strip() if isinstance(u, str) else ""
+    return u if u.lower().startswith(("https://", "http://")) else None
+
+
 def telecharger():
     try:
         r = requests.get(URL, timeout=30, headers={"User-Agent": "LibraMediaBot/1.0"})
@@ -56,11 +66,11 @@ def charger(donnees=None):
             "nom": nom,
             "parti": c.get("parti", ""),
             "statut_detail": c.get("statut_detail", ""),
-            "source_statut": (c.get("source") or {}).get("url"),
+            "source_statut": _url_sure((c.get("source") or {}).get("url")),
             "source_titre": (c.get("source") or {}).get("titre"),
             "propositions": c.get("propositions") or [],
-            "programme": (c.get("liens") or {}).get("programme"),
-            "site": (c.get("liens") or {}).get("campagne"),
+            "programme": _url_sure((c.get("liens") or {}).get("programme")),
+            "site": _url_sure((c.get("liens") or {}).get("campagne")),
             "verifie_le": c.get("verifie_le"),
             "mots_cles": manuel.get("mots_cles") or mots,
             "faits": manuel.get("faits") or [],

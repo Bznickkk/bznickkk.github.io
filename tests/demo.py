@@ -9,11 +9,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-import cockpit.collecte as collecte
-import cockpit.config as config
-import cockpit.localisation as localisation
-import cockpit.resume as resume
-import cockpit.site as site
+import libra.collecte as collecte
+import libra.config as config
+import libra.localisation as localisation
+import libra.resume as resume
+import libra.site as site
 from tests.test_hors_ligne import Reponse
 
 MAINTENANT = datetime.now(timezone.utc)
@@ -137,7 +137,7 @@ def main():
          mock.patch.object(site, "charger_medias", lambda: MEDIAS), \
          mock.patch.object(localisation, "charger_referentiel", lambda: REFERENTIEL), \
          mock.patch.object(collecte.requests, "get", faux_get):
-        from cockpit import pipeline
+        from libra import pipeline
         with mock.patch.object(pipeline, "collecter", lambda: collecte.collecter(MEDIAS, threads=4)):
             pipeline.main([])
     shutil.rmtree(tmp, ignore_errors=True)

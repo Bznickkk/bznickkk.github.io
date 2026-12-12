@@ -1,9 +1,9 @@
 """Chaîne complète : collecte → localisation → sujets → résumés → peines → site.
 
 Usage :
-    python -m cockpit.pipeline              # tout faire
-    python -m cockpit.pipeline --sans-ia    # sans résumés (utile pour tester)
-    python -m cockpit.pipeline --sans-collecte   # régénérer le site avec les données déjà stockées
+    python -m libra.pipeline              # tout faire
+    python -m libra.pipeline --sans-ia    # sans résumés (utile pour tester)
+    python -m libra.pipeline --sans-collecte   # régénérer le site avec les données déjà stockées
 """
 
 import argparse

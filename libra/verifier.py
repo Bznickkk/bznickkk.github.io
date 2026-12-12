@@ -1,6 +1,6 @@
 """Teste tous les flux de config/medias.yaml et affiche ceux qui ne marchent pas.
 
-Usage : python -m cockpit.verifier
+Usage : python -m libra.verifier
 Le détail est enregistré dans data/rapport_flux.json.
 """
 

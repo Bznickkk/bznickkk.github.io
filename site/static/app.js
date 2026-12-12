@@ -3,7 +3,7 @@
    stockage local de l'appareil et n'est jamais envoyée. */
 (function () {
   "use strict";
-  var BASE = window.COCKPIT_BASE || "";
+  var BASE = window.LIBRA_BASE || "";
   var CLE = "libra_ville";
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var communes = null;
@@ -44,7 +44,7 @@
     var saisie = document.getElementById("saisie-ville");
     if (!saisie) return;
     var liste = document.getElementById("suggestions");
-    var regions = window.COCKPIT_REGIONS || {};
+    var regions = window.LIBRA_REGIONS || {};
 
     function afficher(ville) {
       document.getElementById("choix-ville").hidden = !!ville;
@@ -150,7 +150,7 @@
     var page = document.getElementById("niveau-page");
     if (!page) return;
     var niveau = page.dataset.niveau, zone = document.getElementById("niveau-contenu"), titre = document.getElementById("niveau-titre");
-    var regions = window.COCKPIT_REGIONS || {};
+    var regions = window.LIBRA_REGIONS || {};
     var choixDep = document.getElementById("choix-dep");
     if (choixDep) choixDep.addEventListener("change", function () { if (choixDep.value) afficherDep(choixDep.value, zone, titre); });
     document.addEventListener("libra-ville", function (e) {

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block titre %}{{ s.synthese.titre if s.synthese and s.synthese.titre else s.titre }}{% endblock %}
+{% block description %}{{ (s.synthese.resume if s.synthese and s.synthese.resume else s.titre) | striptags | truncate(200) }}{% endblock %}
 {% block contenu %}
 <article class="sujet">
   <p class="fil"><a href="{{ base }}index.html">À la une</a>{% if s.region %} · <a href="{{ base }}region/{{ REGIONS[s.region][1] }}.html">{{ REGIONS[s.region][0] }}</a>{% endif %}</p>

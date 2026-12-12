@@ -139,6 +139,8 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
 
     medias = charger_medias()
     reglages = charger_yaml("site.yaml") or {}
+    url = (reglages.get("site_url") or "").strip()
+    env.globals["SITE_URL"] = url.rstrip("/") + "/" if url.startswith("https://") else ""
     elections = charger_yaml("elections.yaml") or {}
     rubriques = (charger_yaml("rubriques.yaml") or {}).get("rubriques", {})
     type_media = {m["nom"]: m.get("type", "national") for m in medias}
@@ -333,6 +335,21 @@ def generer(sujets, articles, rapport, peine_par_sujet, communes=None, peines_pr
         html = env.get_template(fichier).render(**commun, **ctx)
         (DOSSIER_SITE / fichier).write_text(html, encoding="utf-8")
 
-    (DOSSIER_SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    _plan_du_site(env.globals["SITE_URL"])
     print(f"[site] {len(a_rendre)} pages sujets, {len(REGIONS)} régions, {len(par_dep)} départements, "
           f"{len(candidats)} candidats")
+
+
+def _plan_du_site(site_url):
+    """robots.txt et sitemap.xml (toutes les pages sauf les lettres d'information)."""
+    robots = "User-agent: *\nAllow: /\n"
+    if site_url:
+        from xml.sax.saxutils import escape
+        pages = sorted(p.relative_to(DOSSIER_SITE).as_posix() for p in DOSSIER_SITE.rglob("*.html")
+                       if p.relative_to(DOSSIER_SITE).parts[0] != "newsletter")
+        lignes = "".join(f"<url><loc>{escape(site_url + p)}</loc></url>\n" for p in pages)
+        (DOSSIER_SITE / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + lignes + "</urlset>\n", encoding="utf-8")
+        robots += f"Sitemap: {site_url}sitemap.xml\n"
+    (DOSSIER_SITE / "robots.txt").write_text(robots, encoding="utf-8")

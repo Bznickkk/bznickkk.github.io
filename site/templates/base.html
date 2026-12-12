@@ -6,7 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{% block titre %}{{ NOM_SITE }}{% endblock %} · {{ NOM_SITE }}</title>
-<meta name="description" content="{{ SLOGAN }}">
+<meta name="description" content="{% block description %}{{ SLOGAN }}{% endblock %}">
+<meta property="og:site_name" content="{{ NOM_SITE }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.titre() }}">
+<meta property="og:description" content="{{ self.description() }}">
+{% if SITE_URL %}<meta property="og:image" content="{{ SITE_URL }}static/icone-512.png">{% endif %}
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="{{ base }}static/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base }}static/icone-180.png">
 <link rel="manifest" href="{{ base }}static/manifest.webmanifest">

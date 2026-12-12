@@ -155,6 +155,10 @@ def main():
     assert "Candidature piégée." in piege, "le détail du statut doit rester affiché"
     assert "javascript:" not in piege.lower() and "data:text/html" not in piege, "lien piégé publié"
     assert "Lire le programme complet" not in piege and "Site de campagne" not in piege
+    plan = (public / "sitemap.xml").read_text()
+    assert "https://libra-media.github.io/index.html" in plan and "newsletter/" not in plan
+    assert "Sitemap: https://libra-media.github.io/sitemap.xml" in (public / "robots.txt").read_text()
+    assert '<meta property="og:title" content="Jean Test">' in cand
     pres = (public / "presidentielle-2027.html").read_text()
     assert "2 candidatures" in pres and "Anne Autre" not in pres
     assert "Occitanie" in (public / "newsletter" / "occitanie.html").read_text()

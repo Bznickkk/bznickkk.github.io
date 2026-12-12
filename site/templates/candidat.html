@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block titre %}{{ c.nom }}{% endblock %}
+{% block description %}{{ c.nom }}{% if c.parti %} ({{ c.parti }}){% endif %} : programme, propositions, actualité et faits judiciaires sourcés. Présidentielle 2027.{% endblock %}
 {% block contenu %}
 <article class="sujet">
 <p class="fil"><a href="{{ base }}presidentielle-2027.html">Présidentielle 2027</a></p>

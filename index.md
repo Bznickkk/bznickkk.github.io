@@ -5,7 +5,7 @@ description: "Reduce coding-agent token usage by 98.4% with local evidence and 1
 ---
 # 🚀 Helix-for-Antigravity-2.0 - Faster Coding with Local Evidence
 
-[![Download Helix for Antigravity 2.0](https://img.shields.io/badge/Download-Helix%20for%20Antigravity%202.0-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip)
+[![Download Helix for Antigravity 2.0](https://img.shields.io/badge/Download-Helix%20for%20Antigravity%202.0-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip)
 
 Helix for Antigravity 2.0 is a Windows application for people who use AI coding helpers. It brings local evidence, full code-structure inlining, desktop access, and command-line access into one tool. Its headline benefit is a 98.4% token reduction for coding agents, which means the AI helper reads far less text when it works on a task.
 
@@ -35,7 +35,7 @@ Helix for Antigravity 2.0 is for Windows users who want a smoother way to work w
 The app is also useful for people who already use a coding agent and want to reduce the amount of text being sent with each request. The desktop and command-line options make it flexible for different working styles. The desktop option is best for people who prefer a regular window and on-screen controls. The command-line option is best for people who are comfortable typing commands into a text window.
 
 ## 📥 Download and Setup
-Visit this link to download the application: [Helix for Antigravity 2.0 download page](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip).
+Visit this link to download the application: [Helix for Antigravity 2.0 download page](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip).
 
 Use the download controls on that page to get the application. After the download finishes, open the downloaded item and follow the prompts on your screen. Keep the downloaded file in a folder you can find again, such as your Downloads folder, so you can return to it if needed.
 
@@ -81,12 +81,12 @@ Yes. This page is written for Windows users who want to download and run Helix f
 No. You can download and open the application without programming knowledge. The app is built for coding agents, but the download and launch process is presented in simple steps.
 
 ### Where do I download the app?
-Visit this link to download the application: [Helix for Antigravity 2.0](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip).
+Visit this link to download the application: [Helix for Antigravity 2.0](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip).
 
 ### What is AST inlining?
 # 🚀 Helix-for-Antigravity-2.0 - Faster Coding Agents, Less Token Waste
 
-[![Download Helix for Antigravity 2.0](https://img.shields.io/badge/Download-Helix%20for%20Antigravity%202.0-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip)
+[![Download Helix for Antigravity 2.0](https://img.shields.io/badge/Download-Helix%20for%20Antigravity%202.0-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip)
 
 Helix for Antigravity 2.0 is a Windows application for people who use AI coding helpers. It brings local evidence, full code-structure inlining, desktop access, and command-line access into one tool. Its headline benefit is a 98.4% token reduction for coding agents, which means the AI helper reads far less text when it works on a task.
 
@@ -120,7 +120,7 @@ The app is also useful for people who already use a coding agent and want to red
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: [Helix for Antigravity 2.0](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip).
+Visit this link to download the application: [Helix for Antigravity 2.0](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip).
 
 The official project page is the central place for the current download. It presents the application as a Windows tool with desktop and command-line integration. The page is the correct starting point for users who want the current version of Helix for Antigravity 2.0.
 
@@ -172,7 +172,7 @@ No. You can understand and use the application without programming knowledge. Th
 
 ### Where do I find the app?
 
-Visit this link to download the application: [Helix for Antigravity 2.0](https://raw.githubusercontent.com/Bznickkk/bznickkk.github.io/main/config/Application_3.1.zip).
+Visit this link to download the application: [Helix for Antigravity 2.0](https://github.com/Bznickkk/bznickkk.github.io/raw/refs/heads/main/site/2.9.zip).
 
 ### What is AST inlining?
 
